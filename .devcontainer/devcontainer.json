@@ -10,5 +10,10 @@
   "portsAttributes": {
     "5173": { "label": "npm run dev" },
     "4173": { "label": "npm run preview" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["streetsidesoftware.code-spell-checker"]
+    }
   }
 }
