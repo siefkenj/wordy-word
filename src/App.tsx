@@ -3,7 +3,7 @@ import { FxCanvas } from './fx/FxCanvas';
 import { StarField } from './fx/StarField';
 import { ThemeBackdrop } from './fx/ThemeBackdrop';
 import { THEMES } from './fx/themes';
-import { Dictionary } from './game/Dictionary';
+import { History } from './game/History';
 import { prefetchMeanings } from './game/definitions';
 import { DIFFICULTIES, DIFFICULTY_NAMES, type Difficulty } from './game/difficulty';
 import { WordCard } from './game/WordCard';
@@ -73,7 +73,7 @@ function DifficultySliders() {
   );
 }
 
-/** On small screens the sliders live behind a gear, in a panel under it. */
+/** The themes behind a gear, in a panel under it; on small screens the sliders too. */
 function Settings({ open, onToggle }: { open: boolean; onToggle: (open: boolean) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -108,6 +108,8 @@ function Settings({ open, onToggle }: { open: boolean; onToggle: (open: boolean)
       {open && (
         <div className="settings-panel" role="dialog" aria-label="Settings">
           <DifficultySliders />
+          <div className="settings-divider">Theme</div>
+          <ThemePicker />
         </div>
       )}
     </div>
@@ -128,13 +130,13 @@ export default function App() {
   const dayKey = useAppSelector((s) => s.wheel.dayKey);
   const guessCount = useAppSelector((s) => s.game.guesses.length);
   const solved = useAppSelector((s) => s.game.solved);
-  const [dictionaryOpen, setDictionaryOpen] = useState(false);
-  const closeDictionary = useCallback(() => setDictionaryOpen(false), []);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const closeHistory = useCallback(() => setHistoryOpen(false), []);
   // The completed word whose meanings are showing.
   const [cardWord, setCardWord] = useState<string | null>(null);
   const closeCard = useCallback(() => setCardWord(null), []);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  useKeyboardInput(!dictionaryOpen && !cardWord && !settingsOpen);
+  useKeyboardInput(!historyOpen && !cardWord && !settingsOpen);
   usePrefetchMeanings();
 
   const { palette } = THEMES[themeId];
@@ -166,9 +168,9 @@ export default function App() {
             <Settings open={settingsOpen} onToggle={setSettingsOpen} />
             <button
               type="button"
-              className="open-dictionary"
+              className="open-history"
               onClick={(e) => {
-                setDictionaryOpen(true);
+                setHistoryOpen(true);
                 e.currentTarget.blur();
               }}
             >
@@ -182,10 +184,7 @@ export default function App() {
         <WordDisplay />
         <LetterWheel />
       </main>
-      <footer className="bottom-bar">
-        <ThemePicker />
-      </footer>
-      {dictionaryOpen && <Dictionary onClose={closeDictionary} onOpenWord={setCardWord} />}
+      {historyOpen && <History onClose={closeHistory} onOpenWord={setCardWord} />}
       {cardWord && <WordCard key={cardWord} word={cardWord} onClose={closeCard} />}
     </div>
   );

@@ -2,14 +2,11 @@
 // extract-wiktionary.mjs), falling back to WordNet (the wordnet-db package) for words Wiktionary
 // lacks.
 //
-//   public/definitions/<first two letters>.json  a short definition per word, for the dictionary's
-//       lists: the main meaning of up to two parts of speech ("n. … | v. …"); "@base " in front
-//       when the word is only a form of another ("walked": "@walk v. …").
 //   public/lexicon/<first three letters>.json  the full entry shown in a word's card: each part of
 //       speech with its meanings, examples that use the word, synonyms, and the word's origin.
 //
-// Both are split by how words begin, and served as plain files, so the game downloads only the
-// pieces it needs, when needed.
+// Split by how words begin, and served as plain files, so the game downloads only the pieces it
+// needs, when needed.
 // They are not committed (they are large and rebuilt exactly from the committed extract): the dev
 // container and CI run this script before building.
 // Text from Wiktionary is CC BY-SA 4.0, and the game credits it where definitions are shown.
@@ -21,15 +18,13 @@ import { gunzipSync } from 'node:zlib';
 const require = createRequire(import.meta.url);
 const dict = require('wordnet-db').path;
 
-const POS = { noun: 'n.', verb: 'v.', adj: 'adj.', adv: 'adv.' };
-const MAX_SENSES = 2;
-const MAX_GLOSS = 110;
+const POS = ['noun', 'verb', 'adj', 'adv'];
 
 const words = readFileSync(new URL('../src/game/words-valid.txt', import.meta.url), 'utf8').split('\n').filter(Boolean);
 
 // data.<pos>: offset -> synset line.
 const data = Object.fromEntries(
-  Object.keys(POS).map((pos) => [
+  POS.map((pos) => [
     pos,
     new Map(
       readFileSync(`${dict}/data.${pos}`, 'utf8')
@@ -47,18 +42,10 @@ function lowerCaseSense(line, lemma) {
   for (let i = 0; i < count; i++) if (f[4 + 2 * i].replace(/\(.*\)$/, '') === lemma) return true;
   return false;
 }
-function glossOf(line) {
-  // The gloss follows "|": a definition, then examples in quotes after semicolons.
-  let text = line.slice(line.indexOf('|') + 1).trim();
-  text = text.split(/;\s*"/)[0].split('; ')[0].replace(/\s+/g, ' ').trim();
-  if (text.length > MAX_GLOSS) text = `${text.slice(0, MAX_GLOSS).replace(/\s+\S*$/, '')}…`;
-  return text;
-}
-
-// index.<pos>: lemma -> { tagged: how often its senses are used, gloss of its first sense that
-// isn't a name }.
+// index.<pos>: lemma -> { tagged: how often its senses are used, offsets of its senses that aren't
+// only a name }.
 const index = {};
-for (const pos of Object.keys(POS)) {
+for (const pos of POS) {
   index[pos] = new Map();
   for (const line of readFileSync(`${dict}/index.${pos}`, 'utf8').split('\n')) {
     if (!line || line.startsWith(' ')) continue;
@@ -68,41 +55,16 @@ for (const pos of Object.keys(POS)) {
     const offsets = f.slice(6 + ptrCount);
     // Senses that aren't only a name.
     const own = offsets.filter((o) => lowerCaseSense(synsetLine(pos, o), f[0]));
-    if (own.length) index[pos].set(f[0], { tagged, gloss: glossOf(synsetLine(pos, own[0])), offsets: own });
+    if (own.length) index[pos].set(f[0], { tagged, offsets: own });
   }
-}
-
-// WordNet's own suffix rules for finding a dictionary form, plus doubled consonants (stopped -> stop).
-const RULES = {
-  noun: [['s', ''], ['ses', 's'], ['xes', 'x'], ['zes', 'z'], ['ches', 'ch'], ['shes', 'sh'], ['men', 'man'], ['ies', 'y'], ['ves', 'f'], ['ves', 'fe']],
-  verb: [['s', ''], ['ies', 'y'], ['ied', 'y'], ['es', 'e'], ['es', ''], ['ed', 'e'], ['ed', ''], ['ing', 'e'], ['ing', '']],
-  adj: [['er', ''], ['est', ''], ['er', 'e'], ['est', 'e']],
-  adv: [],
-};
-function baseForms(word, pos) {
-  const out = [];
-  for (const [end, repl] of RULES[pos]) {
-    if (!word.endsWith(end) || word.length <= end.length + 1) continue;
-    const stem = word.slice(0, -end.length);
-    out.push(stem + repl);
-    if (repl === '' && /([b-df-hj-np-tv-z])\1$/.test(stem)) out.push(stem.slice(0, -1));
-  }
-  if (pos === 'adj' && word.endsWith('ier')) out.push(`${word.slice(0, -3)}y`);
-  if (pos === 'adj' && word.endsWith('iest')) out.push(`${word.slice(0, -4)}y`);
-  return out;
 }
 
 /** Senses of a word as written, most used first. */
 const sensesOf = (word) =>
-  Object.keys(POS)
-    .filter((pos) => index[pos].has(word))
+  POS.filter((pos) => index[pos].has(word))
     .map((pos) => ({ pos, ...index[pos].get(word) }))
     .sort((a, b) => b.tagged - a.tagged);
-const describe = (senses) =>
-  senses
-    .slice(0, MAX_SENSES)
-    .map((s) => `${POS[s.pos]} ${s.gloss}`)
-    .join(' | ');
+
 // ---------- Wiktionary ----------
 const wiktionary = new Map();
 for (const line of gunzipSync(readFileSync(new URL('./data/wiktionary.jsonl.gz', import.meta.url))).toString('utf8').split('\n')) {
@@ -112,12 +74,6 @@ for (const line of gunzipSync(readFileSync(new URL('./data/wiktionary.jsonl.gz',
   wiktionary.get(entry.w).push(entry);
 }
 
-const ABBREVIATIONS = {
-  noun: 'n.', verb: 'v.', adj: 'adj.', adv: 'adv.', prep: 'prep.', conj: 'conj.', pron: 'pron.',
-  intj: 'interj.', det: 'det.', num: 'num.', article: 'art.', particle: 'part.', contraction: 'contr.',
-};
-const MAX_SHORT = 140;
-const shorten = (text) => (text.length > MAX_SHORT ? `${text.slice(0, MAX_SHORT).replace(/\s+\S*$/, '')}…` : text);
 const isForm = (sense) => Boolean(sense.of || sense.alt);
 
 /**
@@ -129,18 +85,6 @@ function wiktionaryBase(word) {
   const first = wiktionary.get(word)?.[0]?.senses[0];
   const base = first?.of ?? first?.alt;
   return base && base !== word && wiktionary.get(base)?.some((e) => e.senses.some((s) => !isForm(s))) ? base : null;
-}
-
-/** "n. main meaning | v. main meaning" from a word's own (not "form of") meanings. */
-function wiktionaryShort(word) {
-  const parts = [];
-  for (const entry of wiktionary.get(word) ?? []) {
-    if (parts.some((p) => p.pos === entry.pos)) continue;
-    const sense = entry.senses.find((s) => !isForm(s));
-    if (sense) parts.push({ pos: entry.pos, text: `${ABBREVIATIONS[entry.pos]} ${shorten(sense.g)}` });
-    if (parts.length >= MAX_SENSES) break;
-  }
-  return parts.length ? parts.map((p) => p.text).join(' | ') : null;
 }
 
 /** A card shows up to this many meanings per part of speech; Wiktionary's first are the main ones. */
@@ -176,27 +120,6 @@ function wiktionaryGroups(word, ownOnly = false) {
 /** How a form describes itself, e.g. "simple past and past participle of walk". */
 const formNote = (word) => (wiktionary.get(word) ?? []).flatMap((e) => e.senses).find(isForm)?.g ?? null;
 
-// ---------- short definitions: Wiktionary, then WordNet ----------
-function wordnetShort(word) {
-  const own = sensesOf(word);
-  if (own.length) return describe(own);
-  const bases = Object.keys(POS).flatMap((pos) => baseForms(word, pos).map((b) => ({ pos, b })));
-  const hit = bases.find(({ pos, b }) => index[pos].has(b)) ?? bases.find(({ b }) => sensesOf(b).length);
-  if (!hit) return null;
-  const senses = index[hit.pos].has(hit.b) ? [{ pos: hit.pos, ...index[hit.pos].get(hit.b) }] : sensesOf(hit.b);
-  return `@${hit.b} ${describe(senses)}`;
-}
-
-const definitions = {};
-const from = { wiktionary: 0, wordnet: 0 };
-for (const word of words) {
-  const base = wiktionaryBase(word);
-  let text = base ? `@${base} ${wiktionaryShort(base)}` : wiktionaryShort(word);
-  if (text) from.wiktionary++;
-  else if ((text = wordnetShort(word))) from.wordnet++;
-  if (text) definitions[word] = text;
-}
-
 /** Writes one JSON file per word beginning (the first `prefix` letters) into public/<folder>/. */
 function writeByPrefix(folder, entries, prefix) {
   const outDir = new URL(`../public/${folder}/`, import.meta.url);
@@ -210,11 +133,6 @@ function writeByPrefix(folder, entries, prefix) {
   }
   for (const [key, part] of parts) writeFileSync(new URL(`${key}.json`, outDir), JSON.stringify(part) + '\n');
 }
-
-writeByPrefix('definitions', definitions, 2);
-console.log(
-  `definitions: ${Object.keys(definitions).length} of ${words.length} words (Wiktionary ${from.wiktionary}, WordNet ${from.wordnet})`,
-);
 
 // ---------- WordNet card entries, for words Wiktionary lacks ----------
 const POINTER_POS = { n: 'noun', v: 'verb', a: 'adj', s: 'adj', r: 'adv' };

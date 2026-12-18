@@ -81,7 +81,7 @@ export function WordCard({ word, onClose }: { word: string; onClose: () => void 
     };
   }, [word, entry]);
 
-  // Escape closes this card only, not the dictionary that may be open underneath.
+  // Escape closes this card only, not the History that may be open underneath.
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if (e.key !== 'Escape') return;

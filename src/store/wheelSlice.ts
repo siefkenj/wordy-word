@@ -53,19 +53,25 @@ export interface WheelState {
   rejectCount: number;
 }
 
+/** The day's theme, picked at random from the date: everyone gets the same one on the same day. */
+export function themeOfDay(dayKey: string): ThemeId {
+  return THEME_IDS[Math.floor(rngFor('theme', dayKey)() * THEME_IDS.length)];
+}
+
+/** A theme picked in the settings lasts for the rest of that day; the next day starts with its own. */
 function loadTheme(): ThemeId {
   try {
-    const saved = localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved && (THEME_IDS as readonly string[]).includes(saved)) return saved as ThemeId;
+    const saved = JSON.parse(localStorage.getItem(THEME_STORAGE_KEY) ?? 'null');
+    if (saved?.day === TODAY && (THEME_IDS as readonly string[]).includes(saved.theme)) return saved.theme;
   } catch {
-    // Storage unavailable (private mode etc.) – fall through to the default.
+    // Storage unavailable (private mode etc.) or an older format: the day's own theme.
   }
-  return 'lightning';
+  return themeOfDay(TODAY);
 }
 
 export function saveTheme(theme: ThemeId) {
   try {
-    localStorage.setItem(THEME_STORAGE_KEY, theme);
+    localStorage.setItem(THEME_STORAGE_KEY, JSON.stringify({ day: TODAY, theme }));
   } catch {
     // Not fatal.
   }

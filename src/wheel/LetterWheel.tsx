@@ -4,7 +4,37 @@ import { swipeReleased } from '../store/thunks';
 import { lettersShuffled, spaceIndices, swipeEntered, swipeStarted } from '../store/wheelSlice';
 import { letterRegistry, pointer } from './letterRegistry';
 
-/** Pressing starts on most of the bubble; passing over needs to be nearer the middle. */
+/** A letter's width, as a share of the wheel's. */
+const LETTER_SHARE = 0.25;
+/** How far the wheel's outermost letters reach from its middle, as a share of its width (a pressed letter grows). */
+const LETTER_REACH = 0.45;
+const MAX_WHEEL = 360;
+const KEY_GAP = 10;
+
+/**
+ * Where the space keys go and how big the wheel and keys are, for a slot of the given size:
+ *  - side: on a wide screen, a column left of the wheel, with the same room kept free on the right so the
+ *    wheel stays centred;
+ *  - edge: on a small screen, a column at the screen's left edge, clear of the wheel's letters;
+ *  - below: a row under the wheel, when a column would leave the letters smaller than the keys.
+ * The keys are never bigger than the letters.
+ */
+export function wheelLayout(width: number, height: number) {
+  const wide = width > 600;
+  const key = wide ? 46 : 42;
+  let keys: 'side' | 'edge' | 'below' = wide ? 'side' : 'edge';
+  let size = wide
+    ? Math.min(width * 0.84, width - 2 * (key + KEY_GAP) - 16, MAX_WHEEL, height)
+    : Math.min(width * 0.94, (width / 2 - key - 12) / LETTER_REACH, MAX_WHEEL, height);
+  if (size * LETTER_SHARE < key) {
+    const below = Math.min(width * 0.94, MAX_WHEEL, height - key - KEY_GAP);
+    if (below > size) [keys, size] = ['below', below];
+  }
+  size = Math.max(0, Math.floor(size));
+  return { keys, size, key: Math.min(key, Math.floor(size * LETTER_SHARE)) };
+}
+
+/** Pressing, or swiping into the first letter, counts on the whole bubble; passing over later ones needs to be nearer the middle. */
 const PRESS_REACH = 1.0;
 const PASS_REACH = 0.72;
 
@@ -14,6 +44,8 @@ export function LetterWheel() {
   const order = useAppSelector((s) => s.wheel.order);
   const selected = useAppSelector((s) => s.wheel.selected);
   const pointerId = useRef<number | null>(null);
+  // Whether the swipe has reached its first letter yet.
+  const started = useRef(false);
 
   // If the window loses focus mid-swipe the release may never arrive; finish the swipe
   // so the game isn't left stuck ignoring the keyboard.
@@ -22,7 +54,9 @@ export function LetterWheel() {
       if (pointerId.current === null) return;
       pointerId.current = null;
       pointer.active = false;
-      dispatch(swipeReleased());
+      // Left the window mid-swipe: there is no letter to end on, so the word is cancelled.
+      if (started.current) dispatch(swipeReleased(null));
+      started.current = false;
     }
     window.addEventListener('blur', onBlur);
     return () => window.removeEventListener('blur', onBlur);
@@ -31,14 +65,21 @@ export function LetterWheel() {
   function onPointerDown(e: PointerEvent<HTMLDivElement>) {
     // Only the main mouse button (touch and pen also report 0): a right-click's
     // release is swallowed by the context menu and would leave the swipe open.
-    if (pointerId.current !== null || e.button !== 0) return;
-    const idx = letterRegistry.hitTest(e.clientX, e.clientY, PRESS_REACH);
-    if (idx === null) return;
+    // The shuffle button keeps its own click.
+    if (pointerId.current !== null || e.button !== 0 || (e.target as Element).closest('button')) return;
     // No preventDefault here: it would stop the press from moving keyboard focus
     // into the page. Scrolling and text selection are already off in the CSS.
     e.currentTarget.setPointerCapture(e.pointerId);
     pointerId.current = e.pointerId;
-    Object.assign(pointer, { x: e.clientX, y: e.clientY, active: true });
+    started.current = false;
+    // A press on a letter starts the word there; a press beside one waits for the swipe to reach a letter.
+    begin(letterRegistry.hitTest(e.clientX, e.clientY, PRESS_REACH), e.clientX, e.clientY);
+  }
+
+  function begin(idx: number | null, x: number, y: number) {
+    if (idx === null) return;
+    started.current = true;
+    Object.assign(pointer, { x, y, active: true });
     dispatch(swipeStarted(idx));
   }
 
@@ -47,6 +88,11 @@ export function LetterWheel() {
     // Coalesced events keep fast swipes from skipping over a letter.
     const events = e.nativeEvent.getCoalescedEvents?.() ?? [];
     for (const ev of events.length ? events : [e.nativeEvent]) {
+      if (!started.current) {
+        // The first letter swiped through counts anywhere on its bubble.
+        begin(letterRegistry.hitTest(ev.clientX, ev.clientY, PRESS_REACH), ev.clientX, ev.clientY);
+        continue;
+      }
       const idx = letterRegistry.hitTest(ev.clientX, ev.clientY, PASS_REACH);
       if (idx !== null) dispatch(swipeEntered(idx));
     }
@@ -58,14 +104,23 @@ export function LetterWheel() {
     if (e.pointerId !== pointerId.current) return;
     pointerId.current = null;
     pointer.active = false;
-    dispatch(swipeReleased());
+    // Lifted on a letter (anywhere on its bubble): submit; anywhere else: cancel.
+    if (started.current) dispatch(swipeReleased(letterRegistry.hitTest(e.clientX, e.clientY, PRESS_REACH)));
+    started.current = false;
   }
 
-  // The wheel takes whatever height the rest of the page leaves it.
+  // The wheel takes the room the rest of the page leaves it, with the space keys where they cost it least.
   const slotRef = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const slot = slotRef.current!;
-    const observer = new ResizeObserver(() => slot.style.setProperty('--slot-h', `${slot.clientHeight}px`));
+    function fit() {
+      const { size, keys, key } = wheelLayout(slot.clientWidth, slot.clientHeight);
+      slot.dataset.keys = keys;
+      slot.style.setProperty('--slot-w', `${slot.clientWidth}px`);
+      slot.style.setProperty('--wheel-size', `${size}px`);
+      slot.style.setProperty('--space-key', `${key}px`);
+    }
+    const observer = new ResizeObserver(fit);
     observer.observe(slot);
     return () => observer.disconnect();
   }, []);

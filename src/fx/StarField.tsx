@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useMemo } from 'react';
 import { sprite } from './sprites';
 
 const LAYERS = 5;
@@ -26,42 +26,33 @@ function makeStars(): Star[][] {
 }
 
 /**
- * Background stars. Each layer is painted once; the twinkling is a CSS
- * opacity animation per layer, which the browser runs on the GPU, so the
- * starfield costs nothing per frame.
+ * Bac/** The star sprite as an image, once per colour. */
+const starImages = new Map<string, string>();
+function starImage(color: string): string {
+  if (!starImages.has(color)) starImages.set(color, sprite('star', color).toDataURL());
+  return starImages.get(color)!;
+}
+
+/**
+ * Background stars, each its own small element twinkling by a CSS opacity animation shared with the rest of
+ * its layer (App.css, .stars-N). Small elements keep the cost down: full-screen layers, mostly empty, made
+ * phones blend several screens' worth of pixels on every frame.
  */
 export function StarField() {
-  const canvases = useRef<(HTMLCanvasElement | null)[]>([]);
-
-  useEffect(() => {
-    const stars = makeStars();
-    function paint() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = window.innerWidth;
-      const h = window.innerHeight;
-      canvases.current.forEach((canvas, i) => {
-        if (!canvas) return;
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
-        const ctx = canvas.getContext('2d')!;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        ctx.globalCompositeOperation = 'lighter';
-        for (const s of stars[i]) {
-          ctx.globalAlpha = s.alpha;
-          ctx.drawImage(sprite('star', s.color), s.fx * w - s.size / 2, s.fy * h - s.size / 2, s.size, s.size);
-        }
-      });
-    }
-    paint();
-    window.addEventListener('resize', paint);
-    return () => window.removeEventListener('resize', paint);
-  }, []);
-
+  const stars = useMemo(makeStars, []);
   return (
     <div className="starfield" aria-hidden>
-      {Array.from({ length: LAYERS }, (_, i) => (
-        <canvas key={i} ref={(el) => void (canvases.current[i] = el)} className={`stars stars-${i}`} />
-      ))}
+      {stars.flatMap((layer, i) =>
+        layer.map((s, j) => (
+          <span
+            key={`${i}-${j}`}
+            className={`star stars-${i}`}
+            style={{ left: `${s.fx * 100}%`, top: `${s.fy * 100}%`, width: s.size, height: s.size }}
+          >
+            <img src={starImage(s.color)} alt="" style={{ opacity: s.alpha }} />
+          </span>
+        )),
+      )}
     </div>
   );
 }

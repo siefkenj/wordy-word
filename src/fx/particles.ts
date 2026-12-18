@@ -61,6 +61,11 @@ export class ParticleSystem {
   density = 1;
   private max = 1600;
   private particles: Particle[] = [];
+  /**
+   * Where particles fade out before the canvas's edges stop them, in window coordinates: an edge at the
+   * screen's own edge doesn't fade (-Infinity or Infinity). `width` is how far the fade reaches.
+   */
+  fade = { left: -Infinity, top: -Infinity, right: Infinity, bottom: Infinity, width: 1 };
 
   get count() {
     return this.particles.length;
@@ -109,6 +114,7 @@ export class ParticleSystem {
       const e = p.age / p.life;
       let alpha = e < 0.1 ? e / 0.1 : 1 - (e - 0.1) / 0.9;
       if (p.twinkle) alpha *= 1 - p.twinkle * (0.5 + 0.5 * Math.sin(t * 22 + p.phase));
+      alpha *= edgeFade(this.fade, p.x, p.y);
       if (alpha <= 0.01) continue;
       if (p.blend !== blend) ctx.globalCompositeOperation = blend = p.blend;
       ctx.globalAlpha = alpha;
@@ -152,4 +158,15 @@ export class ParticleSystem {
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = 'source-over';
   }
+}
+
+/** 1 inside, falling to 0 at the fading edges. */
+function edgeFade(f: ParticleSystem['fade'], x: number, y: number): number {
+  const w = f.width;
+  return (
+    Math.min(1, Math.max(0, (x - f.left) / w)) *
+    Math.min(1, Math.max(0, (f.right - x) / w)) *
+    Math.min(1, Math.max(0, (y - f.top) / w)) *
+    Math.min(1, Math.max(0, (f.bottom - y) / w))
+  );
 }

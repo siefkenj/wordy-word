@@ -33,8 +33,6 @@ body,
 
 .app {
   --tile: min(34px, 4.1vh, 11vw);
-  --space-key: 46px;
-  --space-gap: 10px;
 
   height: 100%;
   display: flex;
@@ -104,13 +102,16 @@ body,
   pointer-events: none;
 }
 
-.stars {
+.star {
   position: absolute;
-  inset: 0;
+  translate: -50% -50%;
+  animation: twinkle ease-in-out infinite alternate;
+}
+
+.star img {
+  display: block;
   width: 100%;
   height: 100%;
-  will-change: opacity;
-  animation: twinkle ease-in-out infinite alternate;
 }
 
 .stars-0 { animation-duration: 2.3s; }
@@ -128,14 +129,6 @@ body,
 .fx {
   position: fixed;
   pointer-events: none;
-  --fade-l: 0px;
-  --fade-t: 0px;
-  --fade-r: 0px;
-  --fade-b: 0px;
-  mask-image:
-    linear-gradient(to right, transparent, #000 var(--fade-l), #000 calc(100% - var(--fade-r)), transparent),
-    linear-gradient(to bottom, transparent, #000 var(--fade-t), #000 calc(100% - var(--fade-b)), transparent);
-  mask-composite: intersect;
 }
 
 .fx-back {
@@ -158,10 +151,9 @@ body,
   pointer-events: none;
 }
 
-/* ---------- top and bottom bars ---------- */
+/* ---------- top bar ---------- */
 
-.top-bar,
-.bottom-bar {
+.top-bar {
   position: relative;
   z-index: 3;
   width: 100%;
@@ -170,13 +162,6 @@ body,
   align-items: center;
   justify-content: space-between;
   padding: 14px 18px;
-}
-
-.bottom-bar {
-  max-width: none;
-  justify-content: center;
-  padding-inline: 0;
-  padding-bottom: max(18px, env(safe-area-inset-bottom));
 }
 
 .top-bar h1 {
@@ -196,17 +181,9 @@ body,
 
 .theme-picker {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
-  min-width: 0;
-  max-width: 100%;
-  padding: 4px 16px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 16px), transparent);
-}
-
-.theme-picker button {
-  flex-shrink: 0;
+  width: min(300px, calc(100vw - 60px));
 }
 
 .theme-picker button {
@@ -277,6 +254,7 @@ body,
   flex: 1;
   min-height: 0;
   width: 100%;
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -604,7 +582,11 @@ body,
 
 /* ---------- the letter wheel ---------- */
 
+/* LetterWheel's wheelLayout sets --wheel-size and --space-key, and where the keys go (data-keys). */
 .wheel-slot {
+  --wheel-size: min(84vw, 360px, 42vh);
+  --space-key: 42px;
+  --key-gap: 10px;
   flex: 0 1 min(84vw, 360px);
   min-height: 0;
   width: 100%;
@@ -614,8 +596,6 @@ body,
 }
 
 .wheel {
-  /* Room on the left for the space keys, keeping the wheel centred. */
-  --wheel-size: min(84vw, calc(100vw - 2 * (var(--space-key) + var(--space-gap)) - 16px), 360px, var(--slot-h, 42vh));
   --letter-size: calc(var(--wheel-size) * 0.25);
   --radius: calc(var(--wheel-size) * 0.35);
 
@@ -626,15 +606,35 @@ body,
   touch-action: none;
 }
 
+/* A column left of the wheel; the wide-screen layout keeps the same room free on the right. */
 .space-keys {
   position: absolute;
   z-index: 3;
-  right: calc(100% + var(--space-gap));
+  right: calc(100% + var(--key-gap));
   top: 50%;
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--key-gap);
+}
+
+/* Small screens: a column at the screen's left edge, clear of the wheel's letters. */
+.wheel-slot[data-keys='edge'] .space-keys {
+  right: auto;
+  left: calc(var(--wheel-size) / 2 - var(--slot-w) / 2 + 6px);
+}
+
+/* Too narrow for a column: a row under the wheel. */
+.wheel-slot[data-keys='below'] .wheel {
+  margin-bottom: calc(var(--space-key) + var(--key-gap));
+}
+
+.wheel-slot[data-keys='below'] .space-keys {
+  right: auto;
+  left: 50%;
+  top: calc(100% + var(--key-gap));
+  transform: translateX(-50%);
+  flex-direction: row;
 }
 
 .space-key {
@@ -643,7 +643,7 @@ body,
   display: grid;
   place-items: center;
   border-radius: 50%;
-  font-size: 1.3rem;
+  font-size: calc(var(--space-key) * 0.45);
   font-weight: 700;
   color: rgba(255, 255, 255, 0.55);
   background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 70%);
@@ -658,25 +658,6 @@ body,
   border-color: #fff;
   box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 70%, transparent);
   transform: scale(1.08);
-}
-
-.word-list .swatch {
-  display: inline-block;
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--f1) 45%, transparent) 25%,
-    color-mix(in srgb, var(--f2) 45%, transparent) 75%
-  );
-  border: 1px solid color-mix(in srgb, var(--f1) 70%, transparent);
-  width: 0.8em;
-  height: 0.8em;
-  margin-right: 8px;
-  border-radius: 3px;
-  vertical-align: -0.05em;
-}
-
-.word-list .shift {
-  opacity: 0.45;
 }
 
 .wheel-disk {
@@ -776,7 +757,7 @@ body,
   pointer-events: none;
 }
 
-/* ---------- dictionary ---------- */
+/* ---------- history ---------- */
 
 .top-right {
   display: flex;
@@ -791,11 +772,7 @@ body,
   gap: 8px;
 }
 
-/* ---------- settings: the sliders behind a gear, on small screens ---------- */
-
-.settings {
-  display: none;
-}
+/* ---------- settings: the themes behind a gear, and on small screens the sliders ---------- */
 
 /* Over the play area while the panel is open (the stack of other words may otherwise reach over the header). */
 .top-bar:has(.settings-panel) {
@@ -837,8 +814,30 @@ body,
   animation: panel-in 0.15s ease-out;
 }
 
+/* "Theme", with a rule to its right. */
+.settings-divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.settings-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Wide screens have the sliders in the header. */
 .settings-panel .difficulties {
-  margin: 0;
+  display: none;
+  margin: 0 0 14px;
   row-gap: 10px;
 }
 
@@ -853,36 +852,48 @@ body,
   }
 }
 
+/* Small screens: the sliders move from the header into the settings. */
 @media (max-width: 600px) {
   .top-bar .difficulties {
     display: none;
   }
 
-  .settings {
-    display: block;
-  }
-
   .settings-panel .difficulties {
     display: grid;
   }
+}
 
-  /* The space keys float at the left edge instead of keeping a column free on each side, so the wheel can be
-     as wide as its letters allow: its left-most letters stay clear of the keys. */
-  .app {
-    --space-key: 42px;
+/* Very narrow screens: a tighter header, so the title, count and buttons all fit. */
+@media (max-width: 300px) {
+  .top-bar {
+    gap: 6px;
+    padding: 10px 8px;
   }
 
-  .wheel {
-    --wheel-size: min(94vw, calc((50vw - var(--space-key) - 12px) / 0.45), 360px, var(--slot-h, 42vh));
+  .top-bar h1 {
+    font-size: 1.05rem;
   }
 
-  .space-keys {
-    right: auto;
-    left: calc(var(--wheel-size) / 2 - 50vw + 6px);
+  .day {
+    font-size: 0.65rem;
+    white-space: nowrap;
+  }
+
+  .status {
+    font-size: 0.7rem;
+    white-space: nowrap;
+  }
+
+  .top-buttons {
+    gap: 2px;
+  }
+
+  .open-history {
+    padding: 3px 8px;
   }
 }
 
-.open-dictionary {
+.open-history {
   font: inherit;
   font-size: 0.8rem;
   font-weight: 700;
@@ -894,11 +905,11 @@ body,
   cursor: pointer;
 }
 
-.open-dictionary:hover {
+.open-history:hover {
   border-color: var(--accent);
 }
 
-.dictionary-backdrop {
+.history-backdrop {
   position: fixed;
   inset: 0;
   z-index: 10;
@@ -909,12 +920,12 @@ body,
   backdrop-filter: blur(4px);
 }
 
-.dictionary,
+.history,
 .word-card {
   animation: panel-in 0.15s ease-out;
 }
 
-.dictionary {
+.history {
   width: min(380px, 100%);
   max-height: min(640px, 100%);
   overflow-y: auto;
@@ -925,20 +936,20 @@ body,
   box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
-.dictionary header {
+.history header {
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 
-.dictionary h2 {
+.history h2 {
   margin: 0;
   font-size: 1.3rem;
   font-weight: 900;
   text-shadow: 0 0 10px var(--accent);
 }
 
-.dictionary .close {
+.history .close {
   font-size: 1.1rem;
   color: #fff;
   background: none;
@@ -947,83 +958,66 @@ body,
   opacity: 0.7;
 }
 
-.dictionary .close:hover {
+.history .close:hover {
   opacity: 1;
 }
 
-.dictionary h3 {
-  margin: 18px 0 8px;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  opacity: 0.75;
-}
-
-.dictionary h3 span {
-  margin-left: 6px;
-  opacity: 0.7;
-  font-variant-numeric: tabular-nums;
-}
-
-.word-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.word-list li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  padding: 6px 10px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.word-list .entry {
-  font-weight: 900;
-  letter-spacing: 0.08em;
-}
-
-.word-list .note {
-  font-size: 0.8rem;
-  opacity: 0.65;
-}
-
-.dictionary .empty {
-  margin: 0;
+.history .empty {
+  margin: 14px 0 0;
   font-size: 0.85rem;
   opacity: 0.5;
 }
 
-.word-list .swatch.fill-12 {
-  background: linear-gradient(135deg, var(--g-r), var(--g-o), var(--g-y), var(--g-g), var(--g-b), var(--g-p));
-  opacity: 0.6;
+.guess-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 4px;
 }
 
-.word-list .meaning {
-  flex-basis: 100%;
+.guess-list button {
+  width: 100%;
   display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: 3px;
-  font-size: 0.8rem;
-  line-height: 1.35;
-  color: rgba(255, 255, 255, 0.72);
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  font: inherit;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-align: left;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
 }
 
-.word-list .meaning em {
-  font-style: italic;
-  color: rgba(255, 255, 255, 0.5);
+.guess-list button:hover {
+  background: rgba(255, 255, 255, 0.12);
 }
 
-.word-list .meaning .base {
+/* The guess's number, in the colour it gave the grid. */
+.guess-list .order {
+  min-width: 1.8em;
+  padding: 1px 4px;
   font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.5);
+  letter-spacing: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  border-radius: 5px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--f1) 45%, transparent) 25%,
+    color-mix(in srgb, var(--f2) 45%, transparent) 75%
+  );
+  border: 1px solid color-mix(in srgb, var(--f1) 70%, transparent);
+}
+
+.guess-list .order.fill-12 {
+  background: linear-gradient(135deg, var(--g-r), var(--g-o), var(--g-y), var(--g-g), var(--g-b), var(--g-p));
 }
 
 /* ---------- book buttons and the word card ---------- */
@@ -1050,13 +1044,6 @@ body,
 .book:hover {
   color: #fff;
   background: rgba(255, 255, 255, 0.1);
-}
-
-.word-list .entry .book {
-  display: inline-grid;
-  margin-left: 8px;
-  font-size: 0.95rem;
-  vertical-align: -0.1em;
 }
 
 .word-card-backdrop {

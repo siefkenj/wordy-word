@@ -69,6 +69,15 @@ export function FxCanvas() {
       const next = { left, top, width: right - left, height: bottom - top, dpr };
       if (Object.entries(next).every(([k, v]) => region[k as keyof typeof region] === v)) return;
       Object.assign(region, next);
+      // Sparkles fade out before the sides that stop short of the screen edge (cords and halos stay well
+      // inside). Fading each sparkle is far cheaper on phones than a CSS mask over the canvas.
+      particles.fade = {
+        left: left > 0 ? left : -Infinity,
+        top: top > 0 ? top : -Infinity,
+        right: right < window.innerWidth ? right : Infinity,
+        bottom: bottom < window.innerHeight ? bottom : Infinity,
+        width: EDGE_FADE_PX,
+      };
 
       for (const [canvas, ctx] of [[backCanvas, back], [frontCanvas, front]] as const) {
         Object.assign(canvas.style, {
@@ -77,11 +86,6 @@ export function FxCanvas() {
           width: `${next.width}px`,
           height: `${next.height}px`,
         });
-        // Fade only the sides that stop short of the screen edge.
-        canvas.style.setProperty('--fade-l', `${left > 0 ? EDGE_FADE_PX : 0}px`);
-        canvas.style.setProperty('--fade-t', `${top > 0 ? EDGE_FADE_PX : 0}px`);
-        canvas.style.setProperty('--fade-r', `${right < window.innerWidth ? EDGE_FADE_PX : 0}px`);
-        canvas.style.setProperty('--fade-b', `${bottom < window.innerHeight ? EDGE_FADE_PX : 0}px`);
         canvas.width = Math.round(next.width * dpr);
         canvas.height = Math.round(next.height * dpr);
         // Draw in window (client) coordinates.

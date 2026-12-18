@@ -22,7 +22,8 @@ export const QUALITY_LEVELS: FxQuality[] = [
 ];
 
 const TOP = QUALITY_LEVELS.length - 1;
-const STORAGE_KEY = 'wordy-word:fx-quality';
+// Renamed when the page got cheaper to draw, so levels learned on the slower page start over.
+const STORAGE_KEY = 'wordy-word:fx-quality-2';
 /** Frame intervals are judged in windows of this length. */
 const WINDOW_MS = 500;
 /** Consecutive slow windows before stepping down. */

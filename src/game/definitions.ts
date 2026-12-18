@@ -1,7 +1,6 @@
 /**
- * Definitions from Wiktionary (scripts/build-definitions.mjs), fetched in small pieces only when
- * needed. Short definitions are grouped by a word's first two letters. An entry is senses separated by " | ", each starting with its part
- * of speech ("n. a projectile…"); "@base " at the start means the word is a form of base.
+ * Word meanings from Wiktionary (scripts/build-definitions.mjs), fetched in small pieces only when needed:
+ * a word's full entry comes in a file with the others that begin with the same three letters.
  */
 const cache = new Map<string, Promise<Record<string, unknown>>>();
 /** Files that have arrived, for reading without waiting. */
@@ -28,60 +27,11 @@ function dataFile<T>(path: string): Promise<Record<string, T>> {
   return cache.get(path)! as Promise<Record<string, T>>;
 }
 
-const definitionsFile = (lower: string) => `definitions/${lower.slice(0, 2)}.json`;
 const lexiconFile = (lower: string) => `lexicon/${lower.slice(0, 3)}.json`;
 
-/** Starts fetching the short definitions and full entries of the given words. */
+/** Starts fetching the entries of the given words. */
 export function prefetchMeanings(words: readonly string[]) {
-  for (const word of words) {
-    const lower = word.toLowerCase();
-    dataFile(definitionsFile(lower));
-    dataFile(lexiconFile(lower));
-  }
-}
-
-/** Definitions of the given words (lower or upper case), keyed by the word as given. */
-export async function definitionsOf(words: readonly string[]): Promise<Record<string, string>> {
-  await Promise.all(words.map((word) => dataFile(definitionsFile(word.toLowerCase()))));
-  // A file that failed to arrive (offline) leaves its words out.
-  return collectDefinitions(words, false)!;
-}
-
-/** The same, if every file needed has already arrived; otherwise undefined. */
-export function loadedDefinitionsOf(words: readonly string[]): Record<string, string> | undefined {
-  return collectDefinitions(words, true);
-}
-
-function collectDefinitions(words: readonly string[], needAll: boolean): Record<string, string> | undefined {
-  const out: Record<string, string> = {};
-  for (const word of words) {
-    const lower = word.toLowerCase();
-    const file = loaded.get(definitionsFile(lower));
-    if (!file && needAll) return undefined;
-    const text = file?.[lower];
-    if (typeof text === 'string') out[word] = text;
-  }
-  return out;
-}
-
-export interface Definition {
-  /** Set when the word is a form of another, e.g. "walk" for "walked". */
-  base: string | null;
-  senses: { pos: string; text: string }[];
-}
-
-export function parseDefinition(entry: string): Definition {
-  let rest = entry;
-  let base: string | null = null;
-  if (rest.startsWith('@')) {
-    base = rest.slice(1, rest.indexOf(' '));
-    rest = rest.slice(rest.indexOf(' ') + 1);
-  }
-  const senses = rest.split(' | ').map((sense) => {
-    const space = sense.indexOf(' ');
-    return { pos: sense.slice(0, space), text: sense.slice(space + 1) };
-  });
-  return { base, senses };
+  for (const word of words) dataFile(lexiconFile(word.toLowerCase()));
 }
 
 /** A meaning in a word's card. */
@@ -110,7 +60,7 @@ export interface LexiconEntry {
   also?: SenseGroup[];
 }
 
-/** A word's full entry, fetched with the others that begin with the same three letters. */
+/** A word's entry, or null if there is none. */
 export async function lexiconEntry(word: string): Promise<LexiconEntry | null> {
   const lower = word.toLowerCase();
   return (await dataFile<LexiconEntry>(lexiconFile(lower)))[lower] ?? null;

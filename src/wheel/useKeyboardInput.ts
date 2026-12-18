@@ -5,7 +5,7 @@ import { backspaced, cleared, letterTyped, spaceTyped } from '../store/wheelSlic
 
 /**
  * Typing as an alternative to swiping: letters, Space (before the letters) to shift the word, Backspace, Enter, Escape.
- * Off while something (like the dictionary) is open over the game.
+ * Off while something (like the History) is open over the game.
  */
 export function useKeyboardInput(enabled: boolean) {
   const dispatch = useAppDispatch();

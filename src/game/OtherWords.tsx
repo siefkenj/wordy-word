@@ -5,7 +5,7 @@ import { GRID_WIDTH } from './layout';
 
 /**
  * Guesses that don't exactly fill a hidden word's row, stacked above the grid in their columns; the newest is lowest.
- * Pressing the stack opens it upwards to show the older ones, each with its meanings.
+ * Each has a book for its meanings; pressing the stack opens it upwards to show the older ones.
  */
 export function OtherWords({ onOpenWord }: { onOpenWord: (word: string) => void }) {
   const others = useAppSelector((s) => s.game.others);
@@ -72,19 +72,18 @@ export function OtherWords({ onOpenWord }: { onOpenWord: (word: string) => void 
                 </span>
               ))}
               <span className="book-slot">
-                {open && (
-                  <button
-                    type="button"
-                    className="book"
-                    aria-label={`Meanings of ${word.trimStart()}`}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onOpenWord(word.trimStart());
-                    }}
-                  >
-                    <BookIcon />
-                  </button>
-                )}
+                <button
+                  type="button"
+                  className="book"
+                  aria-label={`Meanings of ${word.trimStart()}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOpenWord(word.trimStart());
+                    e.currentTarget.blur();
+                  }}
+                >
+                  <BookIcon />
+                </button>
               </span>
             </div>
           ))}
