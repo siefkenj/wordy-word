@@ -1,0 +1,14 @@
+{
+  // The environment the game is built in, locally and in CI (.github/workflows/pages.yml). See Dockerfile.
+  "name": "wordy-word",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "vscode",
+  // Installs the tools, then generates the definitions (not committed; see scripts/build-definitions.mjs).
+  "postCreateCommand": "npm ci && npm run definitions",
+  // The dev server listens on 0.0.0.0 (vite.config.ts), so it is reachable from outside the container.
+  "forwardPorts": [5173, 4173],
+  "portsAttributes": {
+    "5173": { "label": "npm run dev" },
+    "4173": { "label": "npm run preview" }
+  }
+}

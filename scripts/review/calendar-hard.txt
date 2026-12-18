@@ -1,0 +1,1858 @@
+# Hard vocab 2026-12-01 to 2031-12-31. ! = obscure word (SCOWL size after it).
+2026-12-01  ERSPDI  die red peri!70 pied!50 pride spider                     
+2026-12-02  EIFLTU  fit let felt lief!50 utile!70 futile                     
+2026-12-03  AERGGL  ale egg rale!70 real lager gargle                        food
+2026-12-04  AEMODR  doe ram dram!50 mare derma!70 roamed                     animals
+2026-12-05  ETCLTA  act ate late tale latte!50 cattle                        
+2026-12-06  SRPIAE  pea pie apse!50 pear sepia!50 praise                     food
+2026-12-07  ERAVBE  are bee aver!50 bear breve!60 beaver                     animals
+2026-12-08  IMLFYR  fly fry miry!60 rimy!70 filmy firmly                     
+2026-12-09  SRAHRE  are err hear rhea!50 share rasher                        
+2026-12-10  ITERNN  net ten tern!50 tine!50 inner intern                     
+2026-12-11  NOAOLG  ago nog!70 agon!70 loan along lagoon                     
+2026-12-12  CSHNIT  hit nth!50 hint inch thin snitch                         
+2026-12-13  NRWRAO  now own warn worn rowan!55 narrow                        
+2026-12-14  SLCMUE  leu!70 sum use clue slue!50 muscle                       
+2026-12-15  DOEEDC  doe odd code eddo!70 coded decode                        
+2026-12-16  EVTRER  err eve vet ever rete!70 revert                          
+2026-12-17  VGSAEA  age vas!70 gave saga save savage                         
+2026-12-18  UEBLTL  bet ell!50 leu!70 blue tell bullet                       
+2026-12-19  PRMOIT  opt top omit port topi!55 import                         
+2026-12-20  ERRAKN  are err ran kern!70 near ranker                          
+2026-12-21  MSEOIP  ism!50 poi!50 poem some poise impose                     
+2026-12-22  KDEARP  are kea!70 dare dark drape parked                        
+2026-12-23  DDNEWI  die wen!50 wend!50 wide dined winded                     
+2026-12-24  DHEEMS  see she deem meed!60 seem meshed                         
+2026-12-25  GOMNCI  gin ion nim!70 coin icon coming                          
+2026-12-26  PEAYRP  are rya!70 pray year apery!70 prepay                     
+2026-12-27  AROHTU  art hat hot rota!55 taro!50 author                       
+2026-12-28  PCRUSE  cup use cure puce!55 sucre!70 spruce                     
+2026-12-29  POTRID  rid top drop port topi!55 tripod                         
+2026-12-30  ASTRYH  art hat ashy!50 stay trash trashy                        
+2026-12-31  LOLCAW  all awl!50 call cowl!50 allow callow                     
+2027-01-01  TMSLYO  sty!50 tom!50 lost most slot mostly                      
+2027-01-02  OIPCSE  ice pie cope peso!50 scope copies                        
+2027-01-03  AMNUEC  can man men acme!50 mean acumen                          
+2027-01-04  SDETER  ted!55 reed seed tree ester!50 desert                    plants
+2027-01-05  RTRSAE  are eta!50 east erst!60 stare arrest                     
+2027-01-06  LPETOI  let lie tole!60 topi!55 pilot polite                     
+2027-01-07  SUMEMR  emu!50 sum sure user muser!70 summer                     
+2027-01-08  EEDSRV  red see ever sere!50 serve served                        
+2027-01-09  ORFEWL  few owl fowl wolf rowel!50 flower                        animals
+2027-01-10  LIAYNG  any lay glia!70 yang!55 lying laying                     
+2027-01-11  ICODVE  cod doe cedi!70 dove video voiced                        animals
+2027-01-12  TANYSI  any sat anti!50 stay antsy!55 sanity                     
+2027-01-13  RHECPA  ape hap!60 carp hare perch preach                        animals
+2027-01-14  OLHUSD  duo old hold ludo!55 sold should                         
+2027-01-15  NRIITG  gin tin grin grit ring tiring                            
+2027-01-16  CAPOTR  cat rat atop!50 carp copra!50 captor                     animals
+2027-01-17  IDLJET  die lei!50 edit lied tiled jilted                        
+2027-01-18  IRFEHE  her hie!50 fire free here heifer                         
+2027-01-19  RWBOOR  bow orb!50 row boor brow borrow                          
+2027-01-20  GBAEML  ale lam!50 lamb meal bagel gamble                        food
+2027-01-21  DEENVT  end ted!55 even need event vented                        
+2027-01-22  REAAPP  are per area papa paper appear                           
+2027-01-23  USPEPR  per use pure sure sprue!70 supper                        
+2027-01-24  CHAECN  ace can ache each cache chance                           
+2027-01-25  NANMGI  aim gam!70 man gain main naming                          
+2027-01-26  IGGRAN  air gar!60 gain rain grain raging                        
+2027-01-27  NDSERE  end red need rede!70 dense sender                        
+2027-01-28  EGBINB  beg big neb!70 begin being ebbing                        
+2027-01-29  IEYNLC  ice ley!70 yin!55 line nice nicely                       
+2027-01-30  NEEFRI  fee fen erne!70 fine finer refine                        
+2027-01-31  NDRABY  any bad band nary!50 brand brandy                        
+2027-02-01  ATIYDN  aid any day dint!50 tidy dainty                          
+2027-02-02  IDSEOL  die doe lied lode!50 solid soiled                        
+2027-02-03  LLBWOE  low owe blow boll!50 below bellow                        
+2027-02-04  STEUSB  bet bus but best suet!50 subset                          
+2027-02-05  UNTRAO  ant rat tau!60 tarn!55 tuna outran                       animals
+2027-02-06  LBGOLA  ago all log bola!50 boll!50 global                       
+2027-02-07  OLWLEF  few owl floe!50 fowl wolf fellow                         animals
+2027-02-08  EDLIDR  die lei!50 lied riel!70 dried riddle                     
+2027-02-09  ELYMAN  ale yam amyl!70 meal manly namely                        food
+2027-02-10  ENINVT  net ten tie nine tine!50 invent                          
+2027-02-11  YSTEDA  sty!50 yea!50 date east yeast stayed                     
+2027-02-12  HREAND  are ear hand head heard harden                           body
+2027-02-13  ARIOND  aid air rain road nadir!50 ordain                        
+2027-02-14  ARESDT  are art dare sate!50 aster!50 stared                     
+2027-02-15  ASOTCC  act cat coca!60 oast!70 coast accost                     
+2027-02-16  KRELTA  elk rat lark tare!50 latke!70 talker                     animals
+2027-02-17  MILRPE  lie per mile rime!50 miler!50 limper                     
+2027-02-18  GIMEAR  age aim game gear ramie!60 mirage                        
+2027-02-19  ISUQRT  its sir sit quit suit squirt                             
+2027-02-20  IRBEUS  bus use rise rube!50 sure buries                         
+2027-02-21  ADEMGA  age mad game mead!50 adage damage                        
+2027-02-22  GCONID  dog nog!70 coin icon dingo!50 coding                     
+2027-02-23  CNTEDE  end net ted!55 cent need decent                          
+2027-02-24  GNIIHD  dig din gin hid hind hiding                              
+2027-02-25  CEURSO  our use core euro!50 cruse!60 course                     
+2027-02-26  CAESDR  are car dace!60 sard!70 cased sacred                     
+2027-02-27  HEAGRT  age are hate rhea!50 hater!50 gather                     
+2027-02-28  TPSLIN  sit tin list pint split splint                           
+2027-03-01  ECFHDA  fed had chad!70 each faced chafed                        
+2027-03-02  SDNESE  end see need ness!70 sense sensed                        
+2027-03-03  WOEKDR  doe owe drew word dower!60 worked                        
+2027-03-04  OFEDLO  doe fed food oleo!50 flood fooled                        
+2027-03-05  AMETUL  ale tea meal meat ulema!70 amulet                        food
+2027-03-06  OENARG  age erg!50 goer!55 gone range orange                     
+2027-03-07  UGNIYB  big bug buy nib!50 nub!50 buying                         
+2027-03-08  BDROIF  bid fob!50 rid bird brio!70 forbid                       
+2027-03-09  RSGASY  gar!60 gas rag say grass grassy                          
+2027-03-10  LIFDLE  die fed dell!50 fell field filled                        
+2027-03-11  IRESST  set sit rest rise tress!50 resist                        
+2027-03-12  ENEDDE  den end deed need ended needed                           
+2027-03-13  EGDRAE  age gad!50 dare dear agree agreed                        
+2027-03-14  TSYUTR  rut try rust trust tryst!50 trusty                       
+2027-03-15  TBOLTE  bet let lot bole!50 tole!60 bottle                       
+2027-03-16  TOTOAM  mot!60 tat!50 atom moat motto tomato                     
+2027-03-17  ELEMYR  eye ley!70 mere rely leery merely                        
+2027-03-18  DAHIOR  aid air hair hard aroid!70 hairdo                        
+2027-03-19  NIELUK  ink lie kine!60 like inkle!70 unlike                     
+2027-03-20  DLACEK  ace led deal kale!50 laced lacked                        
+2027-03-21  DTIEDI  die ted!55 tie edit tied tidied                          
+2027-03-22  OPCKTE  opt top cope kept pock!50 pocket                         
+2027-03-23  TUSLAE  ale tea salt sate!50 least salute                        food
+2027-03-24  EANMHU  emu!50 man hame!70 mean human humane                     
+2027-03-25  DLEMAS  led mad dale!50 deal medal damsel                        
+2027-03-26  DCIPTE  die ice cedi!70 pied!50 cited depict                     
+2027-03-27  ECUKRP  cue cup per cure ecru!50 pucker                          
+2027-03-28  IADRAF  aid air far fair raid afraid                             
+2027-03-29  NNOERW  new wen!50 none worn owner renown                        
+2027-03-30  YDIRNG  dry yin!55 gird!50 ring dying drying                     
+2027-03-31  AMRDER  are arm dare dear rearm!50 marred                        
+2027-04-01  SHOCTC  hot sot!50 cosh!55 cost host scotch                      
+2027-04-02  GNDIAI  aid and dig gad!50 gain aiding                           
+2027-04-03  BPOHIS  hip his phi!60 ship shop bishop                          
+2027-04-04  MDEOET  doe met deem meet mote!50 demote                         
+2027-04-05  RUDKLE  eld!70 lek!70 lurk rule ruled lurked                     
+2027-04-06  LLEATY  all ate late teal!50 alley lately                        
+2027-04-07  COEVRT  rot tor!50 core over recto!55 vector                     
+2027-04-08  ROHNPA  rap rho!50 harp horn apron orphan                        music
+2027-04-09  LAEFDE  eld!70 lea!50 deal feed feel leafed                      
+2027-04-10  FGITHL  fit hit gift lift fight flight                           
+2027-04-11  AFLDUE  due leu!70 dale!50 deal lead feudal                      
+2027-04-12  NENRIS  sin sir nine rise serin!70 sinner                        
+2027-04-13  GNYAIS  any gas yin!55 gain yang!55 saying                       
+2027-04-14  ROSDTE  doe sot!50 rest sort store sorted                        
+2027-04-15  LSTMOA  lot sot!50 also last lost almost                         
+2027-04-16  DDNCAE  add can dace!60 dead dance danced                        
+2027-04-17  SASBTE  ate bat bass bast!50 beast basest                        animals
+2027-04-18  BETINT  bet bit net bitt!70 tine!50 bitten                       
+2027-04-19  IRALDA  aid air ala!70 dial lira!50 radial                       
+2027-04-20  NNTFIA  aft!50 fan fit tin faint infant                          
+2027-04-21  CBTMOA  bat boa cat ambo!70 boat combat                          animals
+2027-04-22  VSEESL  lev!70 see lees!50 less elves vessel                     
+2027-04-23  OGFERD  doe dog doge!60 frog defog!55 forged                     animals
+2027-04-24  HATRDE  ear eta!50 head tare!50 heart hatred                     body
+2027-04-25  ULQCEI  ice lei!50 leu!70 clue lice clique                       
+2027-04-26  ORXTEH  her hot hero tore throe!50 exhort                        
+2027-04-27  EACLER  are lea!50 care race creel!50 cereal                     
+2027-04-28  ADNIDC  add aid and can acid candid                              
+2027-04-29  WEVLTE  let lev!70 vet wet welt twelve                           
+2027-04-30  RDWNOE  doe end done down dower!60 wonder                        
+2027-05-01  TWKCIE  ice tie cite tick twice wicket                           
+2027-05-02  MITAEN  tam!50 tea meat mint anime!50 inmate                     food
+2027-05-03  UISREQ  sir use rise sure user squire                            
+2027-05-04  RERETG  erg!50 err get tree egret!50 regret                      
+2027-05-05  BLILDE  bed bid bill dell!50 libel billed                        
+2027-05-06  OERRWG  err owe row goer!55 grow grower                          
+2027-05-07  ESTRAK  are eta!50 east sate!50 stake skater                     
+2027-05-08  EREFBO  for orb!50 beef bore free before                         
+2027-05-09  EFATRT  eft!70 tea tare!50 tart treat fatter                     food
+2027-05-10  EIDRTO  ted!55 tor!50 edit ride tried editor                     
+2027-05-11  EYTAMS  tea yam east meat seamy!50 steamy                        food
+2027-05-12  EDANIL  aid die dale!50 deal ideal nailed                        
+2027-05-13  RVEUDO  doe due euro!50 over drove devour                        
+2027-05-14  SREUEF  see use free serf!50 reuse refuse                        
+2027-05-15  PESARC  are pea apse!50 pear caper scrape                        food
+2027-05-16  YLONFD  fly old yon!50 fold only fondly                          
+2027-05-17  VELLAY  all lay ally vale!50 alley valley                        
+2027-05-18  KOSDEM  doe ode desk moke!70 smoke smoked                        
+2027-05-19  LOEMYP  elm lop mole poem pome!70 employ                         
+2027-05-20  MOINWN  nim!70 now own win won minnow                            
+2027-05-21  ECTSNA  act ate case scat!50 caste stance                        
+2027-05-22  ENEXPD  den end pen deep peen!60 expend                          
+2027-05-23  SWAGEE  age gas saw ease swag!50 sewage                          
+2027-05-24  LELOYN  ell!50 yon!50 lone only yell lonely                      
+2027-05-25  BHAUSM  bus has sum bash bush ambush                             
+2027-05-26  LARHOC  arc car hoar!70 orca!70 carol choral                     
+2027-05-27  OLFIDE  die doe file lido!55 field foiled                        
+2027-05-28  RAPIRE  pea pie pear peri!70 riper repair                        food
+2027-05-29  NHDDIE  die hie!50 died hide dined hidden                        
+2027-05-30  ERNPEO  one pen peen!60 pone!50 prone opener                     
+2027-05-31  IMSADR  aid aim air dram!50 said disarm                          
+2027-06-01  ESLTUS  let set use less suet!50 tussle                          
+2027-06-02  ELNUNT  let leu!70 tun!50 lent tune tunnel                       
+2027-06-03  HBYREE  bey!60 eye her byre!55 here hereby                       
+2027-06-04  IEBLRD  bed bid bier!50 brie!55 bride bridle                     
+2027-06-05  LDERUC  due led clue ecru!50 crude curdle                        
+2027-06-06  ODRLIF  oil old rid fold roil!50 florid                          
+2027-06-07  SUTEDR  due red set erst!60 rest rusted                          
+2027-06-08  ATRHER  are eta!50 hate hear earth rather                        
+2027-06-09  EOODDM  doe odd eddo!70 mode domed doomed                        
+2027-06-10  LENFLA  all ell!50 fall fell flan!50 fallen                      
+2027-06-11  RUPEES  see use pure sure sprue!70 peruse                        
+2027-06-12  ELSPEA  ape eel ease seal sepal!50 asleep                        animals
+2027-06-13  EIRVEW  eve ewe ever ewer!50 weir!50 review                      
+2027-06-14  EDNIRN  die end nine ride renin!70 dinner                        
+2027-06-15  TEAYIG  age ate yea!50 gate yeti gaiety                          
+2027-06-16  TRETBE  bee bet rete!70 tree beret better                        
+2027-06-17  TUNORD  dun!50 not rout turn round rotund                        
+2027-06-18  VLIRES  lie sir live rive!60 liver silver                        
+2027-06-19  GRDEBI  bed erg!50 brig!50 ride bride bridge                     
+2027-06-20  ESPYDE  eye see deep espy!50 speed speedy                        
+2027-06-21  ARHMTW  arm maw!50 harm warm wrath warmth                        
+2027-06-22  TKNAGI  gin tin anti!50 gain kiang!70 taking                     
+2027-06-23  PAEORL  ale pea aloe!50 pear opera parole                        food
+2027-06-24  EADBLC  bad eld!70 able dale!50 blade cabled                     
+2027-06-25  TIHEGH  get hie!50 hit high eight eighth                         
+2027-06-26  UTNRIP  put tun!50 pint trip input turnip                        
+2027-06-27  WIRTEA  air are tare!50 weir!50 water waiter                     
+2027-06-28  RTFESA  are eta!50 east serf!50 after faster                     
+2027-06-29  BNMELI  lie men bine!70 limn!50 line nimble                      
+2027-06-30  MTMONE  men net tom!50 mote!50 note moment                       
+2027-07-01  THOLCB  hob!50 hot bolt both cloth blotch                        
+2027-07-02  AGEVRR  age are aver!50 rare raver!55 graver                     
+2027-07-03  THISLG  hit sit list this light slight                           
+2027-07-04  NGEARV  age are nave!50 vena!70 grave graven                     
+2027-07-05  OTWELR  let lot role wort!60 owlet!50 trowel                     
+2027-07-06  ISWUEN  new wen!50 wine wise sinew unwise                        
+2027-07-07  KNIEYD  die end dyne!70 kind dinky!50 kidney                     
+2027-07-08  TUNREU  net tun!50 true tune tuner untrue                        
+2027-07-09  CIDBEO  bed bid die cedi!70 code bodice                          
+2027-07-10  DRDNEA  add are dare nard!70 adder!50 darned                     
+2027-07-11  EIWBEN  neb!70 new win bine!70 wine newbie                       
+2027-07-12  AMEDNT  ate eat date mead!50 meant tandem                        
+2027-07-13  ANWVIG  awn!60 van win gain wain!60 waving                       
+2027-07-14  WSAHED  haw!50 sad head shad!50 shade washed                     
+2027-07-15  ENOGYX  ego one yen exon!60 onyx!50 oxygen                       
+2027-07-16  ITYFAR  air art arty!50 fair fairy ratify                        
+2027-07-17  BTKCEU  bet but cut beck!50 buck bucket                          
+2027-07-18  ELIGRD  die lei!50 girl lied dirge girdle                        
+2027-07-19  LYPOPF  fly fop!50 flop ploy polyp floppy                        
+2027-07-20  ETOSRR  err set rest torr!70 retro!55 resort                     
+2027-07-21  NCDREA  are can nard!70 rand!55 dance dancer                     
+2027-07-22  HTAOTR  art hat hot rota!55 taro!50 throat                       
+2027-07-23  ITNFEC  eft!70 fit cent tine!50 feint infect                     
+2027-07-24  IBTRLA  air art aril!70 rial!60 trial tribal                     
+2027-07-25  UGEALP  age gap pug!50 ague!50 page plague                       
+2027-07-26  ERISAE  air are ease sere!50 arise easier                        
+2027-07-27  RHGUNY  gun guy run hung rung hungry                             
+2027-07-28  IKSRFY  fry sir sky kris!70 risky frisky                         
+2027-07-29  GGNRIO  gig nor grog!50 ring going goring                        
+2027-07-30  QSUEEL  leu!70 see sue use seel!70 sequel                        
+2027-07-31  ACTUDB  bat cat cub abut!50 daub abduct                          animals
+2027-08-01  DEEEFR  fed red feed rede!70 freed feeder                        
+2027-08-02  OTUETS  out set sett!55 test stout outset                        
+2027-08-03  BESIED  bed bid die seed side beside                             
+2027-08-04  HSEUDB  bed bus due bush used bushed                             
+2027-08-05  RAETTL  ale tea tart teal!50 treat latter                        food
+2027-08-06  HCSEDA  had sad dace!60 shad!50 cased chased                     
+2027-08-07  RALWSP  law raw saw pawl!50 swap sprawl                          
+2027-08-08  GAKNIW  awn!60 win akin gain king waking                         
+2027-08-09  GERUBL  bug leg blue burg!50 bugle bugler                        
+2027-08-10  ILEDDF  die fed file lief!50 felid!70 fiddle                     
+2027-08-11  YLUHEG  guy ley!70 huge luge!55 ugly hugely                      
+2027-08-12  TTEYIN  net ten tie tine!50 tiny entity                          
+2027-08-13  AEABLR  alb!50 are able area blear!60 arable                     
+2027-08-14  LTSYLA  all sty!50 last stay slaty!70 lastly                     
+2027-08-15  RVATII  air art rat vat via trivia                               
+2027-08-16  EEHDLA  lea!50 led deal head held healed                         
+2027-08-17  IEMRTP  met tie peri!70 rime!50 merit permit                     
+2027-08-18  TLMEHE  let met meet them theme helmet                           
+2027-08-19  TUONGE  gut toe tun!50 gone note tongue                          body
+2027-08-20  LERAEN  are ran near real ranee!55 leaner                        
+2027-08-21  NOEIPG  ego one pen pone!50 pong!55 pigeon                       
+2027-08-22  IEGNTI  get net ten tie tinge ignite                             
+2027-08-23  ODYBON  boy yob!55 body bond bony nobody                         
+2027-08-24  DLDAEO  add doe dado!50 lode!50 doled loaded                     
+2027-08-25  SCENAE  can see case ease cense!70 encase                        
+2027-08-26  NLMAET  ale tea meal meat ament!70 mental                        food
+2027-08-27  EMLDET  led let ted!55 deem meed!60 melted                       
+2027-08-28  TEHRUN  net run hunt tern!50 tuner hunter                        
+2027-08-29  RSLIAP  air lip lira!50 pair slip spiral                         
+2027-08-30  CDSAEE  sad see case dace!60 cease ceased                        
+2027-08-31  EARUCC  are car care ecru!50 urea!50 accrue                      
+2027-09-01  COONYL  coo coy cloy!50 loco!50 colon colony                     
+2027-09-02  NTILUS  sit sun list suit unlit!55 insult                        
+2027-09-03  DMAPEP  mad map pad made mead!50 mapped                          
+2027-09-04  ROCDEN  doe end code core crone!50 corned                        
+2027-09-05  DMLYEO  doe led lode!50 ylem!70 model melody                     
+2027-09-06  UDSBAE  bad bed abed!50 beau!50 abuse abused                     
+2027-09-07  DURETN  due tun!50 tend true under turned                        
+2027-09-08  WADLDE  add law dead deal addle!50 dawdle                        
+2027-09-09  ITTLER  let lie riel!70 tile tiler!55 litter                     
+2027-09-10  GFDTEI  eft!70 ted!55 edit tied fetid fidget                     
+2027-09-11  IYTPNG  yin!55 yip!50 pint pity tying typing                     
+2027-09-12  LSYPPO  pop sol!50 plop ploy soppy!50 sloppy                     
+2027-09-13  PMLISY  ism!50 yip!50 lisp slip imply simply                     
+2027-09-14  TPEMRE  met per meet rete!70 meter temper                        
+2027-09-15  YLWAAS  law lay saw slaw!50 yawl!50 always                       
+2027-09-16  REKDFO  doe fed red fork rode forked                             
+2027-09-17  NARREE  are err ran erne!70 near nearer                          
+2027-09-18  ELVTOR  let lot love vole!50 trove!60 revolt                     
+2027-09-19  NIECYT  ice net cent city tine!50 nicety                         
+2027-09-20  TAKRNE  are art tare!50 tern!50 taken tanker                     
+2027-09-21  PEACLR  ale pea pear rale!70 caper parcel                        food
+2027-09-22  ERCNTE  net ten cent tern!50 terce!70 recent                     
+2027-09-23  NIICTE  ice net ten cent tine!50 incite                          
+2027-09-24  LPHDEE  eld!70 hep!50 deep held help helped                      
+2027-09-25  UETBAP  ape bat pet beau!50 tape upbeat                          animals
+2027-09-26  NMTYIU  tin tun!50 mint unit unity mutiny                        
+2027-09-27  ETEESM  met see set meet seem esteem                             
+2027-09-28  ITNRAO  air art anti!50 taro!50 train ration                     
+2027-09-29  BKEUDC  cub cud!50 buck duck cubed bucked                        animals
+2027-09-30  LDREAO  are doe aloe!50 dare alder!50 loader                     
+2027-10-01  ESNUDD  due dun!50 end send used sudden                          
+2027-10-02  RDTEDA  add eta!50 dare date adder!50 traded                     
+2027-10-03  OSPLIT  lot oil list lost posit!50 pistol                        
+2027-10-04  REDINV  die end ride rive!60 drive driven                        
+2027-10-05  LPLUED  due ell!50 dull pule!60 pull pulled                      
+2027-10-06  NROMAT  ant ram rat roan!50 manor matron                         animals
+2027-10-07  STEELD  led let else seed steed!50 eldest                        
+2027-10-08  ALYCBM  cay!60 yam clam lamb balmy cymbal                        food
+2027-10-09  INMDRE  die mid!50 mind mine diner remind                        
+2027-10-10  AYRUGS  gas guy rag say gyrus!70 sugary                          
+2027-10-11  RNGIAB  gin rib bran brig!50 bring baring                        food
+2027-10-12  DMREDA  add are dare dead derma!70 madder                        
+2027-10-13  ANHRCO  can roc!70 arch char acorn anchor                        
+2027-10-14  DRSIKE  die kid desk dirk!50 dries risked                        
+2027-10-15  ELPPRU  pep per pule!60 purl!50 upper purple                     
+2027-10-16  TRVEAD  are art aver!50 tare!50 trade advert                     
+2027-10-17  ONRFIM  for nim!70 firm form minor inform                        
+2027-10-18  AECSLD  led sad case dace!60 scale scaled                        
+2027-10-19  IERCFE  fee ice fire free rice fierce                            
+2027-10-20  TYIHEG  get hie!50 they yeti eight eighty                        
+2027-10-21  TSORYM  soy!50 try most tyro!50 story stormy                     
+2027-10-22  RAPIMI  aim air arm pair pram impair                             
+2027-10-23  OHLOWL  loo!55 low who howl wool hollow                          
+2027-10-24  LIUDET  die eld!70 edit lied tiled dilute                        
+2027-10-25  RYINAB  air any nary!50 rain brain binary                        
+2027-10-26  NEOCUP  cup one cope puce!55 coupe!50 pounce                     
+2027-10-27  SAOEHR  are rho!50 hear hoar!70 horse ashore                     
+2027-10-28  INDISE  die end send side indie!55 inside                        
+2027-10-29  NPATIG  ant pig gnat pita!50 giant taping                        animals
+2027-10-30  KATINE  ate eat anti!50 tine!50 taken intake                     
+2027-10-31  SUSTNE  net set tun!50 sent suet!50 sunset                       
+2027-11-01  DWREOC  cod cow doe crow coder!60 crowed                         animals
+2027-11-02  GLEUTL  ell!50 get leg luge!55 tell gullet                       
+2027-11-03  RRAPEE  are err per parr!70 rare reaper                          
+2027-11-04  ILNIDA  aid and anil!70 lain land inlaid                         
+2027-11-05  CPUTEA  ape cat pet puce!55 taupe!50 teacup                      animals
+2027-11-06  WREITR  err tie weir!50 wire write writer                        
+2027-11-07  AYLEDD  add day dead deal addle!50 deadly                        
+2027-11-08  ESIVLT  lei!50 lev!70 tie veil vest vilest                       clothing
+2027-11-09  PTENUA  ant ape pet pent!50 tuna peanut                          animals
+2027-11-10  RCOENS  one son core once crone!50 censor                        
+2027-11-11  UEURNS  run sun sure urus!70 nurse unsure                        
+2027-11-12  IMSRYE  sir yes miry!60 rise miser misery                        
+2027-11-13  EOHGAM  age moa!70 game hame!70 omega homage                     
+2027-11-14  EDVANT  ate eat end nave!50 vena!70 advent                       
+2027-11-15  ARDNUT  ant rat tarn!55 tuna daunt tundra                        animals
+2027-11-16  RNEEUT  net run erne!70 tree enter neuter                        
+2027-11-17  LDTNEA  ate eat dale!50 teal!50 dealt dental                     
+2027-11-18  NTDIEN  die end net edit tine!50 intend                          
+2027-11-19  ETTBIR  bet bit bite brie!55 tribe bitter                        
+2027-11-20  OPYLRO  loo!55 pro loop pool ropy!55 poorly                      
+2027-11-21  UTJNAY  ant jay tuna yuan!55 jaunt jaunty                        animals
+2027-11-22  RCOENR  err one roc!70 cero!70 core corner                       
+2027-11-23  XPRIEE  per pie rip peer peri!70 expire                          
+2027-11-24  CTYUON  cut not out yon!50 count county                          
+2027-11-25  NYTHIL  hit nth!50 yin!55 hint thin thinly                       
+2027-11-26  DEOSEP  doe see epos!70 peso!50 speed depose                     
+2027-11-27  LTSEOC  let sol!50 cost cote!50 close closet                     
+2027-11-28  JGAAUR  jar jug rug agar!50 gaur!70 jaguar                       home
+2027-11-29  RCAOSE  are car cero!70 orca!70 score coarse                     
+2027-11-30  REATVL  ale tea lave!60 veal alter travel                        food
+2027-12-01  NESKIC  ice ink neck nice snick!55 sicken                        
+2027-12-02  UNDEHT  due nth!50 hunt tend tuned hunted                        
+2027-12-03  NZCHTI  hit nth!50 hint inch thin chintz                         
+2027-12-04  LBLAIE  alb!50 lea!50 able ball label liable                     
+2027-12-05  ARESPR  are err rare rear asper!70 sparer                        
+2027-12-06  AWORMR  arm moa!70 warm worm arrow marrow                        
+2027-12-07  EAGTDS  age ate date east degas!60 staged                        
+2027-12-08  SOENRP  one pen open peso!50 prone person                        
+2027-12-09  CPRTIS  its sit spit trip sprit!70 script                        
+2027-12-10  RENTES  net see rest sere!50 enter resent                        
+2027-12-11  ERESAC  are car care sere!50 scree!55 crease                     
+2027-12-12  ITYRKC  cry try city rick!50 trick tricky                        
+2027-12-13  YUNSEA  any say yea!50 easy sane uneasy                          
+2027-12-14  BELGIO  big leg boil bole!50 bogie!50 oblige                     
+2027-12-15  NARUET  ant rat tarn!55 tuna tuner nature                        animals
+2027-12-16  LIGNAP  alp!60 gap gain pain lapin!60 paling                     
+2027-12-17  ERERPF  err per free peer refer prefer                           
+2027-12-18  OECVLN  one love vole!50 clone novel cloven                      
+2027-12-19  DEEAND  add end dead need ended deaden                           
+2027-12-20  RUSNHO  run son sun hour nosh!50 onrush                          
+2027-12-21  NUAOTG  ant gnu gnat goat guano!50 nougat                        animals
+2027-12-22  OGTSIP  poi!50 sit post spot stop spigot                         
+2027-12-23  LREAIS  air are aril!70 lira!50 arise serial                     
+2027-12-24  EOMNLS  men one enol!70 sloe!50 lemon solemn                     
+2027-12-25  TEOHMR  her hot home mote!50 other mother                        
+2027-12-26  DNLAOM  mad man land load monad!70 almond                        
+2027-12-27  TGNSRO  not son snog!55 sort snort strong                        
+2027-12-28  REDCAB  are bad bear card debar!50 braced                        
+2027-12-29  YOTCUR  cry cut troy!50 yurt!60 court outcry                     
+2027-12-30  SGUOTH  hot sot!50 host tosh!55 south sought                     
+2027-12-31  LDALGY  all gad!50 glad lady dally gladly                        
+2028-01-01  NSZEOO  one son sone!70 soon ozone snooze                        
+2028-01-02  EACRHS  are car care rhea!50 crash search                        
+2028-01-03  MTUIMS  ism!50 sit sum must suit summit                          
+2028-01-04  ATGRNE  ant rat gnat tern!50 grant garnet                        animals
+2028-01-05  FNOSUI  fun son sou!55 info onus fusion                          
+2028-01-06  DVSAIE  aid vas!70 idea said aside advise                        
+2028-01-07  HSCOEO  coo she coho!60 cosh!55 chose choose                     
+2028-01-08  SDIEME  die mid!50 deem meed!60 seem demise                      
+2028-01-09  EMITBR  bet bit berm!50 bite merit timber                        
+2028-01-10  XEEPTR  per pet rete!70 tree exert expert                        
+2028-01-11  UIETSS  set sit site suet!50 issue tissue                        
+2028-01-12  REGAAV  age are agar!50 area agave!50 ravage                     
+2028-01-13  ODNMAR  arm mad dram!50 roan!50 adorn random                     
+2028-01-14  DGNSEI  die end send side deign design                           
+2028-01-15  OAMHTF  fat hat hot atom haft!50 fathom                          
+2028-01-16  DIROPE  die doe drop pied!50 pride period                        
+2028-01-17  ATBIND  aid bad nib!50 adit!70 band bandit                       
+2028-01-18  TSLDOI  lot oil dolt!50 lido!55 solid stolid                     
+2028-01-19  UFRDEN  due dun!50 fund rend unfed!60 refund                     
+2028-01-20  DUAENR  are dun!50 dare urea!50 under unread                     
+2028-01-21  HSOMTO  hot too host most sooth!50 smooth                        
+2028-01-22  HINCLE  hie!50 ice inch line cline!70 lichen                     
+2028-01-23  SDACEN  can end case dace!60 cased ascend                        
+2028-01-24  SNWETE  net wen!50 sent west sweet newest                        
+2028-01-25  LIDLYW  ill lid dill wild will wildly                            
+2028-01-26  ALEMEF  fee lam!50 alee!70 feel flame female                     
+2028-01-27  WDRNAO  now own down draw rowan!55 onward                        
+2028-01-28  DMAIDY  add aid mid!50 dyad!70 maid midday                       
+2028-01-29  ROKREW  err owe row wore work worker                             
+2028-01-30  REENRD  end err erne!70 need erred render                        
+2028-01-31  FBFELA  lab lea!50 able leaf fable baffle                        
+2028-02-01  ORUTOP  out tor!50 poor port troop uproot                        
+2028-02-02  FYSTRO  oft!50 soy!50 soft sort story frosty                     
+2028-02-03  PIRNEC  ice pen nice peri!70 price prince                        
+2028-02-04  CLPNIE  ice lei!50 lie line nice pencil                          
+2028-02-05  MTEUSR  set sum must suet!50 serum muster                        
+2028-02-06  BICUGN  bug cub gib!70 gnu nub!50 cubing                         animals
+2028-02-07  ESECLT  let see lees!50 seel!70 elect select                     
+2028-02-08  EATTRP  pea tea pear tare!50 treat patter                        food
+2028-02-09  NIEAMC  aim can main mica!50 manic cinema                        
+2028-02-10  CRNSEE  see seen seer scene scree!55 screen                      
+2028-02-11  JINGOK  gin ink nog!70 join king joking                          
+2028-02-12  ATMTER  tam!50 tea meat tart treat matter                        food
+2028-02-13  SSTEFA  ate eat fess!55 sate!50 asset safest                     
+2028-02-14  NIFLGY  fly gin nil yin!55 lying flying                          
+2028-02-15  SONETL  let lot lose lost lento!60 stolen                        
+2028-02-16  NUDESR  due dun!50 send surd!70 under nursed                     
+2028-02-17  UUNESD  due dun!50 send used undue unused                        
+2028-02-18  YTRAGE  age gat!70 rate year teary!50 gyrate                     
+2028-02-19  CAENTC  act eta!50 cent neat enact accent                        
+2028-02-20  INHCTE  hie!50 hit cent hint chine!60 ethnic                     
+2028-02-21  OESNNT  net sot!50 none note tenon!50 sonnet                     
+2028-02-22  IGCTAN  ant cat anti!50 gnat actin!70 acting                     animals
+2028-02-23  NASIVG  gas van vas!70 gain sign saving                          
+2028-02-24  SATTEE  ate eat ease stet!60 state estate                        
+2028-02-25  NDOOEL  doe end done oleo!50 olden noodle                        
+2028-02-26  RRDEEA  are err dare rede!70 drear!55 reader                     
+2028-02-27  DGEDUI  die due died dude guide guided                           
+2028-02-28  AESNNI  sea sin nine sane senna!50 insane                        
+2028-02-29  DPAYEL  day lea!50 deal lady delay played                        
+2028-03-01  RFAEHS  are far fear serf!50 fresh afresh                        
+2028-03-02  ASTDEL  ale tea salt sate!50 stead!50 lasted                     food
+2028-03-03  DEORTN  doe end done tern!50 toner!50 rodent                     
+2028-03-04  GZRDEA  age erg!50 adze!50 dare grade grazed                     
+2028-03-05  ESLUNS  sue sun use less slue!50 unless                          
+2028-03-06  ACHRBE  are bear crab hare caber!55 breach                       animals
+2028-03-07  VERSIE  see sir rive!60 sere!50 serve revise                     
+2028-03-08  OLDYUC  old you cold ludo!55 could cloudy                        
+2028-03-09  KPAEDC  ace kea!70 pack peak caked packed                        
+2028-03-10  ASYUBW  bus buy yaw!50 busy swab subway                          
+2028-03-11  MOSNRE  men one more sone!70 meson!60 sermon                     
+2028-03-12  NIREGG  egg gin grin ring reign ginger                           food
+2028-03-13  LELDIW  die ell!50 lied well dwell willed                        
+2028-03-14  GEPONS  one pen son peso!50 pons!70 sponge                       
+2028-03-15  COILDE  die doe cole!70 lido!55 oiled coiled                     
+2028-03-16  INGCRA  air can gain rain cairn!50 caring                        
+2028-03-17  TPDITE  die ted!55 edit pied!50 tepid pitted                     
+2028-03-18  RRVDIE  die err ride rive!60 drive driver                        
+2028-03-19  RCNEAK  are can care kern!70 nacre!50 canker                     
+2028-03-20  SNELPE  pen see lees!50 peen!60 sleep spleen                     
+2028-03-21  ESYOTR  set soy!50 rest troy!50 store oyster                     
+2028-03-22  EDANXP  end pax!70 pen apex neap!60 expand                       
+2028-03-23  KIAMNG  gam!70 nim!70 gain king main making                      
+2028-03-24  EGWISN  new wen!50 sign wine swing sewing                        
+2028-03-25  ILNGIK  gin ink nil king link liking                             
+2028-03-26  UPEYTD  due ted!55 duty type typed deputy                        
+2028-03-27  CYTHAC  act cat cay!60 chat catch catchy                         
+2028-03-28  RWDPEA  are raw dare dear wader!50 warped                        
+2028-03-29  SENLIE  lie see else line seel!70 senile                         
+2028-03-30  LARECM  lac!60 ram clam mare camel calmer                        animals
+2028-03-31  UEABLS  bus use beau!50 slub!70 abuse usable                     
+2028-04-01  PPHERO  her pop rho!50 hero hope hopper                          
+2028-04-02  RNTAED  are art dare tern!50 trade ranted                        
+2028-04-03  OSALWL  all law also olla!70 allow sallow                        
+2028-04-04  LOABLT  all lot ball boll!50 atoll!50 ballot                     
+2028-04-05  SLNGEI  leg lei!50 line sign singe single                        
+2028-04-06  LEADKS  ask led dale!50 kale!50 asked slaked                     
+2028-04-07  USRNEE  run see sere!50 sure nurse ensure                        
+2028-04-08  VDEIEL  die led lied veld!50 lived veiled                        
+2028-04-09  MITNOO  mot!60 not tom!50 into omit motion                       
+2028-04-10  DRSUSE  due red surd!70 sure dress duress                        
+2028-04-11  FENIYL  fey!50 fly file fine lief!50 finely                      
+2028-04-12  MEGLNA  age lam!50 game mean angle mangle                        
+2028-04-13  TDOAWR  art raw row draw woad!55 toward                          
+2028-04-14  ERSETC  see set rest sere!50 scree!55 secret                     
+2028-04-15  EVNTAR  ant rat nave!50 near raven tavern                        animals
+2028-04-16  AENKSH  ask has hank!50 sake shank!50 shaken                     
+2028-04-17  LNSEOS  one sol!50 less lose sloe!50 lesson                      
+2028-04-18  ERFILD  die fed file lief!50 lifer!50 rifled                     
+2028-04-19  DGEHGO  doe dog hod!50 hog doge!60 hogged                        animals
+2028-04-20  NLASPI  asp!50 lip pain plan plain spinal                        
+2028-04-21  EYEMRD  dry eye red dyer!50 meed!60 remedy                       
+2028-04-22  EACLPA  ace cap cape lace apace!50 palace                        clothing
+2028-04-23  LEGNOD  doe dog done loge!50 lodge golden                        
+2028-04-24  AAREGG  age are ear agar!50 gaga!55 garage                       
+2028-04-25  ANRMEE  are arm man erne!70 mean rename                          
+2028-04-26  DEDEVN  den end even need ended vended                           
+2028-04-27  ELPAAP  ale pea leap plea apple appeal                           food
+2028-04-28  HICERR  err hie!50 ice hire rice richer                          
+2028-04-29  AEDLIM  aid ale lime meal amide!60 mailed                        food
+2028-04-30  TEORCS  rot set core cote!50 score sector                        
+2028-05-01  NGRIAZ  air ran gain zing!50 grain razing                        
+2028-05-02  HOUGTB  bug hob!50 both goth!55 ought bought                     
+2028-05-03  ETLOAH  ate eat hate heat helot!50 loathe                        
+2028-05-04  DNOBEL  bed doe done lode!50 lobed!50 blonde                     
+2028-05-05  RAMHEP  ape hap!60 ram hare mare hamper                          animals
+2028-05-06  OMLRAN  arm man marl!60 roan!50 moral normal                     
+2028-05-07  RPRPEO  err per pop pope rope proper                             
+2028-05-08  MRVLEA  ale lea!50 meal veal laver!70 marvel                     food
+2028-05-09  DBEASH  bad bed abed!50 shad!50 based bashed                     
+2028-05-10  YSERHE  eye see here sere!50 sheer heresy                        
+2028-05-11  RTARDE  are art dare tare!50 drear!55 trader                     
+2028-05-12  ERTERI  err ire tie rete!70 tree retire                          
+2028-05-13  ITNHEW  hit net hint whit!50 withe!60 whiten                     
+2028-05-14  TEEGLN  get leg let gene lent gentle                             
+2028-05-15  CKHETS  set she etch sect ketch!50 sketch                        
+2028-05-16  EERITN  net ten rent tree trine!70 entire                        
+2028-05-17  ETLTSE  let see lees!50 stet!60 steel settle                     
+2028-05-18  TFEITD  eft!70 ted!55 edit tied fetid fitted                     
+2028-05-19  DFIGAN  aid and fan fain!50 naif!60 fading                       
+2028-05-20  FINACG  can fan fain!50 gain acing facing                        
+2028-05-21  PLMIES  lie mil!50 mile pile spile!70 simple                     
+2028-05-22  MRDEAH  are ram hare mare derma!70 harmed                        animals
+2028-05-23  SLOTJE  let lot lose tole!60 stole jostle                        
+2028-05-24  TLRUHE  her let the rule ruth!70 hurtle                          
+2028-05-25  REVBLA  are bar able vale!50 brave verbal                        
+2028-05-26  MEODUL  doe emu!50 mole mule model module                        animals
+2028-05-27  ANAYYW  ana!70 any way away yawn anyway                          
+2028-05-28  OTNIGN  got nog!70 not tin into noting                           
+2028-05-29  SLNEIO  lie oil enol!70 line eosin!70 lesion                     
+2028-05-30  FSNTOE  net not note sone!70 often soften                        
+2028-05-31  IEURDB  bed bid brie!55 ride bride buried                        
+2028-06-01  ISEBOD  bed bid obi!60 dose side bodies                          
+2028-06-02  SBATEL  ate bat bast!50 seal beast stable                        animals
+2028-06-03  GREARD  age erg!50 dare dear grade regard                        
+2028-06-04  SEOLDM  doe led lode!50 lose model seldom                        
+2028-06-05  YITRAP  air art arty!50 pair party parity                        
+2028-06-06  ADGIRN  aid gad!50 gain gird!50 grand daring                     
+2028-06-07  LWWOLA  all law low olla!70 allow wallow                         
+2028-06-08  EOPRCP  pop roc!70 cope core crop copper                         
+2028-06-09  RHVAES  are vas!70 aver!50 have share shaver                     
+2028-06-10  TNEABE  ant bat bee been eaten beaten                            animals
+2028-06-11  DWECKI  die ice kid cedi!70 wide wicked                          
+2028-06-12  NETDRE  end ted!55 need tend enter tender                        
+2028-06-13  EBMONA  ban man moa!70 ebon!70 mean bemoan                       
+2028-06-14  RVAIRE  air are aver!50 rare river arrive                        
+2028-06-15  EIPRCE  ice pie peri!70 rice crepe recipe                        food
+2028-06-16  EERADF  are far dare rede!70 freed feared                        
+2028-06-17  TLIFEL  ell!50 fit fell felt file fillet                         
+2028-06-18  IVDEDI  did die died dive ivied!55 divide                        
+2028-06-19  DGIINS  dig gin sin sign sing siding                             
+2028-06-20  EMUCDK  cud!50 due deck duck muck mucked                         
+2028-06-21  FTAENT  aft!50 ate tat!50 fate feat fatten                       
+2028-06-22  EOCKDO  cod doe code cook cooed cooked                           
+2028-06-23  HOOEST  hot set host tosh!55 sooth!50 soothe                     
+2028-06-24  INCTEO  ice net cent otic!70 tonic notice                        
+2028-06-25  DIUTSP  its put sit dust suit stupid                             
+2028-06-26  OEKSRM  ore roe moke!70 more smoke smoker                        
+2028-06-27  TEDECI  die ice edit tied deice!50 deceit                        
+2028-06-28  DETENO  doe end done need donee!70 denote                        
+2028-06-29  ECAPKR  kea!70 pea cake pear caper packer                        food
+2028-06-30  NPGICA  can gap nipa!70 pica!50 panic pacing                     
+2028-07-01  FLIELR  ill lie fell rill!50 frill filler                        
+2028-07-02  JGENAL  age jag!50 lane lean angle jangle                        
+2028-07-03  ENFATS  aft!50 ate east sate!50 feast fasten                     
+2028-07-04  RMHAOI  aim air rho!50 hair harm mohair                          
+2028-07-05  LPOAJY  alp!60 joy lay play ploy jalopy                          
+2028-07-06  HEATLL  all ate tael!70 teal!50 lathe lethal                     
+2028-07-07  NRTMEO  men net more note toner!50 mentor                        
+2028-07-08  VEAREL  are ear ever vale!50 reave!70 reveal                     
+2028-07-09  UONTRU  not out tor!50 rout turn outrun                          
+2028-07-10  LIRECC  ice lei!50 rice riel!70 relic circle                     
+2028-07-11  YIANML  aim any anil!70 mail inlay mainly                        
+2028-07-12  DDASLE  add lea!50 dale!50 dead deal saddle                      
+2028-07-13  TSRAIN  air art rain tarn!55 astir!50 strain                     
+2028-07-14  TGKNHI  hit tin hint kith!50 night knight                        
+2028-07-15  TUPROE  out tor!50 poet tope!70 outer troupe                     
+2028-07-16  IDBEAS  aid bad abed!50 base aside biased                        
+2028-07-17  VERSIT  set sit erst!60 rest verst!70 strive                     
+2028-07-18  NITXGA  nix!50 tax anti!50 gain giant taxing                     
+2028-07-19  NTEODN  doe ted!55 done none tenon!50 tendon                     
+2028-07-20  NINACE  can ice nice nine inane canine                           
+2028-07-21  OESKRT  set tor!50 rest sort torsk!70 stroke                     
+2028-07-22  SOPRNI  ion nor son pion!70 pons!70 prison                       
+2028-07-23  ERETTS  see set rest sett!55 reset street                        
+2028-07-24  NODGAR  ago gad!50 drag road gonad!50 dragon                     
+2028-07-25  AWCHES  has saw case each schwa!50 cashew                        
+2028-07-26  REORTR  err rot rote tore retro!55 terror                        
+2028-07-27  ANSISG  gas gin gain sang sign assign                            
+2028-07-28  DNBDEA  add bad neb!70 abed!50 band banded                       
+2028-07-29  TNAINO  ion not tin anti!50 into nation                          
+2028-07-30  LYSEAI  lay lea!50 easy eyas!70 aisle easily                     
+2028-07-31  IEDPKS  die kip!55 desk disk spike spiked                        
+2028-08-01  DCLLEA  all ell!50 call cell laced called                        
+2028-08-02  BRDREA  are bad bear brad!50 drear!55 barred                     
+2028-08-03  DSEAWT  ate taw!70 date east waste wasted                        
+2028-08-04  UIESMS  ism!50 sum mess miss seism!70 misuse                     
+2028-08-05  BEETEL  bee bet eel beet belt beetle                             animals
+2028-08-06  ICRDNE  die end nice ride dicer!70 cinder                        
+2028-08-07  IKKEDC  die ice kid cedi!70 deck kicked                          
+2028-08-08  TNPEAT  ant ape pet neap!60 pent!50 patent                       animals
+2028-08-09  SREOET  see set rest rete!70 ester!50 stereo                     
+2028-08-10  FCEKLI  ice lek!70 file lief!50 fleck fickle                     
+2028-08-11  ARBBEJ  are bar raj!70 bare bear jabber                          
+2028-08-12  GDBNIO  bid big bind bond dingo!50 boding                        
+2028-08-13  PNDAPE  and end pen dean neap!60 append                          
+2028-08-14  ABYMIG  aim big gam!70 gib!70 may bigamy                         
+2028-08-15  AHTSOP  hat hot hasp!50 host past pathos                         
+2028-08-16  VCEDEI  die ice cedi!70 dice vice device                         
+2028-08-17  VTENII  net ten tie tine!50 vein invite                          
+2028-08-18  PICGNO  gin ion pig pion!70 pong!55 coping                       
+2028-08-19  LCNEIK  ice lie kine!60 like clink nickel                        
+2028-08-20  OCRCUN  nor roc!70 run corn occur concur                         
+2028-08-21  LIETLT  ell!50 lei!50 tell till title little                     
+2028-08-22  ONWIDW  now own down wind widow window                           
+2028-08-23  PURBAT  art bar but abut!50 part abrupt                          
+2028-08-24  MTELAL  ale tea meal meat metal mallet                           food
+2028-08-25  ULATCA  act cat cut cult tala!70 actual                          
+2028-08-26  ECUAFT  act ate face tufa!70 acute faucet                        
+2028-08-27  EARCDL  are lac!60 card care clear cradle                        
+2028-08-28  ALNEBE  ban lab able alee!70 been enable                         
+2028-08-29  NEIRTO  ore tin iron tern!50 inert orient                        minerals
+2028-08-30  LTRMAO  arm tom!50 atom tram!50 moral mortal                     
+2028-08-31  EOBMDC  bed doe code come mode combed                            
+2028-09-01  DERWSO  doe owe drew word sower!50 drowse                        
+2028-09-02  CUASER  are car care sura!70 cause saucer                        
+2028-09-03  HYGMTI  gym him hit myth might mighty                            
+2028-09-04  EORRNB  err orb!50 bone bore borer!50 reborn                     
+2028-09-05  SYTRRA  art sat star stay satyr!50 starry                        
+2028-09-06  EEINVD  die end dine even need endive                            
+2028-09-07  RDEZCA  are car adze!50 card cared crazed                        
+2028-09-08  APEDDR  add are dare dead adder!50 draped                        
+2028-09-09  EWFOLD  doe owl fowl wolf dowel!50 flowed                        animals
+2028-09-10  PMCSUA  cup map sum camp spam!50 campus                          
+2028-09-11  THEOBD  bed bet hod!50 both debt hotbed                          
+2028-09-12  TENNOB  bet net ebon!70 none tonne bonnet                        
+2028-09-13  OTSRPE  set top peso!50 poet toper!70 poster                     
+2028-09-14  MGATNE  age ate game mean ament!70 magnet                        
+2028-09-15  NDGADI  add aid and gad!50 gain adding                           
+2028-09-16  IRSANE  air are near rain anise!50 arisen                        
+2028-09-17  FTHURO  hot out four ruth!70 forth fourth                        
+2028-09-18  AAEDMZ  dam mad adze!50 made amaze amazed                        
+2028-09-19  RTOYHN  hot not horn troy!50 north thorny                        
+2028-09-20  ECAERR  are car care race racer career                           
+2028-09-21  EMPDNI  die mid!50 mind pied!50 mined impend                     
+2028-09-22  EMJDAM  dam jam mad made mead!50 jammed                          
+2028-09-23  KERPEE  eke per keep peek peer keeper                            
+2028-09-24  AROFLL  all far fall olla!70 flora floral                        
+2028-09-25  EPRCMA  ape ram carp mare crape!50 camper                        animals
+2028-09-26  MNAYFI  aim any fan fain!50 naif!60 infamy                       
+2028-09-27  IRENNW  new win nine weir!50 renin!70 winner                     
+2028-09-28  TIASCT  act cat cast scat!50 attic static                        
+2028-09-29  URPOST  out put soup sour torus!50 sprout                        food
+2028-09-30  OSNSAE  one son ness!70 sone!70 oases season                     
+2028-10-01  NOFEFD  doe end fed doff!50 done offend                          
+2028-10-02  NTAEVI  ate eat neat vena!70 tinea!70 native                     
+2028-10-03  GOELBG  leg log blog loge!50 globe boggle                        
+2028-10-04  ETTURD  due ted!55 rude true utter rutted                        
+2028-10-05  NLIKDY  ink kid yin!55 kind link kindly                          
+2028-10-06  YSTBUL  bus but buy busy slub!70 subtly                          
+2028-10-07  ESFIDH  die hie!50 fish hide shied fished                        
+2028-10-08  WNIIHT  hit nth!50 tin hint whit!50 within                       
+2028-10-09  TBEUDG  bed ted!55 debt tube debug budget                        
+2028-10-10  ALWCDE  law led clew!50 dace!60 laced clawed                     
+2028-10-11  UEESRC  see use cure sere!50 sucre!70 secure                     
+2028-10-12  YLSFHA  fay!60 fly flay!50 half flash flashy                     
+2028-10-13  LPTINA  apt tin pain pita!50 inapt!50 pliant                     
+2028-10-14  WALRHE  are law wale!50 weal!50 whale whaler                     
+2028-10-15  RNASPI  air ran nipa!70 pain pair sprain                         
+2028-10-16  SELTAS  ale tea east salt tesla!70 tassel                        food
+2028-10-17  CYOUCP  cop cup you copy coup occupy                             
+2028-10-18  WLEOGD  doe dog owl wold!55 dowel!50 glowed                      animals
+2028-10-19  DNTDEE  end ted!55 need tend ended tended                        
+2028-10-20  ESASHL  has lea!50 less sale shale!50 hassle                     
+2028-10-21  RGOELN  leg log goer!55 loge!50 goner longer                     
+2028-10-22  RTORAC  act art taro!50 torr!70 actor carrot                     
+2028-10-23  MNLOET  let lot lent note lento!60 molten                        
+2028-10-24  LDMASI  aid aim lam!50 mail sima!70 dismal                       
+2028-10-25  NDUICE  cud!50 die dice nice dunce induce                        
+2028-10-26  WINRGO  nog!70 now giro!55 grow grown rowing                     
+2028-10-27  RTNAOP  art not atop!50 roan!50 apron patron                     
+2028-10-28  OYPRHT  hot rho!50 top try ropy!55 trophy                        
+2028-10-29  RAIIGN  air gar!60 gain ragi!70 grain airing                     
+2028-10-30  GEAGEN  age egg gag gang gene engage                             
+2028-10-31  BOYDEN  bed yob!55 body done doyen!50 beyond                     
+2028-11-01  EBUOSL  bus use blue sloe!50 bolus!60 blouse                     
+2028-11-02  EERNDG  end erg!50 edge need green gender                        
+2028-11-03  RATRFE  aft!50 eta!50 fate fear after rafter                     
+2028-11-04  COTRNE  net not note tern!50 tenor cornet                        music
+2028-11-05  EHIRSF  her his fire serf!50 serif!55 fisher                     
+2028-11-06  DERONV  doe end done over drove vendor                           
+2028-11-07  REEANG  gar!60 erne!70 rage anger eager enrage                   feelings
+2028-11-08  BFHEAL  alb!50 lea!50 able half fable behalf                     
+2028-11-09  POTCEI  ice poi!50 cope poet picot!60 poetic                     
+2028-11-10  AKNROA  nor oar ran kaon!70 koan!70 anorak                       
+2028-11-11  GEMAIP  ape pig game page image magpie                           animals
+2028-11-12  HBOTER  bet tor!50 bore both throe!50 bother                     
+2028-11-13  EORADD  add are dare dead oread!70 adored                        
+2028-11-14  UMNATT  ant tat!50 mutt tuna taunt mutant                        animals
+2028-11-15  PEUCOR  cup our cero!70 cope core recoup                         
+2028-11-16  MEAMRH  are arm ram hare mare hammer                             animals
+2028-11-17  AROISL  air oil also lira!50 solar sailor                        
+2028-11-18  KAEERB  are kea!70 bake bear break beaker                        
+2028-11-19  PTESIN  net pen pint sept!70 stein!50 instep                     
+2028-11-20  ECDAED  ace add dace!60 dead ceded decade                        
+2028-11-21  RFTYOH  fry hot oft!50 tyro!50 forth frothy                      
+2028-11-22  OTLETI  lei!50 let tile tole!60 title toilet                     
+2028-11-23  SETFWE  few see weft!50 west sweet fewest                        
+2028-11-24  HEESLV  see she else heel helve!60 shelve                        
+2028-11-25  UTSBEL  bet bus but best slue!50 subtle                          
+2028-11-26  TVAIYC  act cat cay!60 via cavy!70 cavity                        
+2028-11-27  PTYOTS  sot!50 top post spot stop spotty                         
+2028-11-28  FLAMIY  aim fay!60 fail film filmy family                        
+2028-11-29  LBLEAT  all ate able blat!70 label ballet                        
+2028-11-30  GTOWRH  hot row two grow wroth!50 growth                         
+2028-12-01  IFENAL  fan lie fail flan!50 final finale                        
+2028-12-02  TIAERN  air are near tarn!55 tinea!70 retain                     
+2028-12-03  RGESIN  gin sin ring rise serin!70 resign                        
+2028-12-04  XPEIRF  fix per pie fire peri!70 prefix                          
+2028-12-05  ADUELL  all due deal dell!50 ladle allude                        
+2028-12-06  RGIEUF  fug!55 fur fire urge grief figure                        
+2028-12-07  REKYUT  key try yet trey!60 yurt!60 turkey                       
+2028-12-08  MYWLAR  arm law yaw!50 army yawl!50 warmly                       
+2028-12-09  OCESDN  doe end code done scone!50 second                        
+2028-12-10  TSREAB  bat rat bast!50 bear beast breast                        animals
+2028-12-11  AEDNNM  end mad made mead!50 named manned                        
+2028-12-12  SWOHDE  doe owe dhow!55 show whose showed                        
+2028-12-13  IVNTOG  gin got not tin vino!55 voting                           
+2028-12-14  AMESDU  due mad made mesa!50 amuse amused                        
+2028-12-15  NGREOI  nor one goer!55 gone reign ignore                        
+2028-12-16  MSTCOA  act cat cost most ascot!50 mascot                        
+2028-12-17  RTUTEC  cue cut cure ecru!50 cruet!50 cutter                     
+2028-12-18  EINNGE  gin inn gene nine genie engine                           
+2028-12-19  BUNGIT  big bit bug but bunt!50 tubing                           
+2028-12-20  UNDIER  die due dine ride inure!50 ruined                        
+2028-12-21  NWODOE  doe wen!50 done wend!50 owned wooden                     
+2028-12-22  CXRAOB  boa orb!50 boar crab cobra boxcar                        animals
+2028-12-23  DSLIEM  die led lied sild!70 smile misled                        
+2028-12-24  FRHATE  are art fate heft!50 hater!50 father                     
+2028-12-25  NFIEIT  eft!70 fit net tine!50 feint finite                      
+2028-12-26  SAOCSR  car roc!70 orca!70 scar cross across                     
+2028-12-27  CATEAV  act ate cat eta!50 cave caveat                           
+2028-12-28  UAEEGL  age leg ague!50 luge!55 eagle league                     
+2028-12-29  EPNARC  ape are carp neap!60 crane prance                        animals
+2028-12-30  TRPISE  set sit peri!70 rest sprit!70 priest                     
+2028-12-31  SLHIOP  poi!50 sol!50 ship shop spoil polish                     
+2029-01-01  TRBARE  bat rat bear tare!50 barer barter                        animals
+2029-01-02  UNIEFS  fun sun use fine fuse infuse                             
+2029-01-03  LEEIRD  die led lied ride elide!50 relied                        
+2029-01-04  REETHI  hit tie here rete!70 retie!60 either                     
+2029-01-05  TWNOHR  hot not town wort!60 north thrown                        
+2029-01-06  TTDEEN  end ted!55 need tend tenet netted                        
+2029-01-07  KERCAY  are car care cark!70 crake!70 creaky                     
+2029-01-08  GEDNIR  die erg!50 gird!50 ride grind ringed                     
+2029-01-09  IAGNMI  aim gam!70 nim!70 gain main aiming                       
+2029-01-10  LAPATE  ale pea tea tael!70 alate!70 palate                      food
+2029-01-11  LTFLAY  all fly fall flay!50 tally flatly                        
+2029-01-12  DNWRAE  are wen!50 dare dear drawn warned                        
+2029-01-13  REDIDE  die red rede!70 ride eider!50 deride                     
+2029-01-14  EIBRND  bed bid bind brie!55 diner binder                        
+2029-01-15  ANAMIR  aim air main mara!70 mania marina                        
+2029-01-16  RDWAME  are arm dare mead!50 wader!50 warmed                     
+2029-01-17  IPNADK  aid kid kind nipa!70 pika!70 kidnap                      
+2029-01-18  RIUSNE  run sun rise sure serin!70 insure                        
+2029-01-19  BONAEC  ban can ebon!70 once bonce!55 beacon                     
+2029-01-20  FSATEI  aft!50 ate east fast feast fiesta                        
+2029-01-21  LUSENL  ell!50 sun lens sell slue!50 sullen                      
+2029-01-22  BBRNIO  nor obi!60 born iron robin ribbon                        
+2029-01-23  VWEEID  die wed dive view wide viewed                            
+2029-01-24  MDEISS  ism!50 mid!50 mess miss side missed                      
+2029-01-25  LUNJGE  gun leu!70 glue luge!55 lunge jungle                     
+2029-01-26  LFETUD  due ted!55 duet lute flute fluted                        music
+2029-01-27  TECPAK  ape cat pet kept pack packet                             animals
+2029-01-28  VSRREE  err see ever sere!50 serve server                        
+2029-01-29  RPTOAR  art tor!50 part port taro!50 parrot                      
+2029-01-30  TOCARN  ant cat rat coat canto!50 carton                         animals
+2029-01-31  INERDD  die end died ride diner ridden                           
+2029-02-01  MATDET  ate eta!50 date made mated matted                        
+2029-02-02  RIEESL  lie see sir lees!50 riel!70 relies                       
+2029-02-03  TTTSAE  ate tat!50 east test testa!70 attest                     
+2029-02-04  AECMAR  are arm area marc!70 areca!70 camera                     
+2029-02-05  MANAIL  aim lam!50 mail main mania animal                        
+2029-02-06  AGNOLS  ago gas also sago!50 along slogan                        
+2029-02-07  IMMDUE  emu!50 mid!50 dime mime mimed medium                     
+2029-02-08  THCRNE  net nth!50 ten cent tern!50 trench                       
+2029-02-09  TGETRA  tat!50 tea tare!50 tart treat target                     food
+2029-02-10  DMPACA  cam mad map camp damp madcap                             
+2029-02-11  ISWNDO  now own son down wind disown                             
+2029-02-12  EVLAIS  lie via live vale!50 alive valise                        
+2029-02-13  CAPIYR  air car rya!70 pair pray piracy                          
+2029-02-14  ERASHP  are hep!50 hear rhea!50 phase phrase                     
+2029-02-15  ATERSM  ram rat east mare aster!50 master                        animals
+2029-02-16  DNABOU  bad nub!50 band bond bound abound                        
+2029-02-17  ERTMPA  ape pet ram rat prate!50 tamper                          animals
+2029-02-18  FECRNO  for one cero!70 core crone!50 confer                     
+2029-02-19  LARELY  all ell!50 rale!70 real early really                     
+2029-02-20  HEDSMA  mad sad hame!70 shad!50 shame shamed                     
+2029-02-21  CVEURD  cud!50 due cure ecru!50 crude curved                     
+2029-02-22  GIGMAN  gam!70 nim!70 gain gang main gaming                      
+2029-02-23  GKBAIN  ban nib!50 bank gain king baking                         
+2029-02-24  LOULDY  old you dull ludo!55 dolly loudly                        
+2029-02-25  HEINSD  die hie!50 hide send shine shined                        
+2029-02-26  DEOCLO  doe eld!70 code lode!50 cooed cooled                     
+2029-02-27  MOAIND  aid aim main mind amino!50 domain                        
+2029-02-28  YASNKE  any ask easy eyas!70 snaky!50 sneaky                     
+2029-03-01  ESYZLA  lay say easy laze!50 lazy sleazy                         
+2029-03-02  EGONTT  get net nog!70 gone note gotten                          
+2029-03-03  ALSLIE  all lea!50 sale sell lisle!50 allies                     
+2029-03-04  CEDONE  doe end code done need encode                            
+2029-03-05  LNAECC  can lac!60 lane lean cecal!60 cancel                     
+2029-03-06  CAETJK  act eta!50 kea!70 cake take jacket                       
+2029-03-07  RIDAEM  aid aim dare rime!50 dream admire                        
+2029-03-08  NREURT  err tun!50 tern!50 true tuner return                     
+2029-03-09  DOUFLN  dun!50 fun fund ludo!55 found unfold                     
+2029-03-10  CATEKL  ale tea cake kale!50 latke!70 tackle                     food
+2029-03-11  APTYSR  art pay part past satyr!50 pastry                        
+2029-03-12  RHEECY  cry eye her here cheer cheery                            
+2029-03-13  DHAEED  add had dead deed head headed                            
+2029-03-14  LTSYVA  lay sty!50 last stay salty vastly                        
+2029-03-15  RDEELW  eel ewe deer ewer!50 elder welder                        animals
+2029-03-16  USNITQ  sit sun tun!50 quit suit squint                          
+2029-03-17  PESRET  see set rest sere!50 reset pester                        
+2029-03-18  AIEDTN  aid ate die adit!70 dint!50 detain                       
+2029-03-19  THPSUO  hot out host tosh!55 stoup!55 upshot                     
+2029-03-20  MAYTLE  ale tea meal meat matey!55 tamely                        food
+2029-03-21  OGTDNI  dog not tin into ingot!50 doting                         
+2029-03-22  IOPCED  die poi!50 cedi!70 code coped copied                     
+2029-03-23  DEXEIT  die ted!55 diet edit tied exited                         
+2029-03-24  AESULC  lac!60 use case clue cause clause                        
+2029-03-25  ARESRI  air are rare rise arise sierra                           
+2029-03-26  IWSTCH  hit sit this wish whist!50 switch                        
+2029-03-27  RTTEUB  bet bur!50 true tube utter butter                        
+2029-03-28  EIARSD  aid air dare sard!70 arise raised                        
+2029-03-29  IERNTD  die end dint!50 tine!50 tried tinder                     
+2029-03-30  TFESFO  off oft!50 set toe toff!55 offset                        
+2029-03-31  RNYLEA  any are near real renal!50 nearly                        
+2029-04-01  ENTESD  end ted!55 need send steed!50 nested                     
+2029-04-02  SRNIGT  sit tin ring sign grist!50 string                        
+2029-04-03  EHTAHL  ate eat hate teal!50 heath health                        
+2029-04-04  IPIRTS  its sit spit trip sprit!70 spirit                        
+2029-04-05  NDEURE  due end need rend endue!50 endure                        
+2029-04-06  NAFUES  fan fun sun faun!50 safe unsafe                          
+2029-04-07  OSLEVD  doe sol!50 lose sloe!50 solve solved                     
+2029-04-08  ADCFAE  ace fed dace!60 face faced facade                        
+2029-04-09  HLPCEA  alp!60 cap cape lace chela!70 chapel                     clothing
+2029-04-10  RAYLWE  are lea!50 real wale!50 early lawyer                     
+2029-04-11  ELOING  leg lie enol!70 loge!50 lingo legion                     
+2029-04-12  RSANPG  asp!50 gap gasp sang sprag!70 sprang                     
+2029-04-13  IFREST  fit set fire rest refit!50 strife                        
+2029-04-14  SENUTR  net run erst!60 rest nurse unrest                        
+2029-04-15  YDLAER  are day dare dyer!50 delay dearly                        
+2029-04-16  EBLDOU  bed doe due blue lode!50 double                          
+2029-04-17  HEADTC  act ate dace!60 date death detach                        
+2029-04-18  ETYSRN  net set tern!50 trey!60 entry sentry                     
+2029-04-19  BENLAU  ale ban bun bean ulna!50 unable                          food
+2029-04-20  TDEIHR  die hie!50 edit hide third dither                        
+2029-04-21  AACVTN  act ana!70 can cat van vacant                            
+2029-04-22  LOCELA  ace all aloe!50 olla!70 local locale                     
+2029-04-23  STYXNA  any sat sty!50 stay antsy!55 syntax                      
+2029-04-24  ERUMED  due emu!50 deem drum mere demure                         
+2029-04-25  TENLPY  let net pen pent!50 type plenty                          
+2029-04-26  NGRILE  leg lie girl line liger!70 linger                        
+2029-04-27  OLHWLY  low who holy howl holly wholly                           
+2029-04-28  SAEWEL  eel ewe alee!70 seal swale!70 weasel                     animals
+2029-04-29  STDWIE  die ted!55 edit side deist!60 widest                     
+2029-04-30  GEERED  erg!50 deer edge rede!70 greed degree                    
+2029-05-01  ADFMRE  are arm dare dram!50 dream framed                        
+2029-05-02  RGTAUI  air art gat!70 gait grit guitar                          
+2029-05-03  NSIOER  one son iron rise rosin!50 senior                        
+2029-05-04  STILWH  his hit sit list whit!50 whilst                          
+2029-05-05  UYLTGI  gut guy gilt ugly guilt guilty                           
+2029-05-06  DPDEDA  add pad aped dead added padded                           
+2029-05-07  RELODU  doe due lour!55 role older louder                        
+2029-05-08  RAFCIB  air bar car crab fair fabric                             
+2029-05-09  MEIEGR  erg!50 gem mere rime!50 merge regime                     
+2029-05-10  BGGIRE  beg big egg gib!70 gig bigger                            
+2029-05-11  TYRLOP  lot top tor!50 plot troy!50 portly                       
+2029-05-12  HEMDTO  hod!50 mot!60 home mode homed method                     
+2029-05-13  BODYOL  boy loo!55 body bolo!70 blood bloody                     
+2029-05-14  ZIDRWA  aid air daw!70 draw wadi!50 wizard                       
+2029-05-15  NETGAE  age eta!50 gate gene tenge!70 negate                     
+2029-05-16  RSEEJT  see set erst!60 rest ester!50 jester                     
+2029-05-17  CPEDLA  cap lac!60 cape lace place placed                        clothing
+2029-05-18  GLEBEA  bee eel able alee!70 eagle beagle                        animals
+2029-05-19  LTAEDK  ate eat dale!50 tael!70 dealt talked                     
+2029-05-20  LEPOEP  eel pop pole pope elope people                           
+2029-05-21  REPYOT  top tor!50 poet port trey!60 poetry                      
+2029-05-22  MREARK  are arm make mark rearm!50 remark                        
+2029-05-23  ITACMP  act aim cat camp mica!50 impact                          
+2029-05-24  CDAOTE  cat cod doe toad octad!70 coated                         animals
+2029-05-25  TDREIS  die red edit rest deist!60 stride                        
+2029-05-26  KELYIL  ill key lei!50 like lily likely                          
+2029-05-27  OLVGER  leg log love over ogler!60 grovel                        
+2029-05-28  ISRIGN  gin sin ring sign sing rising                            
+2029-05-29  SIEEND  die end need send seine!60 denies                        
+2029-05-30  EGDFGO  doe dog egg ego fed fogged                               
+2029-05-31  BERKAD  are bad bear dare debar!50 barked                        
+2029-06-01  EEFURT  eft!70 fee free tree true refute                         
+2029-06-02  LIWLOP  ill low poi!50 poll will pillow                          
+2029-06-03  LEDANE  end led deal land eland!60 leaned                        
+2029-06-04  ATHERE  are art hate rhea!50 hater!50 heater                     
+2029-06-05  LAHTEW  ale tea hate tael!70 wheat wealth                        food
+2029-06-06  EMNCET  men net ten cent meet cement                             
+2029-06-07  IDNLAS  aid sad anil!70 sild!70 snail island                     
+2029-06-08  ETIPCK  ice kip!55 cite kept pick picket                         
+2029-06-09  GSNYIT  sty!50 yin!55 sign sing tying stingy                     
+2029-06-10  NIGPSR  gin pig prig!50 ring sprig spring                        
+2029-06-11  TISRAT  air art star stir sitar!50 artist                        
+2029-06-12  CIKETL  ice lei!50 lek!70 cite like tickle                       
+2029-06-13  UPRSEB  bus use pure rube!50 rebus!50 superb                     
+2029-06-14  LEYAEW  awl!50 eye law lay way leeway                            
+2029-06-15  REAZBN  are ban bear near braze!60 brazen                        
+2029-06-16  TRVUEI  tie vet tire true virtu!70 virtue                        
+2029-06-17  SESITH  hie!50 hit site this shies thesis                        
+2029-06-18  ERSLTA  ale tea salt teal!50 ratel!70 staler                     food
+2029-06-19  ASKUMN  ask auk!50 man mask skua!55 unmask                       
+2029-06-20  RITEMH  hit tie item rime!50 merit hermit                        
+2029-06-21  NCKDEI  die end cedi!70 kind inked nicked                        
+2029-06-22  OCLHET  hot let echo hole thole!60 clothe                        
+2029-06-23  ODRIDS  did odd rid rod sir sordid                               
+2029-06-24  LBRAYE  are bey!60 able bear beryl!50 barely                     
+2029-06-25  SEWETD  see ted!55 seed west swede!55 stewed                     
+2029-06-26  DWRAOC  cod cow craw!50 crow crowd coward                        animals
+2029-06-27  USEBME  bus emu!50 see muse seem bemuse                          
+2029-06-28  LAHTEM  ham tea meal meat metal hamlet                           food
+2029-06-29  ONOESL  one son lose soon solon!70 loosen                        
+2029-06-30  BREUUA  are bar ear bear rube!50 bureau                          
+2029-07-01  BLIARD  aid air bird rial!60 brail!70 bridal                     
+2029-07-02  LPDETA  ale pea tea dale!50 dealt plated                         food
+2029-07-03  RVOODE  doe red door rood!50 drove overdo                        
+2029-07-04  RNAIGE  gar!60 ire rage ragi!70 anger regain                     feelings
+2029-07-05  EAIMNF  aim fan man fain!50 fine famine                          
+2029-07-06  OEKPNS  one pen keno!60 skep!70 spoke spoken                     
+2029-07-07  NTEAIL  ate eat anti!50 late anile!70 entail                     
+2029-07-08  DULRFE  eld!70 leu!70 fuel rule ruled furled                     
+2029-07-09  RSEEVE  eve see ever seer reeve!50 severe                        
+2029-07-10  PNTUUR  put run tun!50 punt turn upturn                          
+2029-07-11  LHCEKE  eel elk heel keel leech heckle                           animals
+2029-07-12  EMJPDU  due emu!50 dump dupe jump jumped                         
+2029-07-13  AYNPOC  any can pay cony!55 cyan!55 canopy                       
+2029-07-14  OPCERS  per pro cope epos!70 score corpse                        
+2029-07-15  DRYLHA  day dry dray!50 hard hardy hardly                        
+2029-07-16  ASRENO  are one near roan!50 sonar!50 reason                     
+2029-07-17  ERNTTO  net tor!50 note rent torte!50 rotten                     
+2029-07-18  EYTIML  let lie tie item milt!60 timely                          
+2029-07-19  RWAENR  are err wen!50 near rare warren                          
+2029-07-20  RTESNI  net set rest rise inset!50 insert                        
+2029-07-21  ERMAWR  are arm maw!50 rare warm warmer                          
+2029-07-22  EBBDUG  bed beg bug due debug bedbug                             
+2029-07-23  LOALNG  ago all loan long llano!50 gallon                        
+2029-07-24  EYVLTI  let ley!70 lie evil live levity                          
+2029-07-25  DARYPE  are day dare dray!50 apery!70 prayed                     
+2029-07-26  IPDSLE  die led lied pied!50 spile!70 dispel                     
+2029-07-27  ENFUDD  due dun!50 end dude fund funded                          
+2029-07-28  AMDELP  ale pea mead!50 meal ample palmed                        food
+2029-07-29  STEHTI  hie!50 hit set site stet!60 theist                       
+2029-07-30  CILUBP  cup lip pub clip club public                             
+2029-07-31  OYSLLW  low soy!50 slow yowl lowly slowly                        
+2029-08-01  SWLOET  let lot lose swot!55 owlet!50 lowest                     
+2029-08-02  DRPEAA  are red area dare drape parade                           
+2029-08-03  KDICEP  die ice kid kepi!60 pied!50 picked                       
+2029-08-04  TAOBMW  bat boa maw!50 atom boat wombat                          animals
+2029-08-05  PRAILL  air all ill lira!50 rill!50 pillar                       
+2029-08-06  REPADP  are red dare dear paper dapper                           
+2029-08-07  DRSEIE  die red rede!70 ride eider!50 desire                     
+2029-08-08  ITECXE  ice tee tie cite exit excite                             
+2029-08-09  DTEELE  eel eld!70 led let ted!55 delete                         
+2029-08-10  ECALLR  lac!60 lea!50 call care clear recall                     
+2029-08-11  ALDRED  add are dare dead adder!50 ladder                        
+2029-08-12  SIEVDE  die see dive side sieve devise                           
+2029-08-13  CETUTL  cut let leu!70 clue cult cutlet                          
+2029-08-14  SOSFIL  sol!50 foil loss soil floss fossil                       
+2029-08-15  ACSSRE  are car care case cress!50 caress                        
+2029-08-16  UCSTOL  cut lot cost lost locus!50 locust                        
+2029-08-17  ARDTOI  aid air adit!70 road triad!50 adroit                     
+2029-08-18  CDEDIE  die ice cedi!70 died deice!50 decide                     
+2029-08-19  TLAIYX  lay lit tax axil!70 tail laxity                          
+2029-08-20  THAPYA  apt hap!60 hat pay ayah!60 apathy                        
+2029-08-21  TBTAEL  ate bet able blat!70 latte!50 battle                     
+2029-08-22  ARPEMP  ape ram mare pare paper pamper                           animals
+2029-08-23  DOETLO  doe led let dolt!50 oleo!50 looted                       
+2029-08-24  UTOHHG  got hot out goth!55 ought though                         
+2029-08-25  IBRLEG  big leg lie bier!50 girl gerbil                          
+2029-08-26  YRLASA  lay ray say sly alar!70 salary                           
+2029-08-27  UDEEDC  cud!50 due cede deed educe!60 deduce                     
+2029-08-28  INPHOS  hip his son nosh!50 ship siphon                          
+2029-08-29  TUARME  ram rat arum!60 mare tamer mature                        animals
+2029-08-30  OODSEL  doe led lose oleo!50 loose oodles                        
+2029-08-31  RUORWF  for fur our row four furrow                              
+2029-09-01  IGIWNR  gin win ring wing wring wiring                           
+2029-09-02  AAICLR  air arc car laic!70 rail racial                          
+2029-09-03  ISGNKA  ask gas gain king sika!70 asking                         
+2029-09-04  ERASGY  age are gas easy gyre!70 greasy                          
+2029-09-05  LEKARN  are ran lank!50 near learn rankle                        
+2029-09-06  PNTRAY  pan rya!70 nary!50 tray party pantry                     home
+2029-09-07  STYCAN  act any cyan!55 scan tansy!50 scanty                     
+2029-09-08  WHOTYR  hot row try two wroth!50 worthy                          
+2029-09-09  ERASOU  are use sure urea!50 arose arouse                        
+2029-09-10  PDPALE  ale pea dale!50 deal apple lapped                        food
+2029-09-11  AEKART  are kea!70 area rate reata!70 karate                     
+2029-09-12  TYAPHC  cay!60 hap!60 chap path patch patchy                     
+2029-09-13  NTIEGS  get net sent sign inset!50 ingest                        
+2029-09-14  LGEPSO  leg log glop!50 peso!50 slope gospel                     
+2029-09-15  OBYMRE  boy mob berm!50 bore more embryo                         
+2029-09-16  IDNGTA  aid tin adit!70 anti!50 giant dating                     
+2029-09-17  YMCOED  cod doe code come decoy comedy                           
+2029-09-18  TOPTOA  apt opt too top atop!50 potato                           
+2029-09-19  UYLSPP  ply pup spy plus pulp supply                             
+2029-09-20  RMRAYT  arm tam!50 army tray marry martyr                        
+2029-09-21  FTEAED  aft!50 ted!55 date fate fated defeat                     
+2029-09-22  DULOTN  lot not old lout!50 told untold                          
+2029-09-23  TUIQYE  tie yet quit yeti quiet equity                           
+2029-09-24  MYOOBT  boy tom!50 too boom boot tomboy                          
+2029-09-25  RATECN  ant cat rat tarn!55 crane canter                         animals
+2029-09-26  KLDAEW  law led deal weal!50 weka!70 walked                      
+2029-09-27  SVNTEI  net set sit sent tine!50 invest                          
+2029-09-28  GTNIAM  aim man anti!50 gain gamin!50 mating                     
+2029-09-29  CROLSE  ore roe core sloe!50 socle!70 closer                     
+2029-09-30  EIFRND  die end find fine diner friend                           
+2029-10-01  ELVGDO  doe dog doge!60 dove glove gloved                        animals
+2029-10-02  UDBSAR  bad bar bus brad!50 drub!50 absurd                       
+2029-10-03  IRNALE  air are line rale!70 renal!50 linear                     
+2029-10-04  RHECGA  age are care rhea!50 reach charge                        
+2029-10-05  BBDOME  bed doe mob bomb mode bombed                             
+2029-10-06  FAEMED  fed mad deem meed!60 famed defame                        
+2029-10-07  TPASDE  ate eat apse!50 date paste pasted                        
+2029-10-08  INNUTG  gin gun tin tun!50 unit tuning                           
+2029-10-09  AGEDOD  add age dead doge!60 dodge goaded                        
+2029-10-10  ANRTDS  art sad rand!55 tarn!55 stand strand                     
+2029-10-11  NUYDTI  nut tin dint!50 duty unity untidy                        
+2029-10-12  EEIMRP  per pie peri!70 rime!50 prime empire                     
+2029-10-13  NXEDTE  end net ted!55 need next extend                          
+2029-10-14  LETTAT  ate eat let late teal!50 tattle                          
+2029-10-15  CEEPHS  hep!50 see seep cheep sheep speech                       
+2029-10-16  DROLEG  doe dog gold role ogler!60 lodger                        
+2029-10-17  YFEREL  eye fey!50 feel free fleer!70 freely                     
+2029-10-18  NSISTI  its nit sin sit tin insist                               
+2029-10-19  OENGWD  doe dog done wend!50 owned gowned                        
+2029-10-20  HUHESD  due she use shed used hushed                             
+2029-10-21  EWBRDE  bee ewe deer drew dweeb!50 brewed                        animals
+2029-10-22  TCDEIR  die ice edit ride dicer!70 credit                        
+2029-10-23  DNHRCE  end her red herd rend drench                             
+2029-10-24  ALECOS  ace sea aloe!50 sloe!50 close solace                     
+2029-10-25  HASWOD  hod!50 sad saw shad!50 show shadow                       
+2029-10-26  NGILAM  aim mil!50 gain limn!50 align malign                     
+2029-10-27  VEDNIA  aid die diva!50 idea divan!50 invade                     
+2029-10-28  SULEQA  leu!70 use sale slue!50 equal squeal                     
+2029-10-29  INOLOT  loo!55 lot not into onto lotion                          
+2029-10-30  RACPET  ape cat pet rat caret!50 carpet                          animals
+2029-10-31  DNMDEA  add end dead mead!50 named demand                        
+2029-11-01  ABDETE  ate eta!50 ted!55 beat date debate                       
+2029-11-02  SNNEUE  see sun use seen ensue unseen                            
+2029-11-03  TICERM  ice tie item term metic!70 metric                        
+2029-11-04  LTEFAR  are art fate fear feral!50 falter                        
+2029-11-05  OYPHTN  hot not nth!50 top pony python                           
+2029-11-06  MADINE  aid mid!50 idea made anime!50 maiden                     
+2029-11-07  PHSNIU  his phi!60 sun push ship punish                          
+2029-11-08  OGIRNI  nog!70 nor giro!55 ring groin origin                     
+2029-11-09  ASYPBS  asp!50 bap!55 bass pass abyss bypass                     
+2029-11-10  CEREON  one roc!70 core corn once encore                         
+2029-11-11  TDESLO  doe ted!55 lose lost stole oldest                        
+2029-11-12  SEETDT  see ted!55 seed test detest tested                       
+2029-11-13  TARNPE  ant ape pet rat prate!50 parent                          animals
+2029-11-14  FIDERF  die fed fief!50 riff!50 fired differ                     
+2029-11-15  NMIAGE  age aim gain game anime!50 enigma                        
+2029-11-16  MEIDPE  die dim mid!50 deem pied!50 impede                       
+2029-11-17  GANITH  hat nth!50 gain ghat!60 night hating                     
+2029-11-18  TUNOAM  man not atom muon!70 mount amount                        
+2029-11-19  FNIEED  die end feed find fined define                           
+2029-11-20  OLGENB  leg neb!70 bone lobe noble belong                        body
+2029-11-21  NEPEDO  doe end deep peen!60 pone!50 opened                      
+2029-11-22  LODEOK  doe led loo!55 old oleo!50 looked                        
+2029-11-23  NDROEH  doe hen done herd heron horned                           animals
+2029-11-24  RTNPOO  not tor!50 poor port troop proton                        
+2029-11-25  DRCOAC  arc car oar card coda!50 accord                          
+2029-11-26  NGIIBT  big bit gib!70 nib!50 tin biting                         
+2029-11-27  SOOEPP  pep pop sop peso!50 pope oppose                          
+2029-11-28  LGEGOD  doe dog gold loge!50 lodge logged                        
+2029-11-29  CHIREN  her ice inch nice chine!60 enrich                        
+2029-11-30  ITRABB  bat rat bait barb rabbi rabbit                           animals
+2029-12-01  LIROTA  air art oral roil!50 trial tailor                        
+2029-12-02  NAGVEE  age van even nave!50 vena!70 avenge                      
+2029-12-03  IRECDP  die pie pied!50 rice cider priced                        food
+2029-12-04  VEYSUR  use yes sure user very survey                            
+2029-12-05  FEFCAT  eft!70 eta!50 face fact facet affect                     
+2029-12-06  EBAMLM  ale lab lamb meal lemma!50 embalm                        food
+2029-12-07  AOEDNT  ant doe date toad anode!50 donate                        animals
+2029-12-08  POGHNI  gin hip hog ion phi!60 hoping                            
+2029-12-09  IOTGNP  not tin into pint pinto!50 opting                        
+2029-12-10  RIVDEL  die led lied veld!50 drive drivel                        
+2029-12-11  EDUITN  dun!50 tun!50 edit tend unite united                     
+2029-12-12  NVIIOL  ion nil oil lion vino!55 violin                          
+2029-12-13  UASESM  sum use mass mesa!50 amuse assume                        
+2029-12-14  OBRDRE  bed orb!50 bore bred order border                        
+2029-12-15  GRELAE  erg!50 gar!60 glee rage eager regale                     feelings
+2029-12-16  HGANCE  ace age can each hang change                             
+2029-12-17  TFREEB  eft!70 beef beer beet beret bereft                       food
+2029-12-18  DUONNE  doe due dun!50 done none undone                          
+2029-12-19  YIELDW  die ley!70 dewy!50 lied yield widely                     
+2029-12-20  AELDTH  ate eta!50 dale!50 date death halted                     
+2029-12-21  DNALOU  and old ludo!55 ulna!50 aloud unload                     
+2029-12-22  CASLET  ale tea salt sate!50 stela!70 castle                     food
+2029-12-23  ENRGIF  erg!50 gin fine fire finer finger                        
+2029-12-24  UTTRNA  ant rat tarn!55 tuna taunt truant                        animals
+2029-12-25  PDMPEU  due emu!50 dump pump upped pumped                        
+2029-12-26  DUTIRP  dip put rid dirt trip putrid                             
+2029-12-27  DIETRV  die ted!55 edit rive!60 drive divert                     
+2029-12-28  MIOATC  act moa!70 tam!50 atom omit atomic                       
+2029-12-29  IDGNEY  die yin!55 deny dyne!70 dying dyeing                     
+2029-12-30  HBIEND  bed bid hie!50 bind bine!70 behind                       
+2029-12-31  ENEMAC  can man men acme!50 mean menace                          
+2030-01-01  RAEYRL  are rya!70 rare real early rarely                        
+2030-01-02  ESDOPL  doe led lose peso!50 posed sloped                        
+2030-01-03  USECDA  due sad case scud!50 cause caused                        
+2030-01-04  ITNETN  net ten tie nine tine!50 intent                          
+2030-01-05  RUTGET  erg!50 get true urge utter gutter                        
+2030-01-06  DGRNUI  dun!50 gun gird!50 ring grind during                     
+2030-01-07  NDEEPD  end pen deep peen!60 ended depend                        
+2030-01-08  VEEITH  hie!50 hit the tie hive thieve                           
+2030-01-09  KLCPEI  ice lei!50 like pick pile pickle                         
+2030-01-10  AHTREY  are art hate hear teary!50 earthy                        
+2030-01-11  MNLAAY  any lay man lama!50 manly layman                         
+2030-01-12  NDEICW  dew ice wend!50 wind widen winced                        sky
+2030-01-13  AENGHR  age erg!50 hang rhea!50 range hanger                     
+2030-01-14  EASENT  ate eta!50 ease sate!50 eaten senate                     
+2030-01-15  NCAOTU  ant cat aunt tuna canto!50 toucan                        animals
+2030-01-16  UUFSLE  leu!70 use fuel self slue!50 useful                      
+2030-01-17  EAMDRP  ape ram dram!50 mare dream damper                        animals
+2030-01-18  DAISEL  aid lea!50 deal sild!70 aside ladies                     
+2030-01-19  AODNUR  and run rand!55 road round around                        
+2030-01-20  TORDOC  dot rod too coot!50 rood!50 doctor                       
+2030-01-21  RAIDEP  pea pie pear pied!50 rapid diaper                        food
+2030-01-22  OALCFN  can lac!60 calf foal focal falcon                        animals
+2030-01-23  SHUEDO  hod!50 sou!55 dose used house housed                     
+2030-01-24  SUAJDT  sad sat tau!60 dust just adjust                          
+2030-01-25  FLREIE  fee lie feel file filer!60 relief                        
+2030-01-26  KAERMB  kea!70 ram bear mare bream!55 embark                     animals
+2030-01-27  NECTIS  ice net cent tine!50 since nicest                        
+2030-01-28  IEYXPR  per pie pyx!50 pier prey expiry                          
+2030-01-29  ENILLT  ill lei!50 line tine!50 inlet lentil                     
+2030-01-30  EMLADB  ale lam!50 lamb meal blame blamed                        food
+2030-01-31  ITSUED  die due edit suet!50 deist!60 suited                     
+2030-02-01  ANREIM  aim air main mean amine!60 remain                        
+2030-02-02  ESSERI  ire see sir rise sere!50 series                          
+2030-02-03  RETEHT  her the here rete!70 teeth tether                        
+2030-02-04  ELDJAI  aid lei!50 dale!50 deal ideal jailed                     
+2030-02-05  ETHRWI  hit tie whit!50 wire white wither                        
+2030-02-06  EADNSD  add end dead send sedan sadden                           
+2030-02-07  RHELEA  are her alee!70 hear rale!70 healer                      
+2030-02-08  LFUEOD  doe due fed floe!50 fold fouled                          
+2030-02-09  EIDAVC  aid die dace!60 diva!50 caved advice                     
+2030-02-10  RECVAD  are car aver!50 dace!60 cared carved                     
+2030-02-11  CESCUA  ace cue use case cause accuse                            
+2030-02-12  DBGOGE  bed beg doe dog doge!60 bogged                           
+2030-02-13  OEPRND  doe end done pone!50 prone ponder                        
+2030-02-14  NEWAOP  awn!60 new now open pone!50 weapon                       
+2030-02-15  ELIDKC  die lei!50 lied like liked licked                        
+2030-02-16  YEYRAL  are ley!70 real rely early yearly                        
+2030-02-17  LTSNEE  let net lees!50 sent steel nestle                        
+2030-02-18  YRANAC  any can car cay!60 cyan!55 canary                        
+2030-02-19  CBAHNR  ban bar arch char ranch branch                           
+2030-02-20  ACEPCT  ape cat pet pace tape accept                             animals
+2030-02-21  ERTLEA  are art late tare!50 alter relate                        
+2030-02-22  OPLLGA  ago all gap glop!50 poll gallop                          
+2030-02-23  YOPCIL  lip oil clip cloy!50 copy policy                         
+2030-02-24  REGLRA  age lea!50 rale!70 rare large larger                     
+2030-02-25  CFFNIO  ion off coif!50 coin info coffin                         
+2030-02-26  RSETUO  out set erst!60 rest torus!50 ouster                     
+2030-02-27  TYPURI  pit put try trip yurt!60 purity                          
+2030-02-28  ERMAKE  are kea!70 make mark maker remake                        
+2030-03-01  IFLNSU  fin fun nil sin sun sinful                               
+2030-03-02  REDPTO  doe tor!50 drop poet toper!70 ported                     
+2030-03-03  BYMOED  bed bey!60 boy body mode embody                          
+2030-03-04  UESING  gun sun sign sing negus!70 genius                        
+2030-03-05  ELEDSI  die led lied side elide!50 diesel                        
+2030-03-06  BOEOKD  bed doe bode book booed booked                           
+2030-03-07  VGERLA  age ale vale!50 veal lager gravel                        food
+2030-03-08  CAPUNH  can cup hap!60 chap punch paunch                         
+2030-03-09  SITEWS  set sit tie site west wisest                             
+2030-03-10  KYOMEN  key yon!50 moke!70 monk money monkey                     
+2030-03-11  SEHWTA  haw!50 tea east stew wheat swathe                        food
+2030-03-12  FMROLA  arm far faro!60 mola!70 moral formal                     
+2030-03-13  LEAORC  are lac!60 care cole!70 clear oracle                     
+2030-03-14  LYLIMD  ill mil!50 mild mill dimly mildly                        
+2030-03-15  GASNCI  can gas gain scan acing casing                           
+2030-03-16  ECUIRS  ice use cure uric!50 curse cruise                        
+2030-03-17  IDRNGI  dig rid gird!50 ring grind riding                        
+2030-03-18  ENNBRA  are ban neb!70 bear near banner                          
+2030-03-19  AFLDEI  aid lea!50 deal lief!50 field failed                     
+2030-03-20  ENTCSH  net set cent sent tench!55 stench                        
+2030-03-21  ATGHIL  hat hit ghat!60 glia!70 light alight                     
+2030-03-22  LANEHI  hie!50 lie lain line anile!70 inhale                     
+2030-03-23  OGYTIN  not yin!55 into tiny ingot!50 toying                     
+2030-03-24  FIRMAF  aim air arm fair riff!50 affirm                          
+2030-03-25  RENATN  are art eta!50 near tarn!55 tanner                       
+2030-03-26  AYHSMR  arm rya!70 army ashy!50 marsh marshy                     
+2030-03-27  HYNAWO  any haw!50 now own yawn anyhow                           
+2030-03-28  EDGAGR  erg!50 gad!50 dare dear grade dagger                     
+2030-03-29  OONIPT  not tin into pint piton!50 option                        
+2030-03-30  LREADB  are bad abed!50 able blear!60 balder                     
+2030-03-31  EILMDP  die mil!50 lied mile impel dimple                        
+2030-04-01  OCASIL  lac!60 oil also coal laic!70 social                      
+2030-04-02  EDBDEA  add bad bed abed!50 dead beaded                          
+2030-04-03  OEWRDP  doe owe drew drop dower!60 powder                        
+2030-04-04  PDTEUT  due put ted!55 duet putt putted                          
+2030-04-05  DTMEER  met red meed!60 rede!70 deter termed                     
+2030-04-06  LLORAD  all old load olla!70 aldol!70 dollar                     
+2030-04-07  IOENJD  die doe end done join joined                             
+2030-04-08  OOTEFD  doe fed oft!50 food foot footed                          
+2030-04-09  ELERSS  eel lee see lees!50 seel!70 lesser                       
+2030-04-10  WTNYET  net new wen!50 newt went twenty                          
+2030-04-11  ELCIIT  ice lei!50 let cite tile elicit                          
+2030-04-12  DUEOPR  doe due drop euro!50 drupe!60 poured                     
+2030-04-13  RYUWNA  any raw yaw!50 warn yuan!55 runway                       
+2030-04-14  AGRMNI  aim gar!60 gain main gamin!50 arming                     
+2030-04-15  GACENL  age lac!60 cage lane angle glance                        
+2030-04-16  IRAEVN  air are near rive!60 naive ravine                        
+2030-04-17  AJRLEI  air are lie lira!50 riel!70 jailer                       
+2030-04-18  EAKDMR  are arm dare dram!50 dream marked                        
+2030-04-19  HRONTG  hot not grot!70 horn north throng                        
+2030-04-20  CDBEKA  bad bed back beck!50 baked backed                        
+2030-04-21  DERIGD  die red gird!50 ride dried ridged                        
+2030-04-22  AEUDRG  age are dare gaud!70 auger!50 argued                     
+2030-04-23  SIONLT  lot sol!50 sot!50 list lost tonsil                       
+2030-04-24  LOGRWE  leg log grow role rowel!50 glower                        
+2030-04-25  DLEAWF  fed few law deal weal!50 flawed                          
+2030-04-26  ORNCII  nor roc!70 coin coir!55 corn ironic                      
+2030-04-27  SDEOCL  doe led code sloe!50 socle!70 closed                     
+2030-04-28  TBARYE  bat rat yea!50 arty!50 bear betray                       animals
+2030-04-29  UPRSEU  per use pure urus!70 super pursue                        
+2030-04-30  SNROOE  one son sone!70 soon noose sooner                        
+2030-05-01  EACPSD  ace sad apse!50 case scape!70 spaced                     
+2030-05-02  OMEDTS  doe sot!50 mode most mote!50 modest                      
+2030-05-03  AENORT  are art near tern!50 orate!50 ornate                     
+2030-05-04  ERCDAA  are car area dace!60 areca!70 arcade                     
+2030-05-05  YPRALT  art lay arty!50 part platy!60 partly                     
+2030-05-06  RRAYDE  are day dare dyer!50 ready dreary                        
+2030-05-07  EATINN  ate eat anti!50 tine!50 inane innate                     
+2030-05-08  RFYTAC  aft!50 car cart raft craft crafty                        travel
+2030-05-09  EHRTHA  are art hate hear hater!50 hearth                        
+2030-05-10  GARDED  gad!50 gar!60 dare dead dread graded                     
+2030-05-11  ABRRLE  are bar able bear blear!60 barrel                        
+2030-05-12  ITVACE  act ate cave vice civet!50 active                        
+2030-05-13  LNYEVE  eel eye lev!70 envy even evenly                          
+2030-05-14  ASHTRC  act art char scat!50 crash starch                        
+2030-05-15  ACNCER  are can care near nacre!50 cancer                        
+2030-05-16  TNRIVE  net ten rent rive!60 inert invert                        
+2030-05-17  LHFSEY  fey!50 fly ley!70 self shelf fleshy                      
+2030-05-18  YREDEG  dry eye edge rede!70 greed greedy                        
+2030-05-19  YSTRAA  art sat arty!50 stay stray astray                        
+2030-05-20  DNREED  end red erne!70 rede!70 ended redden                     
+2030-05-21  MAEHNT  ham tea hate meat thane!60 anthem                        food
+2030-05-22  ALESED  led sad deal seel!70 eased sealed                        
+2030-05-23  HRASDI  aid air rid sard!70 shad!50 radish                       
+2030-05-24  CESLIK  lei!50 lek!70 like sick slice sickle                     
+2030-05-25  ARTFCO  act car cart raft croft!55 factor                        travel
+2030-05-26  SDAETT  ate eat date stet!60 state stated                        
+2030-05-27  OWFLLO  loo!55 owl flow fowl wolf follow                         animals
+2030-05-28  NMETGU  get gun tun!50 geum!70 tune nutmeg                       
+2030-05-29  CEPILS  ice lie pile slip spile!70 splice                        
+2030-05-30  OALRME  lam!50 ram mare mole morel!60 morale                     animals
+2030-05-31  IETTSR  set sit sett!55 stet!60 tries sitter                     
+2030-06-01  PNAYGI  any yip!50 gain yang!55 aping paying                     
+2030-06-02  ASERMC  are arm care case maser!60 scream                        
+2030-06-03  NGNRUE  erg!50 gun run rung urge gunner                          
+2030-06-04  LATETN  ate eat let late teal!50 talent                          
+2030-06-05  EIDHLS  die hie!50 held sild!70 slide shield                     
+2030-06-06  SECIBT  bet bit ice best bite bisect                             
+2030-06-07  OIWNNG  nog!70 now gown wing owing owning                        
+2030-06-08  ATERWY  are taw!70 rate wear warty!50 watery                     
+2030-06-09  ITFDAR  aft!50 aid daft fair triad!50 adrift                     
+2030-06-10  GKTESA  age eta!50 east skeg!70 stage gasket                     
+2030-06-11  RORMEF  err for form from more former                            
+2030-06-12  GRRATE  erg!50 gar!60 rare rate great garret                     
+2030-06-13  NISEEG  gin see seen sign seine!60 seeing                        
+2030-06-14  EHWIGT  get hie!50 twig with wight!50 weight                     
+2030-06-15  NEHDDA  add end dead hand head handed                            
+2030-06-16  BCREKA  kea!70 bake cake crab crake!70 backer                    food
+2030-06-17  QUNAIT  tin tun!50 anti!50 quit unit quaint                      
+2030-06-18  MUTNUA  man nut tau!60 aunt tuna autumn                          
+2030-06-19  NLEPLO  one pen enol!70 open pone!50 pollen                      
+2030-06-20  EEBMOC  bee cob mob comb come become                             
+2030-06-21  CHIANG  can gin gain hang chain aching                           
+2030-06-22  IAFNUR  air fan far fain!50 faun!50 unfair                       
+2030-06-23  LMLDEI  die ill mil!50 dell!50 lied milled                       
+2030-06-24  DGEGBU  bed beg bug due debug bugged                             
+2030-06-25  RTEYGN  erg!50 get net gyre!70 entry gentry                      
+2030-06-26  ERSAST  are art east tare!50 tress!50 assert                     
+2030-06-27  GIPAGN  gap gig gain nipa!70 aping paging                        
+2030-06-28  RTKSCU  cur cut curt rusk!50 stuck struck                        
+2030-06-29  AGNLTE  age lea!50 gate late aglet!70 tangle                     
+2030-06-30  RATCER  act are care race caret!50 crater                        
+2030-07-01  RREWAD  are daw!70 dare dear draw reward                         
+2030-07-02  CDRAEH  are car card rhea!50 heard arched                        
+2030-07-03  TBSAKE  ask tea bake sate!50 steak basket                        food
+2030-07-04  ELTNYA  any ate eat tael!70 teal!50 neatly                       
+2030-07-05  REEAPT  ape pet rat tare!50 prate!50 repeat                      animals
+2030-07-06  RAPYER  are err rare year perry!70 prayer                        
+2030-07-07  LMESAY  ale yam amyl!70 meal seamy!50 measly                     food
+2030-07-08  ZHINTE  hie!50 hit nth!50 hint then zenith                       
+2030-07-09  ULOMEV  elm love moue!60 move vole!50 volume                     
+2030-07-10  RMIDPE  die red pied!50 rime!50 prime primed                     
+2030-07-11  TSNFEI  fit net fine sent inset!50 finest                        
+2030-07-12  RYGENE  eye rye erne!70 genre green energy                       
+2030-07-13  OEYLWL  ell!50 ley!70 well yell lowly yellow                     
+2030-07-14  ODWDRE  doe odd drew eddo!70 dower!60 worded                     
+2030-07-15  UDPITN  put tin dint!50 pint input pundit                        
+2030-07-16  TRELET  eel lee let rete!70 tree letter                          
+2030-07-17  EROWHS  sow show wore horse shrew shower                         animals
+2030-07-18  INEEFL  lei!50 lie feel file lief!50 feline                      
+2030-07-19  ONEADC  can doe code done anode!50 deacon                        
+2030-07-20  XNETTE  net ten next text tenet extent                           
+2030-07-21  OETDBR  orb!50 tor!50 bore debt bored debtor                     
+2030-07-22  RGINUC  gun run ring ruin runic!55 curing                        
+2030-07-23  KNBEOR  nor one bone bore krone!50 broken                        
+2030-07-24  IRDWOE  die doe drew weir!50 weird weirdo                        
+2030-07-25  EUTNAS  ate eat net sate!50 suet!50 unseat                       
+2030-07-26  ORNNUE  nor one run euro!50 none neuron                          
+2030-07-27  NTPOTE  net not one note pone!50 potent                          
+2030-07-28  ELEPAR  ale pea alee!70 pear pearl repeal                        food
+2030-07-29  DNAEGR  age erg!50 dare nard!70 grand danger                     
+2030-07-30  EIMTNU  men net item tine!50 unite minute                        
+2030-07-31  ERAECT  act are care race caret!50 create                        
+2030-08-01  OETTRA  tat!50 tea rate tart treat rotate                        food
+2030-08-02  AKLCYH  hay lay acyl!60 hack chalk chalky                        
+2030-08-03  BEROWL  low orb!50 brow lobe elbow bowler                        body
+2030-08-04  PTEIAR  pea pie tea pear tapir!50 pirate                         food
+2030-08-05  FUFRSE  fur use serf!50 sure user suffer                         
+2030-08-06  EUBOCN  cue one bone once bunco!60 bounce                        
+2030-08-07  EMRTTU  emu!50 met term true utter mutter                        
+2030-08-08  SSAWEE  saw sea see was ease seesaw                              
+2030-08-09  ELSATP  ale pea tea salt tesla!70 pastel                         food
+2030-08-10  IEGATN  age ate anti!50 gain agent eating                        
+2030-08-11  LBETUM  bet but emu!50 belt blue tumble                          
+2030-08-12  ETEGOA  age ago gat!70 gate ogee!70 goatee                       
+2030-08-13  ETOATP  ate eat tat!50 poet tape teapot                          
+2030-08-14  EMIFLD  die fed file film felid!70 filmed                        
+2030-08-15  CAPEES  ace see apse!50 case cease escape                        
+2030-08-16  UEERLF  fee leu!70 feel free rule refuel                         
+2030-08-17  ARCRHE  are car care rhea!50 reach archer                        
+2030-08-18  RONHTE  hen tor!50 note tern!50 heron hornet                     animals
+2030-08-19  NEBUDR  bed neb!70 bend drub!50 under burden                     
+2030-08-20  ABOYNT  ant bat boa boat atony!70 botany                         animals
+2030-08-21  LCRTEA  act lea!50 care late alter cartel                        
+2030-08-22  DBTAEO  bat boa doe toad abode boated                            animals
+2030-08-23  SSTNAE  ate eta!50 east sent asset assent                        
+2030-08-24  TESUOL  let lot lose tolu!70 ousel!70 tousle                     
+2030-08-25  REMTRO  err met more torr!70 metro tremor                        
+2030-08-26  EUGRTN  get gun tern!50 true grunt urgent                        
+2030-08-27  EEEFBL  bee eel fee beef feel feeble                             
+2030-08-28  EFYRIV  fir ivy rye rive!60 reify!70 verify                      plants
+2030-08-29  OEDNCI  die doe end cedi!70 code coined                          
+2030-08-30  CRONEK  nor one core neck nock!70 reckon                         
+2030-08-31  EMUSOS  sou!55 sum mess some mouse mousse                        
+2030-09-01  OADELF  doe lea!50 flea foal lode!50 foaled                      animals
+2030-09-02  HRIBDY  bid dry hid rid bird hybrid                              
+2030-09-03  ALENRU  are run near urea!50 ulnar!60 neural                     
+2030-09-04  DEMARE  are ram deer mare derma!70 remade                        animals
+2030-09-05  DALETI  aid ate adit!70 teal!50 ideal detail                     
+2030-09-06  TMREEO  met tor!50 meet mere emote!50 remote                     
+2030-09-07  TRSFEO  oft!50 set rest soft store forest                        
+2030-09-08  PUDASE  asp!50 due apse!50 used pause paused                     
+2030-09-09  SEDHAP  hep!50 sad dash head phase shaped                        
+2030-09-10  LEMDCA  ale lam!50 clam meal camel calmed                        food
+2030-09-11  OCRUHS  our sou!55 cosh!55 hour crush chorus                     
+2030-09-12  FARAFI  air far fir fair riff!50 affair                          
+2030-09-13  UDMAIR  aid aim air arum!60 drum radium                          
+2030-09-14  LYTEFD  fed fey!50 fly felt left deftly                          
+2030-09-15  ARTDIE  aid air dare date triad!50 tirade                        
+2030-09-16  LSTHEU  let set use slue!50 suet!50 hustle                       
+2030-09-17  EWADIT  aid ate eta!50 date wadi!50 waited                       
+2030-09-18  DUBEUS  bed bus due sued used subdue                             
+2030-09-19  ASDREE  are red rede!70 sard!70 erase erased                     
+2030-09-20  ABEIVL  alb!50 lea!50 able live alive viable                     
+2030-09-21  EAKSTC  eta!50 tea cake scat!50 steak casket                     food
+2030-09-22  OTFMEN  eft!70 men font note often foment                        
+2030-09-23  OPRETL  let tor!50 plot poet tope!70 petrol                      
+2030-09-24  OUGYEL  guy leg log logy!60 ugly eulogy                          
+2030-09-25  DEGIST  die ted!55 edit side deist!60 digest                     
+2030-09-26  KRYBAE  are bar bear byre!55 break bakery                        
+2030-09-27  HRGOTU  hot out hour hurt grout!50 trough                        
+2030-09-28  RESDBI  bed bid bier!50 brie!55 dries debris                     
+2030-09-29  DTEUBS  bed bet best suet!50 debut busted                        
+2030-09-30  NTHLGE  get leg nth!50 lent then length                          
+2030-10-01  XAICML  aim mix axil!70 calx!70 claim climax                     
+2030-10-02  ILKEND  die end kind lend inkle!70 linked                        
+2030-10-03  DTENHI  die ted!55 edit hide hint hinted                         
+2030-10-04  EGHOUN  gnu hen hog gone huge enough                             animals
+2030-10-05  LOBIEM  lie oil bole!50 moil!60 limbo mobile                     
+2030-10-06  ATMPIR  aim air pair part tapir!50 armpit                        
+2030-10-07  EROTHY  hot rho!50 hero they other theory                        
+2030-10-08  IAETRT  tat!50 tea tare!50 tart treat attire                     food
+2030-10-09  AVINGR  air van gain rain virga!70 raving                        
+2030-10-10  DRROEC  doe err cero!70 code coder!60 record                     
+2030-10-11  TLAOCE  ale tea taco tole!60 cleat locate                        food
+2030-10-12  REOHDL  doe led held hold dhole!70 holder                        
+2030-10-13  NLBAOI  alb!50 ban oil bola!50 loan albino                       
+2030-10-14  GALISN  gas gin anil!70 gain algin!70 signal                     
+2030-10-15  IOBDEL  bed bid lido!55 lied lobed!50 boiled                     
+2030-10-16  EHRATT  are tea tare!50 tart treat threat                        food
+2030-10-17  LEDHNA  end led dale!50 deal eland!60 handle                     
+2030-10-18  RDAOYP  day dry pay dory!50 drop parody                          
+2030-10-19  CTNLEI  ice let cent line cline!70 client                        
+2030-10-20  IWDERN  die wen!50 drew ride weird rewind                        
+2030-10-21  ADRBEG  age are bear berg!50 badge badger                        
+2030-10-22  SATEIS  ate eat east sate!50 asset siesta                        
+2030-10-23  TCAOBB  bat boa cat boat abbot bobcat                            animals
+2030-10-24  GRILNU  gin gun run girl ring ruling                             
+2030-10-25  NVOREP  one pen open pone!50 prone proven                        
+2030-10-26  HTOESL  hot sot!50 hole host helot!50 hostel                     
+2030-10-27  OENRGV  erg!50 one goer!55 gone goner govern                     
+2030-10-28  NUBOTT  but not out bout bunt!50 button                          
+2030-10-29  EGBOYN  boy one goby!70 gone bogey!50 bygone                     
+2030-10-30  RLEUST  let set rest rule slue!50 result                         
+2030-10-31  SURSEA  are ear use sura!70 urea!50 assure                       
+2030-11-01  AICGLN  can gin gain laic!70 algin!70 lacing                     
+2030-11-02  ITDUOS  out sot!50 sou!55 dust suit studio                       
+2030-11-03  SFEYLA  fly yea!50 easy flay!50 false safely                     
+2030-11-04  TAMINR  ant ram rat tram!50 riant!70 martin                      animals
+2030-11-05  OTNFIY  fit oft!50 info into nifty notify                        
+2030-11-06  OTTOCN  not ton too coot!50 onto cotton                          
+2030-11-07  BGRLAE  ale berg!50 rale!70 bagel lager garble                   food
+2030-11-08  NNIOOT  not tin into onto onion notion                           
+2030-11-09  ETLSFI  fit let felt file stile!50 itself                        
+2030-11-10  PDSHEU  due hep!50 use push used pushed                          
+2030-11-11  EINCOV  ice one nice vino!55 envoi!70 novice                     
+2030-11-12  LNETPA  ant ape pet pent!50 plane planet                         animals
+2030-11-13  ESARHE  are see rhea!50 sere!50 share hearse                     
+2030-11-14  TCHAEL  act lea!50 each hate theca!70 chalet                     
+2030-11-15  TABNOI  ant bat boa boat biota!70 obtain                         animals
+2030-11-16  ITRFEL  fit let felt lief!50 tiler!55 filter                     
+2030-11-17  GNEADA  age gad!50 aged dean adage agenda                        
+2030-11-18  AESBED  bad bed abed!50 base based debase                        
+2030-11-19  ESAMKD  ask mad mead!50 mesa!50 asked masked                     
+2030-11-20  YTNGLE  get leg ley!70 glen lent gently                          
+2030-11-21  ESTEEH  see set she the sheet seethe                             
+2030-11-22  EMNUAR  are arm emu!50 mean name manure                          
+2030-11-23  DMEDEN  end men deem need emend!50 mended                        
+2030-11-24  RIGASH  air gar!60 gas hair ragi!70 garish                       
+2030-11-25  YTIWNR  tin try yin!55 tiny twin wintry                          
+2030-11-26  RSEAHW  are haw!50 hear wash hawse!70 washer                     
+2030-11-27  TERENG  get net gene tree egret!50 regent                        
+2030-11-28  ECTFDE  eft!70 ted!55 feed feet feted defect                     
+2030-11-29  DRHAEL  are led dale!50 dare heard herald                        
+2030-11-30  HIPRAS  air has hair pair apish!60 parish                        
+2030-12-01  OECMNI  ice nim!70 come mine mince income                        
+2030-12-02  TEXOIC  ice tie cote!50 otic!70 toxic exotic                     
+2030-12-03  TUIOGN  gun not tun!50 into unit outing                          
+2030-12-04  MNIAAC  aim can man mica!50 anima!70 maniac                      
+2030-12-05  TAEPDR  ape pet rat dare prate!50 depart                         animals
+2030-12-06  YELSOL  soy!50 yes lose sell sloe!50 solely                      
+2030-12-07  UCDERS  due red cure ecru!50 cruse!60 cursed                     
+2030-12-08  NGDELA  age gad!50 deal glad eland!60 angled                     
+2030-12-09  ASTEHC  act ate case scat!50 teach chaste                        
+2030-12-10  BULODY  boy buy yob!55 body bold doubly                          
+2030-12-11  EDTNAT  ate eta!50 tat!50 date tend attend                       
+2030-12-12  DRLEAE  are led dare deal alder!50 leader                        
+2030-12-13  MASLEP  ale pea meal plea plasm!70 sample                        food
+2030-12-14  DPAETU  ate tau!60 date tape taupe!50 update                     
+2030-12-15  MCLAIE  ale clam lime meal claim malice                          food
+2030-12-16  IRNDAC  aid air card rain cairn!50 rancid                        
+2030-12-17  MRIATX  aim air arm maxi!60 taxi matrix                          
+2030-12-18  RUTSBO  bus sou!55 bout sort burst robust                        
+2030-12-19  LDEGPE  eld!70 led deep edge ledge pledge                        
+2030-12-20  DOBAAR  bad bar brad!50 road board abroad                        
+2030-12-21  EDBRBA  are bad bear brad!50 debar!50 barbed                     
+2030-12-22  ITSMUB  bit bus ism!50 must suit submit                          
+2030-12-23  WRETIN  net new weir!50 wine write winter                        
+2030-12-24  FODFRA  far for off doff!50 fado!70 afford                       
+2030-12-25  EDSIUS  die due side used issue issued                           
+2030-12-26  TFROIP  fit fop!50 top port topi!55 profit                       
+2030-12-27  MLDEDU  due emu!50 led dude duel muddle                          
+2030-12-28  BTLAOC  bat boa cat bola!50 colt cobalt                          animals
+2030-12-29  SIIECT  ice set sit cite site cities                             
+2030-12-30  AELGDL  age all deal dell!50 legal galled                        
+2030-12-31  AVREPM  ape are ram mare vamp!50 revamp                          animals
+2031-01-01  LPINEU  lie lip pen line pule!60 lupine                          
+2031-01-02  EPEDYL  eye led ley!70 deep eyed deeply                          
+2031-01-03  YTLIHF  fit fly flit lift fitly!50 filthy                        
+2031-01-04  OSLRDA  old sad also sard!70 solar dorsal                        
+2031-01-05  RPESAD  are red dare sard!70 spare spread                        
+2031-01-06  LMEWID  die lei!50 lied mewl!50 wield mildew                     
+2031-01-07  GOTLGE  get leg let log tole!60 toggle                           
+2031-01-08  LMDEID  eld!70 mid!50 lied mile idled middle                     
+2031-01-09  ATCGUH  act cat gat!70 chat ghat!60 caught                       
+2031-01-10  ATLTSE  ale tea salt sett!55 latte!50 latest                     food
+2031-01-11  LYDMAA  day lay mad lama!50 madly malady                         
+2031-01-12  EPIACE  ace ice epic pica!50 peace apiece                        
+2031-01-13  SRHTHA  art hat hash shah!50 trash thrash                        
+2031-01-14  OMNAED  doe moa!70 done made named moaned                        
+2031-01-15  KRABNE  kea!70 bake bean bran break banker                       food
+2031-01-16  UPREYL  lye per pule!60 pure reply purely                        
+2031-01-17  MCPELO  cop elm cole!70 come pome!70 compel                      
+2031-01-18  LETWLA  all ate eat late teal!50 wallet                          
+2031-01-19  TRYEND  dry end dyer!50 tend entry trendy                        
+2031-01-20  IOUTRS  out sot!50 sou!55 sort suit suitor                       
+2031-01-21  ELWKEY  eel elk ewe keel week weekly                             animals
+2031-01-22  EADNDL  add end dead deal eland!60 landed                        
+2031-01-23  VOGLNI  log oil vino!55 viol!50 lingo loving                     
+2031-01-24  EOHNSC  one son nosh!50 once chose chosen                        
+2031-01-25  TEELFD  fed ted!55 feed feel fleet felted                        
+2031-01-26  GAYNCE  age any cyan!55 yang!55 cagey agency                     
+2031-01-27  VTOIEM  tie vim!50 item mote!50 movie motive                     
+2031-01-28  ADPERN  are end neap!60 rand!55 drape pander                     
+2031-01-29  AOSRPT  art sat part rota!55 strop!50 pastor                     
+2031-01-30  SROLWE  low sol!50 lose role serow!70 slower                     
+2031-01-31  UNRBME  bun bur!50 rum berm!50 menu number                       food
+2031-02-01  GINOWB  big nib!50 gown wing owing bowing                        
+2031-02-02  EONCGT  get net not cent cote!50 cogent                          
+2031-02-03  TKRECO  rot toe core cote!50 rock rocket                         
+2031-02-04  EKRITS  set sit erst!60 kris!70 tries strike                     
+2031-02-05  ERDATT  tat!50 tea dare tart treat ratted                        food
+2031-02-06  YRMADE  are arm army dram!50 dream dreamy                        
+2031-02-07  DREEAN  are end dare dear rand!55 earned                         
+2031-02-08  HIEHGR  her hie!50 heir high hire higher                         
+2031-02-09  EFRERT  eft!70 err free rete!70 refer ferret                     
+2031-02-10  NRADKE  are end kern!70 rand!55 drank darken                     
+2031-02-11  ICSEDL  die ice cedi!70 sild!70 slice sliced                     
+2031-02-12  ELERTN  let net erne!70 tern!50 enter relent                     
+2031-02-13  CLEBHA  ace lac!60 able each chela!70 bleach                     
+2031-02-14  NWRDIA  daw!70 dawn rain wind dinar!55 inward                    sky
+2031-02-15  EODLRL  doe led lode!50 role older rolled                        
+2031-02-16  AMLNEE  man men alee!70 mean name enamel                         
+2031-02-17  ARNOCE  are can care roan!50 nacre!50 cornea                     
+2031-02-18  ELDRIA  aid air dare lira!50 laird!55 derail                     
+2031-02-19  VELAUD  due led deal lave!60 value valued                        
+2031-02-20  RDEFAY  are fay!60 dare dray!50 ready frayed                     
+2031-02-21  FERRAM  are arm farm fear rearm!50 farmer                        
+2031-02-22  RAECTD  act are card tare!50 react traced                        
+2031-02-23  RYEANB  any are bear byre!55 yearn nearby                        
+2031-02-24  BLREAZ  are bar able bear braze!60 blazer                        
+2031-02-25  ABNSET  ant bat bast!50 sate!50 beast absent                     animals
+2031-02-26  ESDORC  doe red cero!70 code scrod!50 scored                     
+2031-02-27  ADEDLE  add led alee!70 dead deal leaded                         
+2031-02-28  LIREOT  let lie lot roil!50 role loiter                          
+2031-03-01  ATSENH  ate eat east sate!50 thane!60 hasten                     
+2031-03-02  GIENSA  age gas gain sign aegis!50 easing                        
+2031-03-03  EFNORZ  for one zero zone froze frozen                           
+2031-03-04  TTEYPR  try yet trey!60 type petty pretty                        
+2031-03-05  DFEIEL  die fed feed feel elide!50 defile                        
+2031-03-06  EFAWFL  awl!50 few flaw flew leaf waffle                         
+2031-03-07  TWLLOA  awl!50 taw!70 tall wall allow tallow                     
+2031-03-08  ISDARU  aid air rid sura!70 surd!70 radius                       
+2031-03-09  DAYRIM  aid aim army dray!50 diary myriad                        
+2031-03-10  OLERSD  doe led lode!50 lose older solder                        
+2031-03-11  TAEKCD  act kea!70 dace!60 date acted tacked                     
+2031-03-12  CANRAE  are can area care nacre!50 arcane                        
+2031-03-13  DBERAV  are bad aver!50 brad!50 beard adverb                     
+2031-03-14  OUNLGE  gun leg gone luge!55 gluon!60 lounge                     
+2031-03-15  FRYIGN  fig fry gin grin ring frying                             food
+2031-03-16  ACDLEN  can end dale!50 deal eland!60 candle                     
+2031-03-17  OIENVK  ink ion one keno!60 vein invoke                          
+2031-03-18  FETYSA  ate yea!50 east eyas!70 feast safety                     
+2031-03-19  NVATIY  any tin van anti!50 tiny vanity                          
+2031-03-20  VCNREA  are can aver!50 care nacre!50 cavern                     
+2031-03-21  NESOTH  hot net nosh!50 tosh!55 stone honest                     
+2031-03-22  ALOLPR  all oar olla!70 poll polar pallor                        
+2031-03-23  HDAEET  eta!50 ted!55 date hate death heated                     
+2031-03-24  RBEILO  lie oil bier!50 bore broil boiler                        
+2031-03-25  LEPIVC  ice lev!70 live pile vice pelvic                         
+2031-03-26  DISOPE  die doe epos!70 peso!50 posed poised                     
+2031-03-27  TLSDIE  die led edit sild!70 deist!60 listed                     
+2031-03-28  ELDAZG  age led adze!50 laze!50 glade glazed                     
+2031-03-29  EDNGNI  die end dine nine deign ending                           
+2031-03-30  ROELYV  lye ore vole!50 yore!50 lover overly                     
+2031-03-31  ISEDHD  die hie!50 hide side sided dished                        
+2031-04-01  PHEERS  hep!50 see here sere!50 sheep sphere                     
+2031-04-02  SONPIT  not sit pint post posit!50 piston                        
+2031-04-03  HRERAD  are err dare rhea!50 drear!55 harder                     
+2031-04-04  ILDTTE  die ted!55 edit lied title tilted                        
+2031-04-05  NAIGED  age gad!50 gain idea deign gained                        
+2031-04-06  DEDEIT  die ted!55 tie edit tied edited                          
+2031-04-07  EWRNSA  awn!60 wen!50 near warn swear answer                     
+2031-04-08  AREHDE  are red dare rhea!50 heard header                        
+2031-04-09  NCYIRG  cry gin yin!55 grin ring crying                          
+2031-04-10  SLTIEN  let lie line list stein!50 listen                        
+2031-04-11  OAUTYL  lay lot tau!60 alto lout!50 layout                       
+2031-04-12  EALBLF  alb!50 ell!50 able ball label befall                     
+2031-04-13  LBBADE  alb!50 bad able deal babel!50 dabble                     
+2031-04-14  SRLEUY  ley!70 use rely slue!50 surly surely                     
+2031-04-15  IORUJN  nor our run iron join junior                             
+2031-04-16  SCPATE  ape cat pet case scape!70 aspect                         animals
+2031-04-17  TYUBAE  ate bet but beau!50 byte beauty                          
+2031-04-18  TCMUSO  cut out scut!70 sumo!50 scout custom                     
+2031-04-19  STICYM  ism!50 sit city mist misty mystic                        
+2031-04-20  ELKCUB  cub elk beck!50 blue buck buckle                         animals
+2031-04-21  OPNSIG  gin ion son pion!70 snog!55 posing                       
+2031-04-22  NETCIE  ice net cent tine!50 niece entice                        
+2031-04-23  NGTUGE  get gun net tun!50 tune nugget                           
+2031-04-24  RHEBAT  bat rat bear hare hater!50 breath                        animals
+2031-04-25  ITLABE  ate lei!50 able bite table albeit                        
+2031-04-26  TIBHRG  big bit hit brig!50 bight!50 bright                      
+2031-04-27  DNNLIA  aid and anil!70 lain land inland                         
+2031-04-28  REFNED  end fed erne!70 rede!70 freed fender                     
+2031-04-29  REATYT  are tea tart trey!60 treat treaty                        food
+2031-04-30  NARIGP  air gap gain prig!50 grain paring                        
+2031-05-01  BOTEUS  bet bus sot!50 best suet!50 obtuse                       
+2031-05-02  FYTUAL  fly lay tau!60 flay!50 fault faulty                      
+2031-05-03  RSECAC  are car care case scare scarce                           
+2031-05-04  AERHKC  are car care hake!50 reach hacker                        
+2031-05-05  YGLSOS  log sol!50 loss slog gloss glossy                        
+2031-05-06  EECUDR  due red cure rude educe!60 reduce                        
+2031-05-07  MERODN  doe end done mode demon modern                           
+2031-05-08  NIOPSO  poi!50 son pons!70 soon snoop poison                     
+2031-05-09  HEICPR  her ice chip peri!70 price cipher                        
+2031-05-10  EBTLOG  leg toe lobe tole!60 globe goblet                        body
+2031-05-11  ERDGME  erg!50 red deem meed!60 greed merged                     
+2031-05-12  RGIECN  erg!50 ice nice ring nicer cringe                        
+2031-05-13  LSGONI  log oil long snog!55 lingo losing                        
+2031-05-14  RGUALF  far fug!55 fur flag gulf frugal                          
+2031-05-15  NSIDAU  aid dun!50 sad said sand unsaid                          
+2031-05-16  NAPEHP  hap!60 pan pen heap neap!60 happen                       
+2031-05-17  RHAKEN  are her ran hank!50 hear hanker                          
+2031-05-18  RTAESI  air are east rate astir!50 satire                        
+2031-05-19  ARTSWE  sea wet east sate!50 water rawest                        water
+2031-05-20  SHNAIV  has van vas!70 shiv!60 vain vanish                       
+2031-05-21  OROPRE  err per pro poor rope poorer                             
+2031-05-22  CEAEDF  ace fed dace!60 face faced deface                        
+2031-05-23  FRUATL  aft!50 art flat furl fault artful                        
+2031-05-24  LLAFUW  all awl!50 fall full awful lawful                        
+2031-05-25  INIHSF  fin his sin fish shin finish                             
+2031-05-26  YATERR  are art rare tare!50 terry!50 artery                     
+2031-05-27  ATHWER  awe haw!50 hate tare!50 wrath wreath                     feelings
+2031-05-28  OEFRAL  are far fear floe!50 feral!50 loafer                     
+2031-05-29  ETLEMP  let met pet meet melt temple                             
+2031-05-30  RANTGI  ant rat anti!50 gnat riant!70 rating                     animals
+2031-05-31  HGNVIA  gin van via gain hang having                             
+2031-06-01  EMOERV  eve ore ever mere vomer!70 remove                        
+2031-06-02  DANENB  bad ban neb!70 band bean banned                          
+2031-06-03  NYHTAS  any hat ashy!50 stay antsy!55 shanty                     
+2031-06-04  LBTURA  art bar abut!50 blur tubal!60 brutal                     
+2031-06-05  OUTRED  doe euro!50 tour route detour routed                     travel
+2031-06-06  RDZALI  aid air rid dial lira!50 lizard                          
+2031-06-07  INUSMG  ism!50 nim!70 sign sing using musing                     
+2031-06-08  TBOTOM  tom!50 too boom boot motto bottom                        
+2031-06-09  ICTANO  act can into otic!70 canto!50 action                     
+2031-06-10  ESCHEM  hem see she mesh seem scheme                             
+2031-06-11  ELDRHU  eld!70 leu!70 held rule ruled hurdle                     
+2031-06-12  EUHGRN  erg!50 gun run huge hung hunger                          
+2031-06-13  UELRBT  bet but blue burl!60 blurt butler                        
+2031-06-14  UTDMEI  die due edit item tumid!50 tedium                        
+2031-06-15  THATAC  act cat tat!50 chat that attach                          
+2031-06-16  PAOWLL  all awl!50 pawl!50 poll allow wallop                     
+2031-06-17  EEEDNL  eld!70 end led lend need needle                          
+2031-06-18  BECJOT  bet cob jet job toe object                               
+2031-06-19  PREIDP  die pip!50 pipe ride piper!50 ripped                     
+2031-06-20  TEFORF  for off toff!55 tore offer effort                        
+2031-06-21  EURCFW  cue few fur cure ecru!50 curfew                          
+2031-06-22  EKAMRT  ram rat make mare armet!70 market                        animals
+2031-06-23  TUOQRE  out tor!50 rout true toque!50 torque                     
+2031-06-24  WORESB  owe row bore wore bower!50 browse                        
+2031-06-25  BEUNRA  are bun bean bran unbar!50 urbane                        food
+2031-06-26  LURFEL  ell!50 leu!70 fell full rule fuller                      
+2031-06-27  OIWLLB  ill low obi!60 bill boll!50 billow                       
+2031-06-28  BODYEE  bed boy yob!55 body obey obeyed                          
+2031-06-29  EDHWTA  daw!70 haw!50 date hate death thawed                     
+2031-06-30  URBTNA  ant bat rat tuna unbar!50 turban                         animals
+2031-07-01  DRAEIH  ear hie!50 hair head heard haired                        body
+2031-07-02  VEEDNE  den end even need vend evened                            
+2031-07-03  AEDVSH  had sad have shad!50 saved shaved                        
+2031-07-04  EDTOVE  doe ted!55 dote vote voted devote                        
+2031-07-05  FALECI  ice lie face laic!70 lief!50 facile                      
+2031-07-06  RDWAPU  daw!70 raw war draw ward upward                          
+2031-07-07  DNMIDE  mid!50 nim!70 mind mine mined minded                     
+2031-07-08  TACBJE  act ate eta!50 beat beta abject                          
+2031-07-09  YOELPN  one pen enol!70 pone!50 peony openly                     
+2031-07-10  ARIRNG  air gar!60 gain ragi!70 grain raring                     
+2031-07-11  ORRETP  err top tor!50 poet torr!70 report                       
+2031-07-12  TEUPKA  ate auk!50 eat kept peak uptake                          
+2031-07-13  SMULSE  sue sum use less slue!50 mussel                          
+2031-07-14  TNCIPA  act can pica!50 pita!50 paint catnip                     
+2031-07-15  TEUATS  ate eat east sett!55 testa!70 astute                     
+2031-07-16  ICSYTK  sit sty!50 city sick stick sticky                        
+2031-07-17  RCHIEO  her ice coir!55 core choir heroic                        
+2031-07-18  CNOVEY  coy one cony!55 once coven!50 convey                     
+2031-07-19  TBOEWS  bet owe set best swot!55 bestow                          
+2031-07-20  RHAHES  are has rhea!50 shah!50 share rehash                     
+2031-07-21  NDTANE  ate eat eta!50 date tend tanned                          
+2031-07-22  TYOLSC  lot toy cloy!50 cost lost costly                         
+2031-07-23  LMSYEL  ley!70 yes sell ylem!70 smell smelly                     
+2031-07-24  NGRARE  erg!50 gar!60 near rare range ranger                     
+2031-07-25  RSEHDU  due red rush surd!70 shred rushed                        
+2031-07-26  NEIDED  die end died need ended indeed                           
+2031-07-27  VREIDE  die red ever rive!60 eider!50 derive                     
+2031-07-28  AAMNEG  age gam!70 game mean manga!50 manage                     
+2031-07-29  GNPPUI  gnu pig pip!50 pug!50 pup upping                         animals
+2031-07-30  FLIAYR  air far fail rial!60 fairy fairly                        
+2031-07-31  LESARE  are see lees!50 sere!50 erase resale                     
+2031-08-01  NSETIN  net set sit nine tine!50 tennis                          
+2031-08-02  COEFRD  doe fed cero!70 code coder!60 forced                     
+2031-08-03  NCAITT  act can anti!50 tact titan!50 intact                     
+2031-08-04  RNNAEM  are arm man mean name manner                             
+2031-08-05  TRENRA  are art ate near tare!50 errant                          
+2031-08-06  ARMOFT  arm oft!50 tam!50 farm form format                       
+2031-08-07  LLEAID  aid ell!50 deal idea ideal allied                        
+2031-08-08  DDVIEO  die doe dido!60 died diode!50 devoid                     
+2031-08-09  ENRDAR  are end err dare rand!55 errand                          
+2031-08-10  DASEPL  led sad deal lead sepal!50 lapsed                        
+2031-08-11  TFGORO  for too foot grot!70 forgo forgot                        
+2031-08-12  OASRST  art sat oast!70 taro!50 roast assort                     
+2031-08-13  ILEDLT  die eld!70 dell!50 edit tiled tilled                     
+2031-08-14  ELGNAI  age lei!50 gain glia!70 angle genial                     
+2031-08-15  ERNADL  are end dare deal alder!50 lander                        
+2031-08-16  RDWLEI  die led drew riel!70 weird wilder                        
+2031-08-17  TFNELU  leu!70 tun!50 lute tune flute fluent                     music
+2031-08-18  UMGLSY  gum guy sum smug ugly smugly                             
+2031-08-19  JRGAON  ago jag!50 nor rang argon!50 jargon                      
+2031-08-20  NJTCIE  ice net ten cent tine!50 inject                          
+2031-08-21  HPEODN  doe hep!50 done pone!50 phone phoned                     
+2031-08-22  IDENAR  aid air dare rand!55 nadir!50 rained                     
+2031-08-23  TSAVRE  are art aver!50 east verst!70 starve                     
+2031-08-24  XETPEM  met pet tee meet teem exempt                             
+2031-08-25  EEIBFL  fee lie feel lief!50 belie belief                        
+2031-08-26  EYLRPA  ale pea pear rale!70 apery!70 player                     food
+2031-08-27  ELDPAD  add led dead deal addle!50 paddle                        
+2031-08-28  ABRMEL  ram bear lamb mare bream!55 marble                       animals
+2031-08-29  HEVANE  eve van nave!50 vena!70 haven heaven                     
+2031-08-30  UTAISH  hat hit tau!60 shut suit hiatus                          
+2031-08-31  EBNORZ  one orb!50 bore ebon!70 borne bronze                     
+2031-09-01  GNIOBR  big nor brig!50 brio!70 bring boring                     
+2031-09-02  BSAGNI  gib!70 nib!50 gain sign basin basing                     
+2031-09-03  RMALPI  aim arm lip aril!70 palm primal                          body
+2031-09-04  UREPTT  per put pure putt utter putter                           
+2031-09-05  NEPDEE  den end pen deep peen!60 deepen                          
+2031-09-06  GBENLU  bug nub!50 blue luge!55 begun bungle                     
+2031-09-07  WTPONU  not now tun!50 town upon uptown                          
+2031-09-08  EWBREA  are bee ewe bear ewer!50 beware                          animals
+2031-09-09  RIGNUG  gig gun run ring ruin urging                             
+2031-09-10  LCLYMA  all lay may acyl!60 cyma!70 calmly                       
+2031-09-11  METDAL  ale tea meal meat metal malted                           food
+2031-09-12  TMPPRO  mot!60 pop tom!50 pomp port prompt                       
+2031-09-13  DGRUON  dun!50 nog!70 rung undo round ground                     
+2031-09-14  NOWGOI  nog!70 now gown wing owing wooing                        
+2031-09-15  EBNNIG  big gib!70 bine!70 begin being benign                    
+2031-09-16  ERAULL  all are lea!50 real urea!50 allure                       
+2031-09-17  UPTOTU  out put top putt tutu!50 output                          
+2031-09-18  SEREFT  see set free rest ester!50 fester                        
+2031-09-19  TAULRI  air art lira!50 rail urial!70 ritual                     
+2031-09-20  EFDORL  doe fed floe!50 lode!50 older folder                     
+2031-09-21  GEALOR  age ago real role largo!50 galore                        
+2031-09-22  KAERCT  act car cart trek caret!50 racket                        travel
+2031-09-23  YRIGTN  tin yin!55 ring tiny tying trying                        
+2031-09-24  TSMESY  set sty!50 mess stem messy system                        
+2031-09-25  OSKEDA  ask kea!70 desk sake asked soaked                        
+2031-09-26  ROEIDN  die doe done ride diner ironed                           
+2031-09-27  USTRDY  dry try duty yurt!60 study sturdy                        
+2031-09-28  CELOIP  ice lie oil cole!70 cope police                          
+2031-09-29  WEDOSL  doe owl sow lose dowse!50 slowed                         animals
+2031-09-30  RDVEAI  aid air dare diva!50 drive varied                        
+2031-10-01  INEMLA  ale lam!50 lime meal anime!50 menial                     food
+2031-10-02  NDVEII  die end dine dive vein divine                            
+2031-10-03  IVRASE  air are aver!50 rise arise varies                        
+2031-10-04  DIPUES  die due pied!50 side spied upside                        
+2031-10-05  LKDRAY  day dry rya!70 dark lady darkly                          
+2031-10-06  OESNWR  new now wore worn sower!50 worsen                        
+2031-10-07  DAIEMM  aid aim idea imam!50 aimed maimed                        
+2031-10-08  TEBREA  bat bee rat bear eater beater                            animals
+2031-10-09  RTPOEX  per pox!50 top poet port export                          
+2031-10-10  PEADNT  ant ape pet pent!50 adept pedant                         animals
+2031-10-11  EDSMES  see deem meed!60 mess seem messed                        
+2031-10-12  ASGEER  age erg!50 ease gear serge!50 grease                     
+2031-10-13  LRPOPE  per pop pole pope role propel                            
+2031-10-14  CPELIA  alp!60 cap cape lace place plaice                        clothing
+2031-10-15  IULHPL  hip ill phi!60 hill pull uphill                          
+2031-10-16  GMAERN  age gam!70 game mean range manger                        
+2031-10-17  IONSCU  son sun coin icon scion!50 cousin                        
+2031-10-18  RSEDHA  are red dare dear shard!50 shared                        
+2031-10-19  UEEMSR  see sum mere sere!50 reuse resume                        
+2031-10-20  EPROIC  ice roc!70 cope core price copier                        
+2031-10-21  ICEKTT  ice kit tie cite tick ticket                             
+2031-10-22  MDRFEO  doe fed form mode more formed                            
+2031-10-23  TLSPAO  lot sol!50 also last splat postal                        
+2031-10-24  NHAGIY  any gin hay gain yang!55 haying                          
+2031-10-25  PENADM  end mad mead!50 neap!60 named dampen                     
+2031-10-26  EFUTRU  eft!70 fur rue fret true future                          
+2031-10-27  PAODNR  and nor dopa!60 nard!70 adorn pardon                     
+2031-10-28  ENUKJT  net ten tun!50 juke!70 junk junket                       
+2031-10-29  INDEOI  die doe end dine done iodine                             
+2031-10-30  BWELBO  low owe bleb!70 bole!50 below wobble                     
+2031-10-31  ITYNEM  men net nim!70 item tine!50 enmity                       
+2031-11-01  DGNLEE  eld!70 end edge lend ledge legend                        
+2031-11-02  EATTNX  ate eat tat!50 next text extant                          
+2031-11-03  LANERG  age are near rale!70 renal!50 angler                     
+2031-11-04  NWGIAD  aid gad!50 win gain wadi!50 wading                       
+2031-11-05  PNTEER  net pen erne!70 pent!50 enter repent                     
+2031-11-06  KESOTC  set toe cost cote!50 stock socket                        
+2031-11-07  AORLPT  art lot rota!55 taro!50 polar patrol                     
+2031-11-08  ELTIRA  air are late rate tiler!55 retail                        
+2031-11-09  TCERAS  act are care case caret!50 caster                        
+2031-11-10  UACTCS  act cat cut sat scut!70 cactus                           
+2031-11-11  FIBOLE  lie obi!60 file floe!50 life foible                      
+2031-11-12  GDDEOG  doe dog egg odd dodge dogged                             
+2031-11-13  ENBTAR  ant bat rat bear tarn!55 banter                          animals
+2031-11-14  PURALL  all alp!60 par pull purl!50 plural                       
+2031-11-15  OLUEPC  cue cup clue puce!55 pule!60 couple                      
+2031-11-16  IHSFYT  fit sty!50 fish this shift shifty                        
+2031-11-17  WYOBBL  boy yob!55 blob blow blowy!55 wobbly                     
+2031-11-18  DUPIAN  aid and dun!50 nipa!70 paid unpaid                       
+2031-11-19  PTSEDO  doe set poet sept!70 pesto!55 posted                     
+2031-11-20  LTERHA  are eta!50 hate hear alter halter                        
+2031-11-21  LARLOC  all car olla!70 orca!70 local collar                     
+2031-11-22  OABCNR  boa orb!50 boar crab cobra carbon                        animals
+2031-11-23  FNDEED  end fed feed need ended defend                           
+2031-11-24  FTIDEL  die lei!50 edit felt field lifted                        
+2031-11-25  KDLCEO  cod doe elk code cole!70 locked                          animals
+2031-11-26  OEDVRP  doe red drop over drove proved                           
+2031-11-27  TLPPOE  let lot pop plot tope!70 topple                          
+2031-11-28  LEAEGL  age lea!50 gale gall legal allege                        
+2031-11-29  EADCKS  ask kea!70 case desk asked sacked                        
+2031-11-30  PNTSIR  sit tin pint trip sprit!70 sprint                        
+2031-12-01  OAJIDN  aid and don ion join adjoin                              
+2031-12-02  EAIARL  air are lie area rial!60 aerial                          
+2031-12-03  SAEEVR  are see ease sere!50 reave!70 averse                     
+2031-12-04  RTHTSU  hut rut rush ruth!70 trust thrust                        
+2031-12-05  RLUDYE  dry due dyer!50 rely redly!70 rudely                     
+2031-12-06  ADHEGN  age gad!50 hand hang head hanged                         
+2031-12-07  KEUSMT  emu!50 set sum must suet!50 musket                       
+2031-12-08  RIREAF  air are fair fear afire!50 fairer                        
+2031-12-09  EBNDUL  dun!50 neb!70 blue lend blend bundle                     
+2031-12-10  ENOYAN  yea!50 yon!50 neon none annoy anyone                     
+2031-12-11  INERHD  die hie!50 hide ride diner hinder                        
+2031-12-12  ADEDCI  add aid cedi!70 dace!60 aided caddie                     
+2031-12-13  LRPTEI  let lie pile riel!70 plier!70 triple                     
+2031-12-14  MGELNI  leg lie mil!50 limn!50 line mingle                       
+2031-12-15  EASRER  are err ease sere!50 erase eraser                        
+2031-12-16  LYLVIE  ell!50 lei!50 evil live vile lively                      
+2031-12-17  USARQE  are ear use sura!70 urea!50 square                       
+2031-12-18  AOHBCR  boa hob!50 boar crab cobra broach                        animals
+2031-12-19  IHSRTT  hit sit stir this shirt thirst                           
+2031-12-20  TNAELR  are art late rale!70 alter antler                        
+2031-12-21  ASEHDD  add sad dead shad!50 shade dashed                        
+2031-12-22  INMETT  men net nim!70 item tine!50 mitten                       
+2031-12-23  YILDEE  die ley!70 idle lied elide!50 eyelid                     
+2031-12-24  FTGEOR  for get frog grot!70 ergot!60 forget                     
+2031-12-25  WNTAED  ate awn!60 date tend waned wanted                        
+2031-12-26  EFEXRL  eel elf fee feel free reflex                             
+2031-12-27  AYRMEC  are arm army cyma!70 cream creamy                        
+2031-12-28  ETATRB  bat rat bear tare!50 tetra!60 batter                     animals
+2031-12-29  EISBRA  air are base bier!50 arise braise                        
+2031-12-30  ANEEDM  end mad deem meed!60 named demean                        
+2031-12-31  LFUATN  fan fun flat ulna!50 fault flaunt                        

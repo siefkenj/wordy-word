@@ -1,0 +1,79 @@
+# Words that are never hidden in a puzzle (they still count when a player spells them).
+# Hand-reviewed against the whole candidate pool (SCOWL sizes 10, 20 and 35; 3–6 letters; no plurals).
+# Lines starting with # are comments; words are separated by spaces or new lines.
+
+# Crude, sexual, bodily or medical-intimate
+anal anus ass arse bitch booby booty bra bugger bum bummed bummer bust butt carnal cock cocked condom crap crotch
+cums damn damned enema erotic fetish fondle goosed grope groped hell horny hump humped incest kinky lewd lewder
+lust lusted lusty molest naked nipple nude nuder nudest nudity orgasm orgies orgy ovary ova ovum pantie penis
+poop pooped prick puke puked puking pus puss pussy rectal rectum semen seaman seamen seduce sex sexed sexing sexism
+sexist sexual sexy slut smut snot sodomy sperm spank suck sucked sucker suckle teat testis thong tit urine uteri
+uterus vagina virgin virile vomit whore hooter fetus hernia herpes
+
+# Slurs, insults aimed at groups, and charged words
+chink faggot gay gayer gayest hag harlot hick inbred leper loonie loony midget moron nappy queer retard sissy slag
+thug cretin racism racist bigot slave slaved powwow voodoo wigwam harem wanton
+
+# Drugs and graphic violence
+coke coked coking dope doped dopier doping drug heroin junkie napalm opium pusher stoned behead lynch rape raped
+raping rapist kill killed killer murder sadism sadist gunman gunmen gunned abuser
+
+# Religious terms that would sit oddly as a daily answer
+bible god godly amen
+
+# Interjections, slang contractions and baby talk
+ahoy alas aye betcha bravo bye dunno eureka gee geed geeing gimme gonna gosh hey hooray huh hurrah kinda lemme
+sorta ugh wanna whew whoa wow wowing yuck woof woofed hes cant wont ifs ins noes ohs ups mamma
+
+# Archaic, poetic, foreign or Latin
+anon clime corpus datum ergo fro genera genii hither hove lieu madame mien nigh nay qua sic thee thou thy thence
+thrice unto whence wist wive wot smote alga papyri optima maxima radii
+
+# Abbreviations, symbols, units and technical jargon
+ads amp ampere baud bitmap chi con cox daemon dos lambda mas mes mod mys newton non octal ohm parsec parser pas pis
+planar raster scalar sigma sine theta tilde zeta stater termly tripos physic pseudo halon dimer router
+
+# Lowercase names and proper nouns
+bob bobbed hobbit maria peter roman
+
+# Obscure words most players won't know
+bani beeves deaves bettor bootee bung burro bursar dais deject emir fiche hart lath peon realty rebind riced ricing
+shire skein unman unsay unset wright wiz weer weest inter herein retch
+
+# Odd comparative, superlative or verb forms
+abler ablest acuter airier ampler apter aptest babier badder balded beaned bedder birded blamer blued bluing bonier
+cabbed cagier carded carped chicer chowed cluing coaled codded corded costed cowing coyer coyest crofts cuing curter
+danker deader deafer deeded defter diked diking dinned direr direst dolled doming dourer duded duding dunged
+edger evener falser fating feting feller fezzes fiver flied fliest fluxed fowled foxier fulled funner gamest gating
+gigged ginned gob gobbed gonged gooier graved grimed guyed guying haled haler halest haling hared haring hasted
+hatted hided hipped hived hiving holing homier horded horsed huger hymned idlest inaner inkier jading jibed jibing
+jobbed joyed joying jugged juster kilned kited kiting kneed lacier lade laded lading lamed lamer lamest laming
+larded lathed laxer laxest lazied lazies leaved lefter liker likest limed liming linker lither livest lusher maced
+macing mapper meted meting mete miked miking mike milker moused muter mutest naiver noised nutted oaring offed
+outed palled parred payed pended pends perter piddle pigged piked piking pilled pokey pokier punker punned pupped
+racier racy rared rawer realer reamed relaid riced rifer rifest robing rooked rooter rouged rubier ruing rummer sac
+sager sagest salter sauced sicked sicker sizer skying slewed snider sodded soled soling souped spited spreed sprier
+staled suaver subbed sup tabbed tarter tauter teared teed teeing tided tiding tiffed tombed totted triter trued
+truing tubed turfed vainer valved vanned vatted verier viced vicing visaed vised vising wanner wavier wedder weeing
+whiled wigged wilier wined wining wirier wryer wryest yakked yessed zanies
+duff dole buss cums sod twee
+
+# Added after the calendar review (four reviewers over every day, 2026-12-01 to 2031-12-31),
+# plus words noted during the pool review but missed when this file was written.
+ting ken geld gelded cooper gent ashcan ashed ashing awing waked antic afar infix nether guinea filet prefab boo
+addict impale wee necked bender boned bawdy mum offing punter tong
+
+# Obscure words for hard vocab, rejected in review: offensive, slang, clippings, interjections, inflected forms,
+# foreign or dialect words, letter names, variants, and words too obscure to be fair.
+aah abb abies aby acned aedes agee ahem ain airt akee alky aloes alps ane arak arb ardeb awned ayin bach
+bairn barde ben berk birl blate bod boner bong bonk brae braw brit caff cager cain carte celt ceric charr
+choc chou ciao claro clit clop coon cornu corse coss costa cred crus cuke cunt dago dah dahl dak deary deb
+debs deco delft derv dibs ding dinge dink dit diwan dkl doc dolce dona dong dreg druse duce duma eared echt
+enate etna eyra eyre fab fella fils gean genic gens genu gimp git goa gran gula hades heth hin hoy hun hyla
+hypo ides inti jean kami kat kelt kent kike kina kino kob kobo kor kos lacer lari lathi lats leal lech ligan
+lilo lino logan loos lota loti lube luce lues lwei mac magi mam marge maya meany meth mic mods morse nance
+nates negro niff nisi nob noel noma obit ooh ops panto pean peba pecs peke pes pic pix pol pom ponce poon
+porno pow prat pud pul pula pya quin raper repp rimed rotl sabin salol scend semi sene senor sens sente serer
+shag shaw shay shew shote sib sis som spec spue stirk stob strep suer tach tasse tenno teth tho tined tod
+toea toke trad trave trig tum tums tut ump vac vedic veg vela wales wank waw winy wirer wog wop yaws yid yips
+yule zed spic bris beth lethe nisei taka lakh gamp namer parer coact barye plica aga peag

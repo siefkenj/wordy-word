@@ -1,0 +1,78 @@
+import { useAppSelector } from '../store';
+import { isSpace } from '../store/wheelSlice';
+import { letterRegistry } from '../wheel/letterRegistry';
+import { GRID_WIDTH } from './layout';
+import { OtherWords } from './OtherWords';
+import { BookIcon } from './BookIcon';
+import { guessFill } from './guessFill';
+import { PUZZLE_THEME_NAMES } from './themes';
+
+/**
+ * The hidden words, one per row, each starting in its own column; letters show once
+ * revealed, coloured by the guess that revealed them.
+ */
+export function WordGrid({ onOpenWord }: { onOpenWord: (word: string) => void }) {
+  const words = useAppSelector((s) => s.game.words);
+  const offsets = useAppSelector((s) => s.game.offsets);
+  const revealed = useAppSelector((s) => s.game.revealed);
+  const lastReveal = useAppSelector((s) => s.game.lastReveal);
+  const theme = useAppSelector((s) => s.game.theme);
+  // Leading spaces in the word being spelled: the columns before it are out of its reach.
+  const shift = useAppSelector((s) => s.wheel.selected.filter((i) => isSpace(s.wheel.letters, i)).length);
+
+  // Order within the latest reveal, so newly found letters pop in one after another.
+  const freshOrder = new Map(lastReveal?.cells.map(([r, c], i) => [`${r}:${c}`, i]) ?? []);
+
+  return (
+    <div className="word-grid" aria-label="Hidden words">
+      <OtherWords />
+      {theme && <p className="puzzle-theme">{PUZZLE_THEME_NAMES[theme]}</p>}
+      <div className="grid-rows" ref={(el) => letterRegistry.setGrid(el)}>
+        {words.map((word, r) => {
+          const solved = revealed[r].every((g) => g !== null);
+          return (
+            <div key={r} className={solved ? 'grid-row solved' : 'grid-row'} aria-label={solved ? word : `${word.length} letters`}>
+              {/* Balances the book button on the right, keeping the columns centred. */}
+              <span className="book-slot" />
+              {Array.from({ length: GRID_WIDTH }, (_, col) => {
+                const c = col - offsets[r];
+                const ch = word[c];
+                if (!ch) return <span key={`gap-${col}`} className="grid-tile gap" />;
+                const by = revealed[r][c];
+                const shown = by !== null;
+                const fresh = freshOrder.get(`${r}:${c}`);
+                return (
+                  <span
+                    // Re-mount newly revealed tiles so their animation plays.
+                    key={fresh !== undefined ? `${c}-${lastReveal!.id}` : c}
+                    className={['grid-tile', shown && `shown ${guessFill(by)}`, fresh !== undefined && 'fresh', col < shift && 'out-of-reach']
+                      .filter(Boolean)
+                      .join(' ')}
+                    style={fresh !== undefined ? { animationDelay: `${fresh * 70}ms` } : undefined}
+                  >
+                    {shown ? ch : ''}
+                  </span>
+                );
+              })}
+              <span className="book-slot">
+                {solved && (
+                  <button
+                    type="button"
+                    className="book"
+                    aria-label={`Meanings of ${word}`}
+                    onClick={(e) => {
+                      onOpenWord(word);
+                      e.currentTarget.blur();
+                    }}
+                  >
+                    <BookIcon />
+                  </button>
+                )}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

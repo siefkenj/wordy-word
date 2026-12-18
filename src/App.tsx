@@ -1,0 +1,133 @@
+import { useCallback, useState, type CSSProperties } from 'react';
+import { FxCanvas } from './fx/FxCanvas';
+import { StarField } from './fx/StarField';
+import { THEMES } from './fx/themes';
+import { Dictionary } from './game/Dictionary';
+import { DIFFICULTIES, DIFFICULTY_NAMES, type Difficulty } from './game/difficulty';
+import { WordCard } from './game/WordCard';
+import { WordGrid } from './game/WordGrid';
+import { useAppDispatch, useAppSelector } from './store';
+import { layoutDifficultyChosen, vocabDifficultyChosen } from './store/gameSlice';
+import { THEME_IDS, themeChosen } from './store/wheelSlice';
+import { LetterWheel } from './wheel/LetterWheel';
+import { useKeyboardInput } from './wheel/useKeyboardInput';
+import { WordDisplay } from './wheel/WordDisplay';
+
+function ThemePicker() {
+  const dispatch = useAppDispatch();
+  const current = useAppSelector((s) => s.wheel.theme);
+  return (
+    <div className="theme-picker" role="radiogroup" aria-label="Theme">
+      {THEME_IDS.map((id) => (
+        <button
+          key={id}
+          type="button"
+          role="radio"
+          aria-checked={id === current}
+          className={id === current ? 'active' : ''}
+          style={{ '--chip': THEMES[id].palette.accent } as CSSProperties}
+          onClick={(e) => {
+            dispatch(themeChosen(id));
+            e.currentTarget.blur();
+          }}
+        >
+          {THEMES[id].label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function DifficultySlider({ label, current, onChoose }: { label: string; current: Difficulty; onChoose: (d: Difficulty) => void }) {
+  return (
+    <label className="difficulty">
+      <span className="difficulty-label">{label}</span>
+      <input
+        type="range"
+        min={0}
+        max={DIFFICULTIES.length - 1}
+        step={1}
+        value={DIFFICULTIES.indexOf(current)}
+        aria-valuetext={DIFFICULTY_NAMES[current]}
+        onChange={(e) => onChoose(DIFFICULTIES[Number(e.currentTarget.value)])}
+        // Hand the keyboard back to the game once a level is picked.
+        onPointerUp={(e) => e.currentTarget.blur()}
+      />
+      <span className="difficulty-name">{DIFFICULTY_NAMES[current]}</span>
+    </label>
+  );
+}
+
+function DifficultySliders() {
+  const dispatch = useAppDispatch();
+  const layout = useAppSelector((s) => s.game.layoutDifficulty);
+  const vocab = useAppSelector((s) => s.game.vocabDifficulty);
+  return (
+    <div className="difficulties">
+      <DifficultySlider label="Layout difficulty" current={layout} onChoose={(d) => dispatch(layoutDifficultyChosen(d))} />
+      <DifficultySlider label="Vocab difficulty" current={vocab} onChoose={(d) => dispatch(vocabDifficultyChosen(d))} />
+    </div>
+  );
+}
+
+export default function App() {
+  const themeId = useAppSelector((s) => s.wheel.theme);
+  const dayKey = useAppSelector((s) => s.wheel.dayKey);
+  const guessCount = useAppSelector((s) => s.game.guesses.length);
+  const solved = useAppSelector((s) => s.game.solved);
+  const [dictionaryOpen, setDictionaryOpen] = useState(false);
+  const closeDictionary = useCallback(() => setDictionaryOpen(false), []);
+  // The completed word whose meanings are showing.
+  const [cardWord, setCardWord] = useState<string | null>(null);
+  const closeCard = useCallback(() => setCardWord(null), []);
+  useKeyboardInput(!dictionaryOpen && !cardWord);
+
+  const { palette } = THEMES[themeId];
+  const themeVars = {
+    '--accent': palette.accent,
+    '--accent-2': palette.accent2,
+    '--accent-deep': palette.deep,
+    '--bg-1': palette.bg[0],
+    '--bg-2': palette.bg[1],
+    '--bg-3': palette.bg[2],
+  } as CSSProperties;
+
+  return (
+    <div className="app" style={themeVars}>
+      <StarField />
+      <FxCanvas />
+      <header className="top-bar">
+        <div>
+          <h1>Wordy Word</h1>
+          <span className="day">{dayKey}</span>
+          <DifficultySliders />
+        </div>
+        <div className="top-right">
+          <p className={solved ? 'status solved' : 'status'}>
+            {solved ? `Solved in ${guessCount} words` : `${guessCount} ${guessCount === 1 ? 'word' : 'words'} tried`}
+          </p>
+          <button
+            type="button"
+            className="open-dictionary"
+            onClick={(e) => {
+              setDictionaryOpen(true);
+              e.currentTarget.blur();
+            }}
+          >
+            Dictionary
+          </button>
+        </div>
+      </header>
+      <main className="play-area">
+        <WordGrid onOpenWord={setCardWord} />
+        <WordDisplay />
+        <LetterWheel />
+      </main>
+      <footer className="bottom-bar">
+        <ThemePicker />
+      </footer>
+      {dictionaryOpen && <Dictionary onClose={closeDictionary} onOpenWord={setCardWord} />}
+      {cardWord && <WordCard word={cardWord} onClose={closeCard} />}
+    </div>
+  );
+}

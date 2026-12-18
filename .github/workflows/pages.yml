@@ -1,0 +1,65 @@
+name: Build and publish the game
+
+# Builds the game in the dev container (.devcontainer/, the same environment as a local build) on every push and
+# pull request, and publishes it to GitHub Pages from main. In the repository's settings, Pages must be set to
+# deploy from GitHub Actions.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer push waits for the one in progress.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The checkout is mounted into the container, so dist/ is left on the runner for the steps below.
+      - uses: devcontainers/ci@v0.3
+        with:
+          push: never
+          runCmd: |
+            set -e
+            npm ci
+            # The word lists and calendar are generated from the review files in scripts/review/ and
+            # committed. Regenerating them must change nothing; otherwise a review file was edited without
+            # rerunning the scripts (npm run words, then npm run calendar).
+            npm run words
+            npm run calendar
+            git config --global --add safe.directory "$PWD"
+            git status --porcelain -- src/game scripts/review
+            test -z "$(git status --porcelain -- src/game scripts/review)"
+            # The definitions are generated from the committed Wiktionary extract, not committed themselves.
+            npm run definitions
+            # Type-checks, then builds into dist/.
+            npm run build
+
+      - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,228 @@
+import { useEffect, useRef } from 'react';
+import { useAppStore } from '../store';
+import { letterRegistry, pointer } from '../wheel/letterRegistry';
+import { ParticleSystem } from './particles';
+import { FrameGovernor } from './quality';
+import { sprite } from './sprites';
+import { THEMES } from './themes';
+import type { Pt } from './themes/types';
+import { victoryLoops } from './victoryLoops';
+
+/** How far beyond the wheel the effects can reach before fading out, as a share of the wheel's size (min px). */
+const REACH = 0.65;
+const MIN_REACH_PX = 200;
+/** Margin around the word grid once it is framed, for the frame's decorations. */
+const GRID_REACH_PX = 110;
+/** Soft fade at the canvas edges that aren't the screen edge. */
+const EDGE_FADE_PX = 70;
+
+const SHOW_FPS = new URLSearchParams(window.location.search).has('fps');
+
+/**
+ * Two canvases covering the wheel and a margin around it (not the whole
+ * window; fewer pixels means more frames). The back one sits under the
+ * letters and holds halos and cords; the front one sits over everything
+ * and holds the flying sparkles.
+ */
+export function FxCanvas() {
+  const store = useAppStore();
+  const backRef = useRef<HTMLCanvasElement>(null);
+  const frontRef = useRef<HTMLCanvasElement>(null);
+  const meterRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const backCanvas = backRef.current!;
+    const frontCanvas = frontRef.current!;
+    const back = backCanvas.getContext('2d')!;
+    const front = frontCanvas.getContext('2d')!;
+    const particles = new ParticleSystem();
+    const governor = new FrameGovernor();
+    let quality = governor.quality;
+    particles.configure(quality);
+
+    // ---- Canvas placement: the wheel plus a margin, clamped to the window. ----
+    const region = { left: 0, top: 0, width: 0, height: 0, dpr: 0 };
+
+    let solved = store.getState().game.solved;
+
+    function layout() {
+      const wheel = letterRegistry.wheel()?.getBoundingClientRect();
+      if (!wheel) return;
+      const reach = Math.max(MIN_REACH_PX, wheel.width * REACH);
+      let left = wheel.left - reach;
+      let top = wheel.top - reach;
+      let right = wheel.right + reach;
+      let bottom = wheel.bottom + reach;
+      // Once won, the grid is framed too, so the canvases grow to cover it.
+      const grid = solved ? letterRegistry.grid()?.getBoundingClientRect() : undefined;
+      if (grid) {
+        left = Math.min(left, grid.left - GRID_REACH_PX);
+        top = Math.min(top, grid.top - GRID_REACH_PX);
+        right = Math.max(right, grid.right + GRID_REACH_PX);
+        bottom = Math.max(bottom, grid.bottom + GRID_REACH_PX);
+      }
+      left = Math.max(0, Math.floor(left));
+      top = Math.max(0, Math.floor(top));
+      right = Math.min(window.innerWidth, Math.ceil(right));
+      bottom = Math.min(window.innerHeight, Math.ceil(bottom));
+      const dpr = Math.min(window.devicePixelRatio || 1, quality.maxDpr);
+      const next = { left, top, width: right - left, height: bottom - top, dpr };
+      if (Object.entries(next).every(([k, v]) => region[k as keyof typeof region] === v)) return;
+      Object.assign(region, next);
+
+      for (const [canvas, ctx] of [[backCanvas, back], [frontCanvas, front]] as const) {
+        Object.assign(canvas.style, {
+          left: `${left}px`,
+          top: `${top}px`,
+          width: `${next.width}px`,
+          height: `${next.height}px`,
+        });
+        // Fade only the sides that stop short of the screen edge.
+        canvas.style.setProperty('--fade-l', `${left > 0 ? EDGE_FADE_PX : 0}px`);
+        canvas.style.setProperty('--fade-t', `${top > 0 ? EDGE_FADE_PX : 0}px`);
+        canvas.style.setProperty('--fade-r', `${right < window.innerWidth ? EDGE_FADE_PX : 0}px`);
+        canvas.style.setProperty('--fade-b', `${bottom < window.innerHeight ? EDGE_FADE_PX : 0}px`);
+        canvas.width = Math.round(next.width * dpr);
+        canvas.height = Math.round(next.height * dpr);
+        // Draw in window (client) coordinates.
+        ctx.setTransform(dpr, 0, 0, dpr, -left * dpr, -top * dpr);
+      }
+    }
+    layout();
+    window.addEventListener('resize', layout);
+    const wheelEl = letterRegistry.wheel();
+    const observer = new ResizeObserver(layout);
+    if (wheelEl) observer.observe(wheelEl);
+
+    governor.onChange = (q) => {
+      quality = q;
+      particles.configure(q);
+      layout();
+    };
+
+    // ---- Bursts when a letter joins the word, bigger ones when a word is submitted. ----
+    let prev = store.getState().wheel;
+    const unsubscribe = store.subscribe(() => {
+      // Won: frame the grid and wheel, opening with a burst all the way round.
+      const nowSolved = store.getState().game.solved;
+      if (nowSolved !== solved) {
+        solved = nowSolved;
+        layout();
+        if (solved) {
+          const theme = THEMES[store.getState().wheel.theme];
+          for (const loop of victoryLoops()) for (let i = 0; i < loop.length - 1; i += 2) theme.burst(particles, loop[i], 1);
+        }
+      }
+      const cur = store.getState().wheel;
+      if (cur === prev) return;
+      const theme = THEMES[cur.theme];
+      if (cur.selected !== prev.selected) {
+        for (const idx of cur.selected) {
+          if (prev.selected.includes(idx)) continue;
+          const at = letterRegistry.circle(idx);
+          if (at) theme.burst(particles, at, 0.6);
+        }
+      }
+      // Celebrate accepted words only; refused ones get the shake instead.
+      if (cur.lastSubmission && cur.lastSubmission !== prev.lastSubmission && cur.lastSubmission.verdict === 'ok') {
+        for (const idx of cur.lastSubmission.indices) {
+          const at = letterRegistry.circle(idx);
+          if (at) theme.burst(particles, at, 1.2);
+        }
+      }
+      prev = cur;
+    });
+
+    // ---- The frame loop. ----
+    let raf = 0;
+    let lastFrame = performance.now();
+    let lastRender = lastFrame;
+    let busy = false;
+    let dirty = true;
+    let meterFrames = 0;
+    let meterStart = lastFrame;
+
+    function frame(now: number) {
+      raf = requestAnimationFrame(frame);
+      governor.tick(now, now - lastFrame, busy);
+      lastFrame = now;
+
+      // Frame cap for slow machines (2ms slack absorbs vsync jitter).
+      if (now - lastRender < 1000 / quality.maxFps - 2) return;
+      const dt = Math.min(0.05, (now - lastRender) / 1000);
+      lastRender = now;
+      const t = now / 1000;
+
+      const state = store.getState().wheel;
+      const theme = THEMES[state.theme];
+      const circles = state.selected.map((i) => letterRegistry.circle(i)).filter((c) => c !== null);
+      busy = circles.length > 0 || particles.count > 0 || solved;
+      if (!busy && !dirty) return; // Nothing on screen and nothing to draw.
+
+      const { left, top, width, height } = region;
+      back.clearRect(left, top, width, height);
+      front.clearRect(left, top, width, height);
+
+      // Halos behind connected letters.
+      back.globalCompositeOperation = 'lighter';
+      const halo = sprite('glow', theme.palette.accent);
+      back.globalAlpha = 0.5;
+      for (const c of circles) {
+        const size = c.r * 3.6 * (1 + 0.05 * Math.sin(t * 6 + c.x));
+        back.drawImage(halo, c.x - size / 2, c.y - size / 2, size, size);
+      }
+      back.globalAlpha = 1;
+
+      // Won: the theme's cord runs round the wheel and the grid.
+      if (solved) {
+        for (const loop of victoryLoops()) {
+          theme.drawCords(back, loop, t, false, quality);
+          theme.emitAlong(particles, loop, dt);
+        }
+      }
+
+      // Cords, with a loose end following the finger while swiping.
+      const pts: Pt[] = circles.map((c) => ({ x: c.x, y: c.y }));
+      let looseEnd = false;
+      const lastCircle = circles[circles.length - 1];
+      if (state.input === 'swipe' && pointer.active && lastCircle) {
+        if (Math.hypot(pointer.x - lastCircle.x, pointer.y - lastCircle.y) > lastCircle.r * 0.6) {
+          pts.push({ x: pointer.x, y: pointer.y });
+          looseEnd = true;
+        }
+      }
+      theme.drawCords(back, pts, t, looseEnd, quality);
+      theme.emitAlong(particles, pts, dt);
+
+      particles.update(dt);
+      particles.draw(front, t);
+      dirty = busy;
+
+      if (SHOW_FPS && meterRef.current) {
+        meterFrames++;
+        if (now - meterStart > 500) {
+          const fps = Math.round((meterFrames * 1000) / (now - meterStart));
+          meterRef.current.textContent = `${fps} fps · ${quality.name} · ${particles.count} particles`;
+          meterFrames = 0;
+          meterStart = now;
+        }
+      }
+    }
+    raf = requestAnimationFrame(frame);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      unsubscribe();
+      observer.disconnect();
+      window.removeEventListener('resize', layout);
+    };
+  }, [store]);
+
+  return (
+    <>
+      <canvas ref={backRef} className="fx fx-back" aria-hidden />
+      <canvas ref={frontRef} className="fx fx-front" aria-hidden />
+      {SHOW_FPS && <div ref={meterRef} className="fps-meter" />}
+    </>
+  );
+}
