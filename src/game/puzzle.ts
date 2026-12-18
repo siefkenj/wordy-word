@@ -7,6 +7,8 @@ import type { PuzzleTheme } from './themes';
 export const LETTER_COUNT = 6;
 export const HIDDEN_WORD_COUNT = 6;
 export const MIN_WORD_LENGTH = 3;
+/** The first day of the game; History goes back no further. */
+export const FIRST_DAY: string = calendar.start;
 
 export interface Puzzle {
   /** The six letters on the wheel. */

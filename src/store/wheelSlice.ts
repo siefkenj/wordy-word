@@ -2,8 +2,9 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import { rngFor, shuffled } from '../daily/random';
 import { GRID_WIDTH } from '../game/layout';
 import type { Verdict } from '../game/rules';
-import { LETTERS, TODAY } from '../game/today';
-import { wordSubmitted } from './actions';
+import { TODAY } from '../game/today';
+import { gameOpened, wordSubmitted } from './actions';
+import { initialGame } from './gameSlice';
 
 export const THEME_IDS = ['lightning', 'hearts', 'plant', 'animal', 'mineral', 'fire', 'water', 'frost'] as const;
 export type ThemeId = (typeof THEME_IDS)[number];
@@ -78,9 +79,9 @@ export function saveTheme(theme: ThemeId) {
 }
 
 function initialState(): WheelState {
-  const letters = LETTERS;
+  const letters = initialGame.letters;
   return {
-    dayKey: TODAY,
+    dayKey: initialGame.dayKey,
     letters,
     order: letters.map((_, i) => i),
     shuffleCount: 0,
@@ -163,6 +164,16 @@ const wheelSlice = createSlice({
     },
   },
   extraReducers: (builder) => {
+    // Another game's letters, in their starting order, with nothing selected.
+    builder.addCase(gameOpened, (state, action) => {
+      state.dayKey = action.payload.dayKey;
+      state.letters = action.payload.letters;
+      state.order = action.payload.letters.map((_, i) => i);
+      state.shuffleCount = 0;
+      state.selected = [];
+      state.input = 'none';
+      state.lastSubmission = null;
+    });
     builder.addCase(wordSubmitted, (state, action) => {
       const { word, indices, verdict } = action.payload;
       state.lastSubmission = { id: (state.lastSubmission?.id ?? 0) + 1, word, indices, verdict };

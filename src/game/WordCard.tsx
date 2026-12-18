@@ -99,7 +99,7 @@ export function WordCard({ word, onClose }: { word: string; onClose: () => void 
         <section className="word-card" role="dialog" aria-label={`${word} meanings`} onClick={(e) => e.stopPropagation()}>
           <header>
             <h2>{word}</h2>
-            <button type="button" className="close" aria-label="Close" onClick={onClose}>
+            <button type="button" className="close" aria-label="Close" title="Close" onClick={onClose}>
               ✕
             </button>
           </header>

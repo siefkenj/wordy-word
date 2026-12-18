@@ -10,7 +10,7 @@ import { WordCard } from './game/WordCard';
 import { WordGrid } from './game/WordGrid';
 import { GearIcon } from './GearIcon';
 import { useAppDispatch, useAppSelector } from './store';
-import { layoutDifficultyChosen, vocabDifficultyChosen } from './store/gameSlice';
+import { layoutDifficultyChosen, vocabDifficultyChosen } from './store/thunks';
 import { THEME_IDS, themeChosen } from './store/wheelSlice';
 import { LetterWheel } from './wheel/LetterWheel';
 import { useKeyboardInput } from './wheel/useKeyboardInput';
@@ -97,6 +97,7 @@ function Settings({ open, onToggle }: { open: boolean; onToggle: (open: boolean)
         type="button"
         className="open-settings"
         aria-label="Settings"
+        title="Settings"
         aria-expanded={open}
         onClick={(e) => {
           onToggle(!open);

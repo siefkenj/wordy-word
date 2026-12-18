@@ -76,6 +76,7 @@ export function OtherWords({ onOpenWord }: { onOpenWord: (word: string) => void 
                   type="button"
                   className="book"
                   aria-label={`Meanings of ${word.trimStart()}`}
+                  title={`Meanings of ${word.trimStart()}`}
                   onClick={(e) => {
                     e.stopPropagation();
                     onOpenWord(word.trimStart());

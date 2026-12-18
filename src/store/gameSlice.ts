@@ -1,10 +1,12 @@
-import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { createSlice } from '@reduxjs/toolkit';
 import { DIFFICULTIES, type Difficulty } from '../game/difficulty';
 import { gridOffsets } from '../game/layout';
 import { cellsMatched, rowFilled } from '../game/rules';
 import type { PuzzleTheme } from '../game/themes';
-import { puzzleFor, TODAY } from '../game/today';
-import { wordSubmitted } from './actions';
+import { dailyPuzzle } from '../game/puzzle';
+import { TODAY } from '../game/today';
+import { gameOpened, wordSubmitted } from './actions';
+import { savedGame, type SavedGame } from './savedGames';
 
 export interface GameState {
   dayKey: string;
@@ -12,6 +14,8 @@ export interface GameState {
   layoutDifficulty: Difficulty;
   /** How obscure the hidden words are. */
   vocabDifficulty: Difficulty;
+  /** The letters on the wheel. */
+  letters: string[];
   /** The hidden words, one per row. */
   words: string[];
   /** Grid column each hidden word starts in. */
@@ -32,7 +36,7 @@ export interface GameState {
 const STORAGE_KEYS = { layout: 'wordy-word:difficulty', vocab: 'wordy-word:vocab' } as const;
 type Setting = keyof typeof STORAGE_KEYS;
 
-function loadDifficulty(setting: Setting): Difficulty {
+export function loadDifficulty(setting: Setting): Difficulty {
   try {
     const saved = localStorage.getItem(STORAGE_KEYS[setting]);
     if ((DIFFICULTIES as readonly string[]).includes(saved ?? '')) return saved as Difficulty;
@@ -58,17 +62,13 @@ function applyGuess(state: GameState, word: string) {
   return fresh;
 }
 
-/** A fresh game: the day's words for the vocab difficulty, laid out for the layout difficulty. */
-function newGame(layoutDifficulty: Difficulty, vocabDifficulty: Difficulty): GameState {
-  const puzzle = puzzleFor(vocabDifficulty);
+function emptyGame(day: string, layout: Difficulty, vocab: Difficulty, board: Pick<GameState, 'letters' | 'words' | 'offsets' | 'theme'>): GameState {
   return {
-    dayKey: TODAY,
-    layoutDifficulty,
-    vocabDifficulty,
-    words: puzzle.words,
-    offsets: gridOffsets(puzzle.words, layoutDifficulty, TODAY),
-    theme: puzzle.theme,
-    revealed: puzzle.words.map((w) => w.split('').map(() => null)),
+    dayKey: day,
+    layoutDifficulty: layout,
+    vocabDifficulty: vocab,
+    ...board,
+    revealed: board.words.map((w) => w.split('').map(() => null)),
     guesses: [],
     others: [],
     lastReveal: null,
@@ -76,17 +76,56 @@ function newGame(layoutDifficulty: Difficulty, vocabDifficulty: Difficulty): Gam
   };
 }
 
+/** A saved game rebuilt as it was: its own board, and its guesses replayed (not judged again: they were accepted). */
+function restoredGame(saved: SavedGame): GameState {
+  const state = emptyGame(saved.day, saved.layout, saved.vocab, saved);
+  saved.guesses.forEach((word, i) => {
+    applyGuess(state, word);
+    if (rowFilled(word, state.words, state.offsets) === -1) state.others.push({ id: i + 1, word });
+  });
+  return state;
+}
+
+/**
+ * The game for a day at these difficulties: as saved, if it was played before; otherwise a fresh one, with
+ * the day's words for the vocab difficulty, laid out for the layout difficulty.
+ */
+export function startGame(day: string, layout: Difficulty, vocab: Difficulty): GameState {
+  const saved = savedGame(day, layout, vocab);
+  if (saved) return restoredGame(saved);
+  const puzzle = dailyPuzzle(day, vocab);
+  return emptyGame(day, layout, vocab, {
+    letters: puzzle.letters,
+    words: puzzle.words,
+    offsets: gridOffsets(puzzle.words, layout, day),
+    theme: puzzle.theme,
+  });
+}
+
+/** What the browser keeps of a game (store/index.ts saves it after each word). */
+export function toSaved(state: GameState): SavedGame {
+  return {
+    day: state.dayKey,
+    layout: state.layoutDifficulty,
+    vocab: state.vocabDifficulty,
+    letters: state.letters,
+    words: state.words,
+    offsets: state.offsets,
+    theme: state.theme,
+    guesses: state.guesses,
+    at: Date.now(),
+  };
+}
+
+/** Today's game at the saved difficulties, as the page opens. */
+export const initialGame = startGame(TODAY, loadDifficulty('layout'), loadDifficulty('vocab'));
+
 const gameSlice = createSlice({
   name: 'game',
-  initialState: () => newGame(loadDifficulty('layout'), loadDifficulty('vocab')),
-  reducers: {
-    // Either difficulty changes the grid, so changing one starts the game again.
-    layoutDifficultyChosen: (state, action: PayloadAction<Difficulty>) =>
-      action.payload === state.layoutDifficulty ? state : newGame(action.payload, state.vocabDifficulty),
-    vocabDifficultyChosen: (state, action: PayloadAction<Difficulty>) =>
-      action.payload === state.vocabDifficulty ? state : newGame(state.layoutDifficulty, action.payload),
-  },
+  initialState: initialGame,
+  reducers: {},
   extraReducers: (builder) => {
+    builder.addCase(gameOpened, (_, action) => action.payload);
     builder.addCase(wordSubmitted, (state, action) => {
       const { word, verdict } = action.payload;
       if (verdict !== 'ok') return;
@@ -98,5 +137,4 @@ const gameSlice = createSlice({
   },
 });
 
-export const { layoutDifficultyChosen, vocabDifficultyChosen } = gameSlice.actions;
 export default gameSlice.reducer;

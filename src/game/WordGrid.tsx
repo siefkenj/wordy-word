@@ -60,6 +60,7 @@ export function WordGrid({ onOpenWord }: { onOpenWord: (word: string) => void })
                     type="button"
                     className="book"
                     aria-label={`Meanings of ${word}`}
+                    title={`Meanings of ${word}`}
                     onClick={(e) => {
                       onOpenWord(word);
                       e.currentTarget.blur();

@@ -161,6 +161,7 @@ export function LetterWheel() {
               ref={(el) => letterRegistry.set(idx, el)}
               className={selected.includes(idx) ? 'space-key selected' : 'space-key'}
               aria-label="Space"
+              title="Space"
             >
               <span>␣</span>
             </div>
@@ -185,6 +186,7 @@ export function LetterWheel() {
           type="button"
           className="shuffle"
           aria-label="Shuffle letters"
+          title="Shuffle letters"
           disabled={selected.length > 0}
           onClick={(e) => {
             dispatch(lettersShuffled());

@@ -1,6 +1,7 @@
 /*
  * Layering (no ancestor of these may create a stacking context):
  *   0 starfield  ·  1 wheel disk  ·  2 back canvas (halos, cords)  ·  3 letters and UI  ·  4 front canvas (sparkles)
+ *   ·  5 open panels (the settings, the opened stack of other words)  ·  10+ dialogs
  */
 
 /* Registered so theme changes fade the colours instead of snapping. */
@@ -305,6 +306,11 @@ body,
 
 .other-words.more {
   cursor: pointer;
+}
+
+/* Open, the stack is a panel: over the sparkles, like the settings. */
+.word-grid:has(.other-words.open) {
+  z-index: 5;
 }
 
 /* How many older words are out of sight, above the left end of the stack. */
@@ -656,7 +662,7 @@ body,
   border: 1px solid rgba(255, 255, 255, 0.3);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
   cursor: pointer;
-  transition: background 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s, border-color 0.15s, transform 0.15s;
 }
 
 .space-key.selected {
@@ -752,7 +758,7 @@ body,
   font-size: calc(var(--letter-size) * 0.34);
   line-height: 1;
   cursor: pointer;
-  transition: opacity 0.2s, transform 0.2s;
+  transition: opacity 0.2s, transform 0.2s, background 0.15s, color 0.15s, border-color 0.15s;
 }
 
 .shuffle:hover:not(:disabled) {
@@ -796,7 +802,7 @@ body,
   border: 0;
   border-radius: 50%;
   cursor: pointer;
-  transition: color 0.15s, rotate 0.3s;
+  transition: color 0.15s, background 0.15s, rotate 0.3s;
 }
 
 .open-settings:hover,
@@ -897,7 +903,8 @@ body,
 
   .open-history {
     padding: 3px 8px;
-  }
+    transition: background 0.15s, border-color 0.15s;
+}
 }
 
 .open-history {
@@ -957,12 +964,18 @@ body,
 }
 
 .history .close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
   font-size: 1.1rem;
   color: #fff;
   background: none;
   border: 0;
+  border-radius: 50%;
   cursor: pointer;
   opacity: 0.7;
+  transition: opacity 0.15s, background 0.15s;
 }
 
 .history .close:hover {
@@ -973,6 +986,91 @@ body,
   margin: 14px 0 0;
   font-size: 0.85rem;
   opacity: 0.5;
+}
+
+/* The open day, with steps to the days either side and a picker; no later than today. */
+.day-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.day-step {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0 0 2px;
+  font: inherit;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.day-step:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.day-picker input {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  color: #fff;
+  color-scheme: dark;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 8px;
+}
+
+.to-today,
+.played-days button {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+/* On one line; on a narrow screen it moves under the day instead. */
+.to-today {
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.days-played {
+  margin: 18px 0 8px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.played-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.played-days button.active {
+  color: #1c0b3d;
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 /* In columns, numbered down each column and on into the next. */
@@ -1098,12 +1196,18 @@ body,
 }
 
 .word-card .close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
   font-size: 1.1rem;
   color: #fff;
   background: none;
   border: 0;
+  border-radius: 50%;
   cursor: pointer;
   opacity: 0.7;
+  transition: opacity 0.15s, background 0.15s;
 }
 
 .word-card .close:hover {
@@ -1195,4 +1299,65 @@ body,
 
 .credit a {
   color: rgba(255, 255, 255, 0.65);
+}
+
+/* ---------- hover, on devices with a mouse (a touch would leave it stuck on) ---------- */
+
+@media (hover: hover) {
+  .letter:not(.selected):hover {
+    box-shadow:
+      0 0 0 2px rgba(255, 255, 255, 0.55),
+      0 0 18px color-mix(in srgb, var(--accent) 45%, transparent),
+      0 6px 16px rgba(0, 0, 0, 0.45),
+      inset 0 2px 6px rgba(255, 255, 255, 0.25);
+  }
+
+  .space-key:not(.selected):hover {
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.65);
+    box-shadow:
+      0 0 14px color-mix(in srgb, var(--accent) 45%, transparent),
+      0 4px 12px rgba(0, 0, 0, 0.45);
+  }
+
+  .shuffle:hover:not(:disabled) {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+
+  .open-settings:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .open-history:hover {
+    background: color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+
+  .history .close:hover,
+  .word-card .close:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .book:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .theme-picker button:not(.active):hover {
+    background: color-mix(in srgb, var(--chip) 22%, transparent);
+  }
+
+  .guess-list button:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .day-step:not(:disabled):hover,
+  .to-today:hover,
+  .played-days button:not(.active):hover {
+    background: color-mix(in srgb, var(--accent) 25%, transparent);
+  }
+
+  .other-words.more:not(.open):hover .other-scroll {
+    background: rgba(255, 255, 255, 0.07);
+  }
 }

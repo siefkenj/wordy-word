@@ -112,7 +112,8 @@ export function FxCanvas() {
       if (nowSolved !== solved) {
         solved = nowSolved;
         layout();
-        if (solved) {
+        // Only when a word just finished it, not when a game already won is opened (lastReveal is then empty).
+        if (solved && store.getState().game.lastReveal) {
           const theme = THEMES[store.getState().wheel.theme];
           for (const loop of victoryLoops()) for (let i = 0; i < loop.length - 1; i += 2) theme.burst(particles, loop[i], 1);
         }
