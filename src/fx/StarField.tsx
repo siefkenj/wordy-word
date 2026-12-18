@@ -25,8 +25,7 @@ function makeStars(): Star[][] {
   );
 }
 
-/**
- * Bac/** The star sprite as an image, once per colour. */
+/** The star sprite as an image, once per colour. */
 const starImages = new Map<string, string>();
 function starImage(color: string): string {
   if (!starImages.has(color)) starImages.set(color, sprite('star', color).toDataURL());

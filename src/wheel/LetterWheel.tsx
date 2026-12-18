@@ -17,10 +17,9 @@ const KEY_GAP = 10;
  *    wheel stays centred;
  *  - edge: on a small screen, a column at the screen's left edge, clear of the wheel's letters;
  *  - below: a row under the wheel, when a column would leave the letters smaller than the keys.
- * The keys are never bigger than the letters.
+ * The keys are never bigger than the letters. `wide` matches App.css's (max-width: 600px) switch.
  */
-export function wheelLayout(width: number, height: number) {
-  const wide = width > 600;
+export function wheelLayout(width: number, height: number, wide: boolean) {
   const key = wide ? 46 : 42;
   let keys: 'side' | 'edge' | 'below' = wide ? 'side' : 'edge';
   let size = wide
@@ -43,6 +42,7 @@ export function LetterWheel() {
   const letters = useAppSelector((s) => s.wheel.letters);
   const order = useAppSelector((s) => s.wheel.order);
   const selected = useAppSelector((s) => s.wheel.selected);
+  const typing = useAppSelector((s) => s.wheel.input === 'keyboard' && s.wheel.selected.length > 0);
   const pointerId = useRef<number | null>(null);
   // Whether the swipe has reached its first letter yet.
   const started = useRef(false);
@@ -72,8 +72,15 @@ export function LetterWheel() {
     e.currentTarget.setPointerCapture(e.pointerId);
     pointerId.current = e.pointerId;
     started.current = false;
-    // A press on a letter starts the word there; a press beside one waits for the swipe to reach a letter.
-    begin(letterRegistry.hitTest(e.clientX, e.clientY, PRESS_REACH), e.clientX, e.clientY);
+    // A press on a letter starts the word there; a press beside one waits for the swipe to reach a letter,
+    // unless a word is being typed, which a stray drag shouldn't throw away.
+    const idx = letterRegistry.hitTest(e.clientX, e.clientY, PRESS_REACH);
+    if (idx === null && typing) {
+      e.currentTarget.releasePointerCapture(e.pointerId);
+      pointerId.current = null;
+      return;
+    }
+    begin(idx, e.clientX, e.clientY);
   }
 
   function begin(idx: number | null, x: number, y: number) {
@@ -100,12 +107,21 @@ export function LetterWheel() {
     pointer.y = e.clientY;
   }
 
-  function onPointerEnd(e: PointerEvent<HTMLDivElement>) {
+  /** Lifted on a letter (anywhere on its bubble): submit; anywhere else: cancel. */
+  function onPointerUp(e: PointerEvent<HTMLDivElement>) {
+    finish(e, letterRegistry.hitTest(e.clientX, e.clientY, PRESS_REACH));
+  }
+
+  /** The browser or system took the gesture away (an edge swipe, palm rejection): cancel, never submit. */
+  function onPointerCancel(e: PointerEvent<HTMLDivElement>) {
+    finish(e, null);
+  }
+
+  function finish(e: PointerEvent<HTMLDivElement>, at: number | null) {
     if (e.pointerId !== pointerId.current) return;
     pointerId.current = null;
     pointer.active = false;
-    // Lifted on a letter (anywhere on its bubble): submit; anywhere else: cancel.
-    if (started.current) dispatch(swipeReleased(letterRegistry.hitTest(e.clientX, e.clientY, PRESS_REACH)));
+    if (started.current) dispatch(swipeReleased(at));
     started.current = false;
   }
 
@@ -114,7 +130,7 @@ export function LetterWheel() {
   useLayoutEffect(() => {
     const slot = slotRef.current!;
     function fit() {
-      const { size, keys, key } = wheelLayout(slot.clientWidth, slot.clientHeight);
+      const { size, keys, key } = wheelLayout(slot.clientWidth, slot.clientHeight, window.innerWidth > 600);
       slot.dataset.keys = keys;
       slot.style.setProperty('--slot-w', `${slot.clientWidth}px`);
       slot.style.setProperty('--wheel-size', `${size}px`);
@@ -132,9 +148,9 @@ export function LetterWheel() {
         ref={(el) => letterRegistry.setWheel(el)}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
-        onPointerUp={onPointerEnd}
-        onPointerCancel={onPointerEnd}
-        onLostPointerCapture={onPointerEnd}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerCancel}
+        onLostPointerCapture={onPointerCancel}
         onContextMenu={(e) => e.preventDefault()}
       >
         <div className="wheel-disk" />

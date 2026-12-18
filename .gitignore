@@ -1,5 +1,7 @@
 # Definitions generated from scripts/data/wiktionary.jsonl.gz by `npm run definitions`
 public/lexicon/
+# No longer generated, but older runs left copies behind.
+public/definitions/
 
 # Dependencies and build output
 node_modules/

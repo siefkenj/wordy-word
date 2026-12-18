@@ -191,6 +191,8 @@ for (const word of words) {
   }
 }
 writeByPrefix('lexicon', lexicon, 3);
+// Short definitions are no longer made; remove any left from older runs, which the build would ship.
+rmSync(new URL('../public/definitions/', import.meta.url), { recursive: true, force: true });
 console.log(
   `cards: ${Object.keys(lexicon).length} of ${words.length} words (Wiktionary ${cardFrom.wiktionary}, WordNet ${cardFrom.wordnet})`,
 );

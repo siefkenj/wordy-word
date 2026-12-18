@@ -645,9 +645,16 @@ body,
   border-radius: 50%;
   font-size: calc(var(--space-key) * 0.45);
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.55);
-  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 70%);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.85);
+  /* Solid like the letters, so it shows on every background, but a step darker: it's not a letter. */
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in srgb, var(--bg-3), white 8%) 0%,
+    color-mix(in srgb, var(--bg-3), black 25%) 55%,
+    color-mix(in srgb, var(--bg-2), black 45%) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
   cursor: pointer;
   transition: background 0.15s, color 0.15s, box-shadow 0.15s, transform 0.15s;
 }
@@ -968,13 +975,18 @@ body,
   opacity: 0.5;
 }
 
+/* In columns, numbered down each column and on into the next. */
 .guess-list {
   list-style: none;
   margin: 14px 0 0;
   padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 4px;
+  columns: 140px;
+  column-gap: 4px;
+}
+
+.guess-list li {
+  break-inside: avoid;
+  margin-bottom: 4px;
 }
 
 .guess-list button {
@@ -1017,6 +1029,7 @@ body,
 }
 
 .guess-list .order.fill-12 {
+  color: #1c0b3d;
   background: linear-gradient(135deg, var(--g-r), var(--g-o), var(--g-y), var(--g-g), var(--g-b), var(--g-p));
 }
 
