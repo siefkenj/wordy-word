@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { lexiconEntry, type LexiconEntry, type SenseGroup } from './definitions';
+import { lexiconEntry, loadedLexiconEntry, type LexiconEntry, type SenseGroup } from './definitions';
 import { WiktionaryCredit } from './WiktionaryCredit';
 
 const POS_NAMES: Record<string, string> = {
@@ -67,17 +67,19 @@ function FormNote({ note, base }: { note: string; base: string }) {
   );
 }
 
-/** A completed word's meanings, from Wiktionary: several per part of speech, with examples, similar words and origins. */
+/** A word's meanings, from Wiktionary: several per part of speech, with examples, similar words and origins. */
 export function WordCard({ word, onClose }: { word: string; onClose: () => void }) {
-  const [entry, setEntry] = useState<LexiconEntry | null | undefined>(undefined);
+  // Usually fetched ahead of time (App's usePrefetchMeanings), so there is no wait.
+  const [entry, setEntry] = useState<LexiconEntry | null | undefined>(() => loadedLexiconEntry(word));
 
   useEffect(() => {
+    if (entry !== undefined) return;
     let current = true;
     lexiconEntry(word).then((found) => current && setEntry(found));
     return () => {
       current = false;
     };
-  }, [word]);
+  }, [word, entry]);
 
   // Escape closes this card only, not the dictionary that may be open underneath.
   useEffect(() => {
@@ -92,24 +94,27 @@ export function WordCard({ word, onClose }: { word: string; onClose: () => void 
 
   return (
     <div className="word-card-backdrop" onClick={onClose}>
-      <section className="word-card" role="dialog" aria-label={`${word} meanings`} onClick={(e) => e.stopPropagation()}>
-        <header>
-          <h2>{word}</h2>
-          <button type="button" className="close" aria-label="Close" onClick={onClose}>
-            ✕
-          </button>
-        </header>
-        {entry === null && <p className="empty">No definition found</p>}
-        {entry?.base && <FormNote note={entry.note ?? `A form of ${entry.base}`} base={entry.base} />}
-        {entry && <Groups groups={entry.groups} />}
-        {entry?.also && (
-          <>
-            <h4 className="also">Other meanings of {word}</h4>
-            <Groups groups={entry.also} />
-          </>
-        )}
-        {entry && <WiktionaryCredit />}
-      </section>
+      {/* The card appears whole once its meanings are in, rather than growing as they arrive. */}
+      {entry !== undefined && (
+        <section className="word-card" role="dialog" aria-label={`${word} meanings`} onClick={(e) => e.stopPropagation()}>
+          <header>
+            <h2>{word}</h2>
+            <button type="button" className="close" aria-label="Close" onClick={onClose}>
+              ✕
+            </button>
+          </header>
+          {entry === null && <p className="empty">No definition found</p>}
+          {entry?.base && <FormNote note={entry.note ?? `A form of ${entry.base}`} base={entry.base} />}
+          {entry && <Groups groups={entry.groups} />}
+          {entry?.also && (
+            <>
+              <h4 className="also">Other meanings of {word}</h4>
+              <Groups groups={entry.also} />
+            </>
+          )}
+          {entry && <WiktionaryCredit />}
+        </section>
+      )}
     </div>
   );
 }

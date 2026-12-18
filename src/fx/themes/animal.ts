@@ -9,7 +9,7 @@ const DUST = '#d9a46a';
 export const animal = ribbonTheme({
   id: 'animal',
   label: 'Animal',
-  palette: { accent: AMBER, accent2: CREAM, deep: '#8a4b1c', bg: ['#140c06', '#26170c', '#4a2d14'] },
+  palette: { accent: AMBER, accent2: CREAM, deep: '#8a4b1c', bg: ['#0b1626', '#112744', '#22487a'] },
   // A glowing trail with a herd of little elk galloping along it.
   ribbon: {
     glow: [

@@ -9,7 +9,7 @@ const EMBERS = [FLAME, BLAZE, GOLD, '#ff5a1f'];
 export const fire = ribbonTheme({
   id: 'fire',
   label: 'Fire',
-  palette: { accent: BLAZE, accent2: GOLD, deep: '#9c2a0a', bg: ['#160604', '#2a0d06', '#5a1a08'] },
+  palette: { accent: BLAZE, accent2: GOLD, deep: '#9c2a0a', bg: ['#160810', '#2f1327', '#5c1e3a'] },
   ribbon: {
     wave: { amp: 4, wavelength: 40, speed: 14 },
     glow: [

@@ -4,6 +4,8 @@
  * of speech ("n. a projectile…"); "@base " at the start means the word is a form of base.
  */
 const cache = new Map<string, Promise<Record<string, unknown>>>();
+/** Files that have arrived, for reading without waiting. */
+const loaded = new Map<string, Record<string, unknown>>();
 
 /** A file from public/ (served next to the game), or {} if there is none, e.g. no word begins that way. */
 function dataFile<T>(path: string): Promise<Record<string, T>> {
@@ -12,6 +14,10 @@ function dataFile<T>(path: string): Promise<Record<string, T>> {
       path,
       fetch(`${import.meta.env.BASE_URL}${path}`)
         .then((r) => (r.ok ? r.json() : {}))
+        .then((data: Record<string, unknown>) => {
+          loaded.set(path, data);
+          return data;
+        })
         .catch(() => {
           // Offline or missing: try again next time.
           cache.delete(path);
@@ -22,16 +28,39 @@ function dataFile<T>(path: string): Promise<Record<string, T>> {
   return cache.get(path)! as Promise<Record<string, T>>;
 }
 
+const definitionsFile = (lower: string) => `definitions/${lower.slice(0, 2)}.json`;
+const lexiconFile = (lower: string) => `lexicon/${lower.slice(0, 3)}.json`;
+
+/** Starts fetching the short definitions and full entries of the given words. */
+export function prefetchMeanings(words: readonly string[]) {
+  for (const word of words) {
+    const lower = word.toLowerCase();
+    dataFile(definitionsFile(lower));
+    dataFile(lexiconFile(lower));
+  }
+}
+
 /** Definitions of the given words (lower or upper case), keyed by the word as given. */
 export async function definitionsOf(words: readonly string[]): Promise<Record<string, string>> {
+  await Promise.all(words.map((word) => dataFile(definitionsFile(word.toLowerCase()))));
+  // A file that failed to arrive (offline) leaves its words out.
+  return collectDefinitions(words, false)!;
+}
+
+/** The same, if every file needed has already arrived; otherwise undefined. */
+export function loadedDefinitionsOf(words: readonly string[]): Record<string, string> | undefined {
+  return collectDefinitions(words, true);
+}
+
+function collectDefinitions(words: readonly string[], needAll: boolean): Record<string, string> | undefined {
   const out: Record<string, string> = {};
-  await Promise.all(
-    words.map(async (word) => {
-      const lower = word.toLowerCase();
-      const text = (await dataFile<string>(`definitions/${lower.slice(0, 2)}.json`))[lower];
-      if (text) out[word] = text;
-    }),
-  );
+  for (const word of words) {
+    const lower = word.toLowerCase();
+    const file = loaded.get(definitionsFile(lower));
+    if (!file && needAll) return undefined;
+    const text = file?.[lower];
+    if (typeof text === 'string') out[word] = text;
+  }
   return out;
 }
 
@@ -84,5 +113,12 @@ export interface LexiconEntry {
 /** A word's full entry, fetched with the others that begin with the same three letters. */
 export async function lexiconEntry(word: string): Promise<LexiconEntry | null> {
   const lower = word.toLowerCase();
-  return (await dataFile<LexiconEntry>(`lexicon/${lower.slice(0, 3)}.json`))[lower] ?? null;
+  return (await dataFile<LexiconEntry>(lexiconFile(lower)))[lower] ?? null;
+}
+
+/** The same, if its file has already arrived; otherwise undefined. */
+export function loadedLexiconEntry(word: string): LexiconEntry | null | undefined {
+  const lower = word.toLowerCase();
+  const file = loaded.get(lexiconFile(lower));
+  return file && ((file[lower] as LexiconEntry | undefined) ?? null);
 }

@@ -1,11 +1,14 @@
-import { useCallback, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { FxCanvas } from './fx/FxCanvas';
 import { StarField } from './fx/StarField';
+import { ThemeBackdrop } from './fx/ThemeBackdrop';
 import { THEMES } from './fx/themes';
 import { Dictionary } from './game/Dictionary';
+import { prefetchMeanings } from './game/definitions';
 import { DIFFICULTIES, DIFFICULTY_NAMES, type Difficulty } from './game/difficulty';
 import { WordCard } from './game/WordCard';
 import { WordGrid } from './game/WordGrid';
+import { GearIcon } from './GearIcon';
 import { useAppDispatch, useAppSelector } from './store';
 import { layoutDifficultyChosen, vocabDifficultyChosen } from './store/gameSlice';
 import { THEME_IDS, themeChosen } from './store/wheelSlice';
@@ -70,6 +73,56 @@ function DifficultySliders() {
   );
 }
 
+/** On small screens the sliders live behind a gear, in a panel under it. */
+function Settings({ open, onToggle }: { open: boolean; onToggle: (open: boolean) => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    function onPointerDown(e: PointerEvent) {
+      if (!ref.current?.contains(e.target as Node)) onToggle(false);
+    }
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === 'Escape') onToggle(false);
+    }
+    window.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [open, onToggle]);
+  return (
+    <div className="settings" ref={ref}>
+      <button
+        type="button"
+        className="open-settings"
+        aria-label="Settings"
+        aria-expanded={open}
+        onClick={(e) => {
+          onToggle(!open);
+          e.currentTarget.blur();
+        }}
+      >
+        <GearIcon />
+      </button>
+      {open && (
+        <div className="settings-panel" role="dialog" aria-label="Settings">
+          <DifficultySliders />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Fetches the meanings of the words on the page ahead of time, so they show at once when asked for. */
+function usePrefetchMeanings() {
+  const words = useAppSelector((s) => s.game.words);
+  const guesses = useAppSelector((s) => s.game.guesses);
+  useEffect(() => {
+    prefetchMeanings([...words, ...guesses.map((g) => g.trimStart())]);
+  }, [words, guesses]);
+}
+
 export default function App() {
   const themeId = useAppSelector((s) => s.wheel.theme);
   const dayKey = useAppSelector((s) => s.wheel.dayKey);
@@ -80,7 +133,9 @@ export default function App() {
   // The completed word whose meanings are showing.
   const [cardWord, setCardWord] = useState<string | null>(null);
   const closeCard = useCallback(() => setCardWord(null), []);
-  useKeyboardInput(!dictionaryOpen && !cardWord);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  useKeyboardInput(!dictionaryOpen && !cardWord && !settingsOpen);
+  usePrefetchMeanings();
 
   const { palette } = THEMES[themeId];
   const themeVars = {
@@ -94,6 +149,7 @@ export default function App() {
 
   return (
     <div className="app" style={themeVars}>
+      <ThemeBackdrop />
       <StarField />
       <FxCanvas />
       <header className="top-bar">
@@ -106,16 +162,19 @@ export default function App() {
           <p className={solved ? 'status solved' : 'status'}>
             {solved ? `Solved in ${guessCount} words` : `${guessCount} ${guessCount === 1 ? 'word' : 'words'} tried`}
           </p>
-          <button
-            type="button"
-            className="open-dictionary"
-            onClick={(e) => {
-              setDictionaryOpen(true);
-              e.currentTarget.blur();
-            }}
-          >
-            Dictionary
-          </button>
+          <div className="top-buttons">
+            <Settings open={settingsOpen} onToggle={setSettingsOpen} />
+            <button
+              type="button"
+              className="open-dictionary"
+              onClick={(e) => {
+                setDictionaryOpen(true);
+                e.currentTarget.blur();
+              }}
+            >
+              History
+            </button>
+          </div>
         </div>
       </header>
       <main className="play-area">
@@ -127,7 +186,7 @@ export default function App() {
         <ThemePicker />
       </footer>
       {dictionaryOpen && <Dictionary onClose={closeDictionary} onOpenWord={setCardWord} />}
-      {cardWord && <WordCard word={cardWord} onClose={closeCard} />}
+      {cardWord && <WordCard key={cardWord} word={cardWord} onClose={closeCard} />}
     </div>
   );
 }

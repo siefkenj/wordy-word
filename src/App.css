@@ -57,6 +57,46 @@ body,
 
 /* ---------- background and effects layers ---------- */
 
+/* The theme's picture at the screen's height: its left piece against the left edge, its right piece against
+   the right edge (each the whole picture, transparent past the cut between them), and under both the
+   background colour along the cut, stretched across. A screen narrower than the picture overlaps the pieces. */
+.theme-backdrops {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.theme-backdrop {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+  background-size:
+    auto 100%,
+    auto 100%,
+    100% 100%;
+  background-position:
+    left top,
+    right top,
+    0 0;
+  opacity: 0;
+  /* The outgoing picture stays until the new one has faded in over it. */
+  transition: opacity 0.2s 0.8s;
+}
+
+.theme-backdrop.shown {
+  z-index: 1;
+  opacity: 1;
+  transition: opacity 0.8s;
+}
+
+/* A picture shown for the first time fades in too. */
+@starting-style {
+  .theme-backdrop.shown {
+    opacity: 0;
+  }
+}
+
 .starfield {
   position: fixed;
   inset: 0;
@@ -278,16 +318,57 @@ body,
 
 .other-words {
   --other-line: calc(var(--tile) * 0.62);
+  --other-pad: 6px;
+  position: relative;
+  z-index: 2;
   align-self: stretch;
-  display: flex;
-  justify-content: center;
   height: calc(var(--other-line) * 3);
-  overflow: hidden;
 }
 
-.other-list {
-  align-self: flex-end;
-  width: calc(var(--tile) * 6 + var(--tile) * 0.14 * 5);
+.other-words.more {
+  cursor: pointer;
+}
+
+/* How many older words are out of sight, above the left end of the stack. */
+.other-more {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: calc(var(--tile) * -3.9 - 50%) 0;
+  font-size: calc(var(--tile) * 0.32);
+  font-weight: 800;
+  line-height: var(--other-line);
+  color: #ff9fb4;
+  opacity: 0.7;
+}
+
+.other-scroll {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  max-height: calc(var(--other-line) * 3);
+  overflow: hidden;
+  scrollbar-width: none;
+  border-radius: 12px;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.other-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Open, it reaches up the page (over the header if need be) and scrolls; the newest word stays put. */
+.other-words.open .other-scroll {
+  bottom: calc(-1 * var(--other-pad));
+  max-height: min(var(--room), var(--other-line) * 16 + 2 * var(--other-pad));
+  padding: var(--other-pad) 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: color-mix(in srgb, var(--bg-2) 88%, black);
+  box-shadow:
+    0 0 0 1px rgba(255, 159, 180, 0.3),
+    0 0 30px rgba(0, 0, 0, 0.5);
 }
 
 .other-list.pushed {
@@ -311,6 +392,7 @@ body,
   }
 }
 
+/* The same columns as the grid's rows, book slots included. */
 .other-row {
   display: flex;
   gap: calc(var(--tile) * 0.14);
@@ -318,13 +400,18 @@ body,
   align-items: center;
 }
 
-.other-row > span {
+.other-letter {
   width: var(--tile);
   text-align: center;
   font-size: calc(var(--tile) * 0.5);
   font-weight: 900;
   color: #ff9fb4;
   text-shadow: 0 0 8px #ff4d6d;
+}
+
+.other-row .book {
+  font-size: calc(var(--tile) * 0.42);
+  padding: 1px;
 }
 
 .grid-row {
@@ -698,6 +785,103 @@ body,
   gap: 4px;
 }
 
+.top-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- settings: the sliders behind a gear, on small screens ---------- */
+
+.settings {
+  display: none;
+}
+
+/* Over the play area while the panel is open (the stack of other words may otherwise reach over the header). */
+.top-bar:has(.settings-panel) {
+  z-index: 5;
+}
+
+.open-settings {
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.75);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.15s, rotate 0.3s;
+}
+
+.open-settings:hover,
+.open-settings[aria-expanded='true'] {
+  color: #fff;
+}
+
+.open-settings[aria-expanded='true'] {
+  rotate: 60deg;
+}
+
+.settings-panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% - 6px);
+  right: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bg-2) 88%, black);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 20%, transparent);
+  animation: panel-in 0.15s ease-out;
+}
+
+.settings-panel .difficulties {
+  margin: 0;
+  row-gap: 10px;
+}
+
+.settings-panel .difficulty input {
+  width: 96px;
+}
+
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+@media (max-width: 600px) {
+  .top-bar .difficulties {
+    display: none;
+  }
+
+  .settings {
+    display: block;
+  }
+
+  .settings-panel .difficulties {
+    display: grid;
+  }
+
+  /* The space keys float at the left edge instead of keeping a column free on each side, so the wheel can be
+     as wide as its letters allow: its left-most letters stay clear of the keys. */
+  .app {
+    --space-key: 42px;
+  }
+
+  .wheel {
+    --wheel-size: min(94vw, calc((50vw - var(--space-key) - 12px) / 0.45), 360px, var(--slot-h, 42vh));
+  }
+
+  .space-keys {
+    right: auto;
+    left: calc(var(--wheel-size) / 2 - 50vw + 6px);
+  }
+}
+
 .open-dictionary {
   font: inherit;
   font-size: 0.8rem;
@@ -723,6 +907,11 @@ body,
   padding: 16px;
   background: rgba(5, 3, 15, 0.6);
   backdrop-filter: blur(4px);
+}
+
+.dictionary,
+.word-card {
+  animation: panel-in 0.15s ease-out;
 }
 
 .dictionary {

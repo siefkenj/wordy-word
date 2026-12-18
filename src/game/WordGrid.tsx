@@ -25,7 +25,7 @@ export function WordGrid({ onOpenWord }: { onOpenWord: (word: string) => void })
 
   return (
     <div className="word-grid" aria-label="Hidden words">
-      <OtherWords />
+      <OtherWords onOpenWord={onOpenWord} />
       {theme && <p className="puzzle-theme">{PUZZLE_THEME_NAMES[theme]}</p>}
       <div className="grid-rows" ref={(el) => letterRegistry.setGrid(el)}>
         {words.map((word, r) => {

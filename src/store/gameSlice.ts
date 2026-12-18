@@ -31,8 +31,6 @@ export interface GameState {
 
 const STORAGE_KEYS = { layout: 'wordy-word:difficulty', vocab: 'wordy-word:vocab' } as const;
 type Setting = keyof typeof STORAGE_KEYS;
-/** Older ones have scrolled out of sight by then. */
-const MAX_OTHERS = 12;
 
 function loadDifficulty(setting: Setting): Difficulty {
   try {
@@ -95,7 +93,7 @@ const gameSlice = createSlice({
       const cells = applyGuess(state, word);
       const id = (state.lastReveal?.id ?? 0) + 1;
       state.lastReveal = { id, cells };
-      if (rowFilled(word, state.words, state.offsets) === -1) state.others = [...state.others, { id, word }].slice(-MAX_OTHERS);
+      if (rowFilled(word, state.words, state.offsets) === -1) state.others.push({ id, word });
     });
   },
 });
