@@ -54,9 +54,10 @@ function isSavedGame(x: unknown): x is SavedGame {
   );
 }
 
-function readAll(): Record<string, SavedGame> {
+/** Every game in a stored value (by default, what is stored now). */
+function readAll(raw: () => string | null = () => localStorage.getItem(STORAGE_KEY)): Record<string, SavedGame> {
   try {
-    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
+    const stored = JSON.parse(raw() ?? 'null');
     if (stored?.v !== VERSION || typeof stored.games !== 'object' || stored.games === null) return {};
     return Object.fromEntries(
       Object.entries(stored.games as Record<string, unknown>)
@@ -72,6 +73,11 @@ function readAll(): Record<string, SavedGame> {
 /** The game saved for this day and these difficulties, if any. */
 export function savedGame(day: string, layout: Difficulty, vocab: Difficulty): SavedGame | null {
   return readAll()[keyOf(day, layout, vocab)] ?? null;
+}
+
+/** The game for this day and these difficulties in a stored value (as a storage event reports it), if any. */
+export function savedGameIn(raw: string | null, day: string, layout: Difficulty, vocab: Difficulty): SavedGame | null {
+  return readAll(() => raw)[keyOf(day, layout, vocab)] ?? null;
 }
 
 /** The day's saved games, the most recently played first. */

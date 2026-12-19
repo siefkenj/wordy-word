@@ -2,7 +2,7 @@ import { configureStore } from '@reduxjs/toolkit';
 import { useDispatch, useSelector, useStore } from 'react-redux';
 import { gameOpened } from './actions';
 import game, { saveDifficulty, startGame, toSaved } from './gameSlice';
-import { savedGame, saveGame, STORAGE_KEY } from './savedGames';
+import { savedGameIn, saveGame, STORAGE_KEY } from './savedGames';
 import wheel, { saveTheme } from './wheelSlice';
 
 export const store = configureStore({
@@ -38,11 +38,14 @@ store.subscribe(() => {
 });
 
 // The same game played in another tab: take up its words here, so this tab's next word doesn't save over them.
+// Only a change to this game's own record counts: this tab can be ahead of it (a restart is saved with its
+// first word), and another tab saving some other game mustn't undo that.
 window.addEventListener('storage', (e) => {
   if (e.key !== STORAGE_KEY) return;
-  const { dayKey, layoutDifficulty, vocabDifficulty, guesses, earlier } = store.getState().game;
-  const saved = savedGame(dayKey, layoutDifficulty, vocabDifficulty);
-  if (!saved || (saved.earlier.length === earlier.length && saved.guesses.length === guesses.length && saved.guesses.every((g, i) => g === guesses[i]))) return;
+  const { dayKey, layoutDifficulty, vocabDifficulty } = store.getState().game;
+  const before = savedGameIn(e.oldValue, dayKey, layoutDifficulty, vocabDifficulty);
+  const after = savedGameIn(e.newValue, dayKey, layoutDifficulty, vocabDifficulty);
+  if (!after || JSON.stringify(before) === JSON.stringify(after)) return;
   const reopened = startGame(dayKey, layoutDifficulty, vocabDifficulty);
   // Already saved, by the other tab.
   last = reopened;

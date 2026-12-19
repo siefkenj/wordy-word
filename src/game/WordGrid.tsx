@@ -22,12 +22,12 @@ export function WordGrid({ onOpenWord }: { onOpenWord: (word: string) => void })
   // Leading spaces in the word being spelled: the columns before it are out of its reach.
   const shift = useAppSelector((s) => s.wheel.selected.filter((i) => isSpace(s.wheel.letters, i)).length);
 
-  // Order within the latest reveal, so newly found letters pop in one after another.
   const { rows } = useScore();
   // A hidden word spelled in other columns slides into its own (under the grid) before it is revealed.
   const slide = useSlide();
   const accepted = useAppSelector((s) => s.wheel.lastSubmission?.verdict === 'ok');
   const slid = slide !== 0 && accepted;
+  // Order within the latest reveal, so newly found letters pop in one after another.
   const freshOrder = new Map(lastReveal?.cells.map(([r, c], i) => [`${r}:${c}`, i]) ?? []);
 
   return (
@@ -42,12 +42,12 @@ export function WordGrid({ onOpenWord }: { onOpenWord: (word: string) => void })
               {/* How the row was finished; it also balances the book button on the right, keeping the columns centred. */}
               <span className="book-slot">
                 {rows[r] === 'unlocked' && (
-                  <span className="row-mark unlocked" title="Unlocked: found without spelling it" aria-label="Unlocked">
+                  <span className="row-mark unlocked" role="img" title="Unlocked: found without spelling it" aria-label="Unlocked">
                     ◆
                   </span>
                 )}
                 {rows[r] === 'spelled' && (
-                  <span className="row-mark" title="Spelled" aria-label="Spelled">
+                  <span className="row-mark" role="img" title="Spelled" aria-label="Spelled">
                     ○
                   </span>
                 )}

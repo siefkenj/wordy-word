@@ -601,7 +601,6 @@ body,
   }
 }
 
-
 /* ---------- the letter wheel ---------- */
 
 /* LetterWheel's wheelLayout sets --wheel-size and --space-key, and where the keys go (data-keys). */
@@ -780,6 +779,36 @@ body,
 .shuffle:disabled {
   opacity: 0;
   pointer-events: none;
+}
+
+/* Over the middle of the wheel once the game is won; it comes in after the win's burst. */
+.see-score {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  padding: calc(var(--letter-size) * 0.16) calc(var(--letter-size) * 0.3);
+  font: inherit;
+  font-size: max(0.85rem, calc(var(--letter-size) * 0.24));
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: #fff;
+  background: color-mix(in srgb, var(--accent) 55%, var(--bg-2));
+  border: 1px solid color-mix(in srgb, var(--accent) 80%, white);
+  border-radius: 999px;
+  box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 60%, transparent);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  animation: see-score-in 0.5s 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+@keyframes see-score-in {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
 }
 
 /* ---------- history ---------- */
@@ -974,7 +1003,8 @@ body,
 
 
 .history-backdrop:focus,
-.word-card-backdrop:focus {
+.word-card-backdrop:focus,
+.score-backdrop:focus {
   outline: none;
 }
 
@@ -990,7 +1020,8 @@ body,
 }
 
 .history,
-.word-card {
+.word-card,
+.score-card {
   animation: panel-in 0.15s ease-out;
 }
 
@@ -1157,7 +1188,6 @@ body,
   transition: background 0.15s;
 }
 
-/* The guess's number, in the colour it gave the grid. */
 /* A word that unlocked a row. */
 .guess-list .unlocks {
   margin-left: auto;
@@ -1176,6 +1206,7 @@ body,
   font-weight: 800;
 }
 
+/* The guess's number, in the colour it gave the grid. */
 .guess-list .order {
   min-width: 1.8em;
   padding: 1px 4px;
@@ -1195,6 +1226,173 @@ body,
 .guess-list .order.fill-12 {
   color: #1c0b3d;
   background: linear-gradient(135deg, var(--g-r), var(--g-o), var(--g-y), var(--g-g), var(--g-b), var(--g-p));
+}
+
+/* ---------- the score card ---------- */
+
+.score-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(5, 3, 15, 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.score-card {
+  /* The grid inside takes its tile size from the card's width. */
+  container-type: inline-size;
+  width: min(360px, 100%);
+  max-height: min(640px, 100%);
+  overflow-y: auto;
+  padding: 16px 20px 22px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--bg-2) 85%, black);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.score-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.score-card h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 900;
+  text-shadow: 0 0 10px var(--accent);
+}
+
+.score-card .close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-size: 1.1rem;
+  color: #fff;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.15s, background 0.15s;
+}
+
+.score-line,
+.score-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-weight: 800;
+}
+
+.score-line {
+  margin-top: 14px;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.score-count {
+  font-size: 1.1rem;
+  letter-spacing: 0;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-line.waiting {
+  visibility: hidden;
+}
+
+/* A small copy of the grid, in the card's width. */
+.score-grid {
+  --tile: min(34px, 100cqi / 8.4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--tile) * 0.16);
+  margin-top: 14px;
+}
+
+/* The row whose ◆ just came: it lights up as it comes off the count. */
+.score-grid .grid-row.unlocking .grid-tile {
+  animation: row-unlock 0.6s ease-out;
+}
+
+@keyframes row-unlock {
+  40% {
+    scale: 1.15;
+    box-shadow: 0 0 18px var(--accent), 0 0 4px #fff;
+  }
+}
+
+.score-grid .row-mark {
+  animation: chip-in 0.3s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+/* The word going in, under the grid in its columns. */
+.score-word {
+  margin-top: calc(var(--tile) * 0.2);
+  height: var(--tile);
+}
+
+.score-letter {
+  width: var(--tile);
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--tile) * 0.7);
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 8px var(--f1, transparent);
+  animation: chip-in 0.25s ease-out both;
+}
+
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    scale: 0.5;
+  }
+}
+
+.score-total {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 1.1rem;
+}
+
+.score-number {
+  display: inline-block;
+  font-size: 2rem;
+  /* The size of the final score, throughout, so the card doesn't grow when it comes. */
+  line-height: 3rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  animation: number-bump 0.25s ease-out;
+}
+
+.score-total.done .score-number {
+  font-size: 2.6rem;
+  text-shadow: 0 0 14px var(--accent), 0 0 30px var(--accent-2);
+  animation: score-pop 0.6s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+
+@keyframes number-bump {
+  from {
+    scale: 1.25;
+  }
+}
+
+@keyframes score-pop {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
 }
 
 /* ---------- book buttons and the word card ---------- */
@@ -1391,6 +1589,10 @@ body,
     background: rgba(255, 255, 255, 0.14);
   }
 
+  .see-score:hover {
+    background: color-mix(in srgb, var(--accent) 75%, var(--bg-2));
+  }
+
   .open-history:hover,
   .replay:hover {
     border-color: var(--accent);
@@ -1398,7 +1600,8 @@ body,
   }
 
   .history .close:hover,
-  .word-card .close:hover {
+  .word-card .close:hover,
+  .score-card .close:hover {
     opacity: 1;
     background: rgba(255, 255, 255, 0.14);
   }

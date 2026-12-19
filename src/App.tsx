@@ -6,6 +6,7 @@ import { THEMES } from './fx/themes';
 import { History } from './game/History';
 import { prefetchMeanings } from './game/definitions';
 import { DIFFICULTIES, DIFFICULTY_NAMES, type Difficulty } from './game/difficulty';
+import { ScoreCard } from './game/ScoreCard';
 import { WordCard } from './game/WordCard';
 import { useScore } from './game/useScore';
 import { WordGrid } from './game/WordGrid';
@@ -139,7 +140,11 @@ export default function App() {
   const [cardWord, setCardWord] = useState<string | null>(null);
   const closeCard = useCallback(() => setCardWord(null), []);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  useKeyboardInput(!historyOpen && !cardWord && !settingsOpen);
+  const [scoreOpen, setScoreOpen] = useState(false);
+  const closeScore = useCallback(() => setScoreOpen(false), []);
+  // A dialog is open over the page.
+  const covered = historyOpen || cardWord !== null || scoreOpen;
+  useKeyboardInput(!covered && !settingsOpen);
   usePrefetchMeanings();
 
   const { palette } = THEMES[themeId];
@@ -158,7 +163,7 @@ export default function App() {
       <StarField />
       <FxCanvas />
       {/* Out of reach (no focus, no clicks) while a dialog is open over it. */}
-      <header className="top-bar" inert={historyOpen || cardWord !== null}>
+      <header className="top-bar" inert={covered}>
         <div>
           <h1>Wordy Word</h1>
           <span className="day">{dayKey}</span>
@@ -213,12 +218,13 @@ export default function App() {
           </div>
         </div>
       </header>
-      <main className="play-area" inert={historyOpen || cardWord !== null}>
+      <main className="play-area" inert={covered}>
         <WordGrid onOpenWord={setCardWord} />
         <WordDisplay />
-        <LetterWheel />
+        <LetterWheel onSeeScore={() => setScoreOpen(true)} />
       </main>
       {historyOpen && <History onClose={closeHistory} onOpenWord={setCardWord} covered={cardWord !== null} />}
+      {scoreOpen && <ScoreCard onClose={closeScore} />}
       {cardWord && <WordCard key={cardWord} word={cardWord} onClose={closeCard} />}
     </div>
   );

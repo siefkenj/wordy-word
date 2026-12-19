@@ -53,7 +53,12 @@ function Play({
                 <span className={`order ${guessFill(i)}`}>{i + 1}</span>
                 {guess.trimStart()}
                 {unlocks[i].length > 0 && (
-                  <span className="unlocks" title={`Unlocked ${unlocks[i].map((r) => words[r]).join(' and ')}`}>
+                  <span
+                    className="unlocks"
+                    role="img"
+                    title={`Unlocked ${unlocks[i].map((r) => words[r]).join(' and ')}`}
+                    aria-label={`Unlocked ${unlocks[i].map((r) => words[r]).join(' and ')}`}
+                  >
                     ◆
                   </span>
                 )}

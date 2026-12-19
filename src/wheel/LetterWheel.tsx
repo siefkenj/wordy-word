@@ -37,8 +37,9 @@ export function wheelLayout(width: number, height: number, wide: boolean) {
 const PRESS_REACH = 1.0;
 const PASS_REACH = 0.72;
 
-export function LetterWheel() {
+export function LetterWheel({ onSeeScore }: { onSeeScore: () => void }) {
   const dispatch = useAppDispatch();
+  const solved = useAppSelector((s) => s.game.solved);
   const letters = useAppSelector((s) => s.wheel.letters);
   const order = useAppSelector((s) => s.wheel.order);
   const selected = useAppSelector((s) => s.wheel.selected);
@@ -187,7 +188,7 @@ export function LetterWheel() {
           className="shuffle"
           aria-label="Shuffle letters"
           title="Shuffle letters"
-          disabled={selected.length > 0}
+          disabled={selected.length > 0 || solved}
           onClick={(e) => {
             dispatch(lettersShuffled());
             e.currentTarget.blur();
@@ -195,6 +196,21 @@ export function LetterWheel() {
         >
           ⟲
         </button>
+        {/* Over the middle of the wheel once the game is won (in place of the shuffle). */}
+        {solved && (
+          <button
+            type="button"
+            className="see-score"
+            // Not the start of a swipe.
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              onSeeScore();
+              e.currentTarget.blur();
+            }}
+          >
+            See score
+          </button>
+        )}
       </div>
     </div>
   );
