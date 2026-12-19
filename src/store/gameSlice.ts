@@ -26,6 +26,8 @@ export interface GameState {
   revealed: (number | null)[][];
   /** Accepted guesses in order, each with the leading spaces that shifted it. */
   guesses: string[];
+  /** The guesses of each earlier play of this board, oldest first. */
+  earlier: string[][];
   /** Guesses that don't exactly fill a hidden word's row, oldest first, with their leading spaces. */
   others: { id: number; word: string }[];
   /** Cells revealed by the latest word, for the reveal animation. */
@@ -62,28 +64,45 @@ function applyGuess(state: GameState, word: string) {
   return fresh;
 }
 
-function emptyGame(day: string, layout: Difficulty, vocab: Difficulty, board: Pick<GameState, 'letters' | 'words' | 'offsets' | 'theme'>): GameState {
+type Board = Pick<GameState, 'letters' | 'words' | 'offsets' | 'theme'>;
+
+function emptyGame(day: string, layout: Difficulty, vocab: Difficulty, { letters, words, offsets, theme }: Board): GameState {
   return {
     dayKey: day,
     layoutDifficulty: layout,
     vocabDifficulty: vocab,
-    ...board,
-    revealed: board.words.map((w) => w.split('').map(() => null)),
+    letters,
+    words,
+    offsets,
+    theme,
+    revealed: words.map((w) => w.split('').map(() => null)),
     guesses: [],
+    earlier: [],
     others: [],
     lastReveal: null,
     solved: false,
   };
 }
 
-/** A saved game rebuilt as it was: its own board, and its guesses replayed (not judged again: they were accepted). */
-function restoredGame(saved: SavedGame): GameState {
-  const state = emptyGame(saved.day, saved.layout, saved.vocab, saved);
-  saved.guesses.forEach((word, i) => {
+/** A play of this game's board with these guesses (not judged again: they were accepted). */
+export function playedWith(game: GameState, guesses: readonly string[]): GameState {
+  const state = emptyGame(game.dayKey, game.layoutDifficulty, game.vocabDifficulty, game);
+  guesses.forEach((word, i) => {
     applyGuess(state, word);
     if (rowFilled(word, state.words, state.offsets) === -1) state.others.push({ id: i + 1, word });
   });
   return state;
+}
+
+/** A saved game rebuilt as it was: its own board, its earlier plays, and the latest play's guesses. */
+function restoredGame(saved: SavedGame): GameState {
+  const board = emptyGame(saved.day, saved.layout, saved.vocab, saved);
+  return { ...playedWith(board, saved.guesses), earlier: saved.earlier };
+}
+
+/** The same board again, unplayed, with the play so far kept among the earlier ones. */
+export function replayOf(game: GameState): GameState {
+  return { ...playedWith(game, []), earlier: [...game.earlier, game.guesses] };
 }
 
 /**
@@ -113,6 +132,7 @@ export function toSaved(state: GameState): SavedGame {
     offsets: state.offsets,
     theme: state.theme,
     guesses: state.guesses,
+    earlier: state.earlier,
     at: Date.now(),
   };
 }

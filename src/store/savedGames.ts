@@ -16,6 +16,8 @@ export interface SavedGame {
   theme: PuzzleTheme | null;
   /** Accepted guesses in order, each with the leading spaces that shifted it. */
   guesses: string[];
+  /** The guesses of each earlier play of this board (Replay starts a new one), oldest first. */
+  earlier: string[][];
   /** When it was last played (ms since 1970), to pick the latest of a day's games. */
   at: number;
 }
@@ -46,6 +48,8 @@ function isSavedGame(x: unknown): x is SavedGame {
     g.offsets.every((o) => Number.isInteger(o) && o >= 0) &&
     (g.theme === null || typeof g.theme === 'string') &&
     isStrings(g.guesses) &&
+    // Saved before Replay: none.
+    (g.earlier === undefined || (Array.isArray(g.earlier) && g.earlier.every(isStrings))) &&
     typeof g.at === 'number'
   );
 }
@@ -54,7 +58,11 @@ function readAll(): Record<string, SavedGame> {
   try {
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');
     if (stored?.v !== VERSION || typeof stored.games !== 'object' || stored.games === null) return {};
-    return Object.fromEntries(Object.entries(stored.games as Record<string, unknown>).filter((e): e is [string, SavedGame] => isSavedGame(e[1])));
+    return Object.fromEntries(
+      Object.entries(stored.games as Record<string, unknown>)
+        .filter((e): e is [string, SavedGame] => isSavedGame(e[1]))
+        .map(([key, g]) => [key, { ...g, earlier: g.earlier ?? [] }]),
+    );
   } catch {
     // Storage unavailable or unreadable: nothing saved.
     return {};

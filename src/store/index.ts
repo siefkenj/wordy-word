@@ -40,9 +40,9 @@ store.subscribe(() => {
 // The same game played in another tab: take up its words here, so this tab's next word doesn't save over them.
 window.addEventListener('storage', (e) => {
   if (e.key !== STORAGE_KEY) return;
-  const { dayKey, layoutDifficulty, vocabDifficulty, guesses } = store.getState().game;
+  const { dayKey, layoutDifficulty, vocabDifficulty, guesses, earlier } = store.getState().game;
   const saved = savedGame(dayKey, layoutDifficulty, vocabDifficulty);
-  if (!saved || (saved.guesses.length === guesses.length && saved.guesses.every((g, i) => g === guesses[i]))) return;
+  if (!saved || (saved.earlier.length === earlier.length && saved.guesses.length === guesses.length && saved.guesses.every((g, i) => g === guesses[i]))) return;
   const reopened = startGame(dayKey, layoutDifficulty, vocabDifficulty);
   // Already saved, by the other tab.
   last = reopened;

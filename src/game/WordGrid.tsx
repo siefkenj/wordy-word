@@ -1,11 +1,13 @@
 import { useAppSelector } from '../store';
 import { isSpace } from '../store/wheelSlice';
 import { letterRegistry } from '../wheel/letterRegistry';
+import { SLIDE_MS, useSlide } from '../wheel/WordDisplay';
 import { GRID_WIDTH } from './layout';
 import { OtherWords } from './OtherWords';
 import { BookIcon } from './BookIcon';
 import { guessFill } from './guessFill';
 import { PUZZLE_THEME_NAMES } from './themes';
+import { useScore } from './useScore';
 
 /**
  * The hidden words, one per row, each starting in its own column; letters show once
@@ -21,6 +23,11 @@ export function WordGrid({ onOpenWord }: { onOpenWord: (word: string) => void })
   const shift = useAppSelector((s) => s.wheel.selected.filter((i) => isSpace(s.wheel.letters, i)).length);
 
   // Order within the latest reveal, so newly found letters pop in one after another.
+  const { rows } = useScore();
+  // A hidden word spelled in other columns slides into its own (under the grid) before it is revealed.
+  const slide = useSlide();
+  const accepted = useAppSelector((s) => s.wheel.lastSubmission?.verdict === 'ok');
+  const slid = slide !== 0 && accepted;
   const freshOrder = new Map(lastReveal?.cells.map(([r, c], i) => [`${r}:${c}`, i]) ?? []);
 
   return (
@@ -32,8 +39,19 @@ export function WordGrid({ onOpenWord }: { onOpenWord: (word: string) => void })
           const solved = revealed[r].every((g) => g !== null);
           return (
             <div key={r} className={solved ? 'grid-row solved' : 'grid-row'} aria-label={solved ? word : `${word.length} letters`}>
-              {/* Balances the book button on the right, keeping the columns centred. */}
-              <span className="book-slot" />
+              {/* How the row was finished; it also balances the book button on the right, keeping the columns centred. */}
+              <span className="book-slot">
+                {rows[r] === 'unlocked' && (
+                  <span className="row-mark unlocked" title="Unlocked: found without spelling it" aria-label="Unlocked">
+                    ◆
+                  </span>
+                )}
+                {rows[r] === 'spelled' && (
+                  <span className="row-mark" title="Spelled" aria-label="Spelled">
+                    ○
+                  </span>
+                )}
+              </span>
               {Array.from({ length: GRID_WIDTH }, (_, col) => {
                 const c = col - offsets[r];
                 const ch = word[c];
@@ -48,7 +66,7 @@ export function WordGrid({ onOpenWord }: { onOpenWord: (word: string) => void })
                     className={['grid-tile', shown && `shown ${guessFill(by)}`, fresh !== undefined && 'fresh', col < shift && 'out-of-reach']
                       .filter(Boolean)
                       .join(' ')}
-                    style={fresh !== undefined ? { animationDelay: `${fresh * 70}ms` } : undefined}
+                    style={fresh !== undefined ? { animationDelay: `${(slid ? SLIDE_MS : 0) + fresh * 70}ms` } : undefined}
                   >
                     {shown ? ch : ''}
                   </span>

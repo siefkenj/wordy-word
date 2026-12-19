@@ -5,7 +5,7 @@ import { judge, placeGuess } from '../game/rules';
 import { TODAY } from '../game/today';
 import type { RootState } from './index';
 import { gameOpened, wordSubmitted } from './actions';
-import { startGame } from './gameSlice';
+import { replayOf, startGame } from './gameSlice';
 import { savedGame, savedGamesOf } from './savedGames';
 import { cleared, isSpace, spelled, swipeCancelled, swipeEntered } from './wheelSlice';
 
@@ -63,6 +63,12 @@ export const vocabDifficultyChosen =
     const { dayKey, layoutDifficulty, vocabDifficulty } = getState().game;
     if (vocab !== vocabDifficulty) dispatch(gameOpened(startGame(dayKey, layoutDifficulty, vocab)));
   };
+
+/** The open game again from the start (Restart or Replay); the play so far stays in History, and is saved with the new play's first word. */
+export const replayed = (): AppThunk => (dispatch, getState) => {
+  const { game } = getState();
+  if (game.guesses.length) dispatch(gameOpened(replayOf(game)));
+};
 
 /**
  * Opens another day, from the first day of the game up to today (never a later one). A day already played

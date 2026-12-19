@@ -509,6 +509,19 @@ body,
   text-shadow: 0 0 12px var(--accent);
 }
 
+/* Under the count or score, so the header fits on a phone. */
+.score-detail {
+  display: block;
+  text-align: right;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.status.solved .score-detail {
+  opacity: 0.8;
+  text-shadow: none;
+}
+
 .word-display {
   flex-shrink: 0;
   position: relative;
@@ -519,7 +532,8 @@ body,
   justify-content: center;
 }
 
-.word-submitted {
+.word-submitted,
+.word-spelling {
   position: absolute;
   inset: 0;
   display: flex;
@@ -532,13 +546,34 @@ body,
   color: #fff;
   text-shadow: 0 0 10px var(--accent), 0 0 24px var(--accent-2);
   pointer-events: none;
-  animation: word-float 0.9s ease-out forwards;
+}
+
+.word-submitted {
+  animation: word-rise 0.9s ease-out forwards;
+}
+
+/* A hidden word typed in other columns slides into its own first, then rises. */
+.word-submitted.slid {
+  animation-delay: var(--slide-time);
+  animation-fill-mode: both;
 }
 
 .placed-word {
   display: flex;
   gap: calc(var(--tile) * 0.14);
+  font-size: min(2rem, calc(var(--tile) * 0.85));
   letter-spacing: 0;
+}
+
+.placed-word.slides {
+  animation: word-slide var(--slide-time) ease-in-out both;
+}
+
+@keyframes word-slide {
+  from {
+    /* One column is a tile and the gap after it. */
+    translate: calc(var(--slide) * var(--tile) * 1.14) 0;
+  }
 }
 
 .placed-word > span {
@@ -559,10 +594,6 @@ body,
   animation-duration: 1.3s;
 }
 
-.word-submitted:has(.placed-word) {
-  animation-name: word-rise;
-}
-
 @keyframes word-rise {
   100% {
     transform: translateY(-22px);
@@ -570,16 +601,6 @@ body,
   }
 }
 
-@keyframes word-float {
-  0% {
-    transform: scale(1);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(-22px) scale(1.15);
-    opacity: 0;
-  }
-}
 
 /* ---------- the letter wheel ---------- */
 
@@ -860,7 +881,12 @@ body,
   }
 }
 
-.open-history {
+.replay-symbol {
+  display: none;
+}
+
+.open-history,
+.replay {
   font: inherit;
   font-size: 0.8rem;
   font-weight: 700;
@@ -905,12 +931,27 @@ body,
     white-space: nowrap;
   }
 
-  .top-buttons {
-    gap: 2px;
+  .score-detail {
+    display: none;
   }
 
-  .open-history {
+  .top-buttons {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px 2px;
+  }
+
+  .open-history,
+  .replay {
     padding: 3px 8px;
+  }
+
+  .replay-label {
+    display: none;
+  }
+
+  .replay-symbol {
+    display: inline;
   }
 
 }
@@ -1062,7 +1103,8 @@ body,
   white-space: nowrap;
 }
 
-.days-played {
+.days-played,
+.play-title {
   margin: 18px 0 8px;
   font-size: 0.7rem;
   font-weight: 800;
@@ -1116,6 +1158,24 @@ body,
 }
 
 /* The guess's number, in the colour it gave the grid. */
+/* A word that unlocked a row. */
+.guess-list .unlocks {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+/* Straight under its play's title. */
+.play-title + .day-score {
+  margin-top: 0;
+}
+
+.day-score {
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
 .guess-list .order {
   min-width: 1.8em;
   padding: 1px 4px;
@@ -1143,6 +1203,19 @@ body,
   width: calc(var(--tile) * 0.8);
   display: grid;
   place-items: center;
+}
+
+/* How a finished row was found: ◆ unlocked (without spelling it), ○ spelled. */
+.row-mark {
+  font-size: calc(var(--tile) * 0.34);
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.45);
+  cursor: default;
+}
+
+.row-mark.unlocked {
+  color: var(--accent);
+  text-shadow: 0 0 8px var(--accent);
 }
 
 .book {
@@ -1318,7 +1391,8 @@ body,
     background: rgba(255, 255, 255, 0.14);
   }
 
-  .open-history:hover {
+  .open-history:hover,
+  .replay:hover {
     border-color: var(--accent);
     background: color-mix(in srgb, var(--accent) 25%, transparent);
   }

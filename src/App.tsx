@@ -7,10 +7,11 @@ import { History } from './game/History';
 import { prefetchMeanings } from './game/definitions';
 import { DIFFICULTIES, DIFFICULTY_NAMES, type Difficulty } from './game/difficulty';
 import { WordCard } from './game/WordCard';
+import { useScore } from './game/useScore';
 import { WordGrid } from './game/WordGrid';
 import { GearIcon } from './GearIcon';
 import { useAppDispatch, useAppSelector } from './store';
-import { layoutDifficultyChosen, vocabDifficultyChosen } from './store/thunks';
+import { layoutDifficultyChosen, replayed, vocabDifficultyChosen } from './store/thunks';
 import { THEME_IDS, themeChosen } from './store/wheelSlice';
 import { LetterWheel } from './wheel/LetterWheel';
 import { useKeyboardInput } from './wheel/useKeyboardInput';
@@ -127,10 +128,11 @@ function usePrefetchMeanings() {
 }
 
 export default function App() {
+  const dispatch = useAppDispatch();
   const themeId = useAppSelector((s) => s.wheel.theme);
   const dayKey = useAppSelector((s) => s.wheel.dayKey);
-  const guessCount = useAppSelector((s) => s.game.guesses.length);
   const solved = useAppSelector((s) => s.game.solved);
+  const { words, unlocked, score } = useScore();
   const [historyOpen, setHistoryOpen] = useState(false);
   const closeHistory = useCallback(() => setHistoryOpen(false), []);
   // The completed word whose meanings are showing.
@@ -164,10 +166,40 @@ export default function App() {
         </div>
         <div className="top-right">
           <p className={solved ? 'status solved' : 'status'}>
-            {solved ? `Solved in ${guessCount} words` : `${guessCount} ${guessCount === 1 ? 'word' : 'words'} tried`}
+            {solved ? (
+              <>
+                Score {score}
+                {unlocked > 0 && (
+                  <span className="score-detail">
+                    {words} words − {unlocked} unlocked
+                  </span>
+                )}
+              </>
+            ) : (
+              <>
+                {words} {words === 1 ? 'word' : 'words'} tried
+                {unlocked > 0 && <span className="score-detail">{unlocked} unlocked</span>}
+              </>
+            )}
           </p>
           <div className="top-buttons">
             <Settings open={settingsOpen} onToggle={setSettingsOpen} />
+            {/* Start the level again: Restart while playing, Replay once solved. Either way the play so far stays in History. */}
+            {words > 0 && (
+              <button
+                type="button"
+                className="replay"
+                aria-label={solved ? 'Replay' : 'Restart'}
+                title={solved ? 'Replay' : 'Restart'}
+                onClick={(e) => {
+                  dispatch(replayed());
+                  e.currentTarget.blur();
+                }}
+              >
+                <span className="replay-label">{solved ? 'Replay' : 'Restart'}</span>
+                <span className="replay-symbol">{solved ? '↻' : '↺'}</span>
+              </button>
+            )}
             <button
               type="button"
               className="open-history"
