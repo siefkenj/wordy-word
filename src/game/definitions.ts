@@ -42,11 +42,10 @@ export interface Sense {
   kind?: string;
 }
 
-/** A part of speech in a word's card, with the origin of the word in that sense. */
+/** A part of speech in a word's card. */
 export interface SenseGroup {
   pos: string;
   senses: Sense[];
-  ety?: string;
 }
 
 /** The full entry shown in a word's card. */

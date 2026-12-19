@@ -45,6 +45,15 @@ export function FxCanvas() {
 
     let solved = store.getState().game.solved;
 
+    // Frame-loop state (the loop is below); layout() needs it to redraw after a resize.
+    let raf = 0;
+    let lastFrame = performance.now();
+    let lastRender = lastFrame;
+    let busy = false;
+    let meterFrames = 0;
+    let meterStart = lastFrame;
+    let dirty = true;
+
     function layout() {
       const wheel = letterRegistry.wheel()?.getBoundingClientRect();
       if (!wheel) return;
@@ -69,6 +78,9 @@ export function FxCanvas() {
       const next = { left, top, width: right - left, height: bottom - top, dpr };
       if (Object.entries(next).every(([k, v]) => region[k as keyof typeof region] === v)) return;
       Object.assign(region, next);
+      // The resized canvases are blank: draw them again.
+      dirty = true;
+      wake();
       // Sparkles fade out before the sides that stop short of the screen edge (cords and halos stay well
       // inside). Fading each sparkle is far cheaper on phones than a CSS mask over the canvas.
       particles.fade = {
@@ -107,6 +119,8 @@ export function FxCanvas() {
     // ---- Bursts when a letter joins the word, bigger ones when a word is submitted. ----
     let prev = store.getState().wheel;
     const unsubscribe = store.subscribe(() => {
+      // Anything that changes may need drawing (a letter joins, a word is found, the game is won).
+      wake();
       // Won: frame the grid and wheel, opening with a burst all the way round.
       const nowSolved = store.getState().game.solved;
       if (nowSolved !== solved) {
@@ -138,14 +152,13 @@ export function FxCanvas() {
       prev = cur;
     });
 
-    // ---- The frame loop. ----
-    let raf = 0;
-    let lastFrame = performance.now();
-    let lastRender = lastFrame;
-    let busy = false;
-    let dirty = true;
-    let meterFrames = 0;
-    let meterStart = lastFrame;
+    // ---- The frame loop: it runs only while there is something to draw, and stops when the canvases are
+    // clear, since a frame callback on every refresh keeps the browser updating the whole page. ----
+    function wake() {
+      if (raf) return;
+      lastFrame = lastRender = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
 
     function frame(now: number) {
       raf = requestAnimationFrame(frame);
@@ -162,7 +175,12 @@ export function FxCanvas() {
       const theme = THEMES[state.theme];
       const circles = state.selected.map((i) => letterRegistry.circle(i)).filter((c) => c !== null);
       busy = circles.length > 0 || particles.count > 0 || solved;
-      if (!busy && !dirty) return; // Nothing on screen and nothing to draw.
+      if (!busy && !dirty) {
+        // Nothing on screen and nothing to draw: stop until woken.
+        cancelAnimationFrame(raf);
+        raf = 0;
+        return;
+      }
 
       const { left, top, width, height } = region;
       back.clearRect(left, top, width, height);
@@ -213,7 +231,7 @@ export function FxCanvas() {
         }
       }
     }
-    raf = requestAnimationFrame(frame);
+    wake();
 
     return () => {
       cancelAnimationFrame(raf);

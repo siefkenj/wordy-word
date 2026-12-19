@@ -200,11 +200,6 @@ body,
   transition: background 0.2s, color 0.2s, box-shadow 0.2s, border-color 0.2s;
 }
 
-.theme-picker button:hover {
-  color: #fff;
-  border-color: var(--chip);
-}
-
 .theme-picker button.active {
   color: #1c0b3d;
   background: var(--chip);
@@ -761,10 +756,6 @@ body,
   transition: opacity 0.2s, transform 0.2s, background 0.15s, color 0.15s, border-color 0.15s;
 }
 
-.shuffle:hover:not(:disabled) {
-  transform: translate(-50%, -50%) rotate(-40deg);
-}
-
 .shuffle:disabled {
   opacity: 0;
   pointer-events: none;
@@ -805,7 +796,6 @@ body,
   transition: color 0.15s, background 0.15s, rotate 0.3s;
 }
 
-.open-settings:hover,
 .open-settings[aria-expanded='true'] {
   color: #fff;
 }
@@ -825,6 +815,11 @@ body,
   border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
   box-shadow: 0 0 30px color-mix(in srgb, var(--accent) 20%, transparent);
   animation: panel-in 0.15s ease-out;
+  /* Never wider or taller than the screen; scrolls on a very small one. */
+  box-sizing: border-box;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100dvh - 70px);
+  overflow-y: auto;
 }
 
 /* "Theme", with a rule to its right. */
@@ -865,6 +860,19 @@ body,
   }
 }
 
+.open-history {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 999px;
+  padding: 3px 12px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
 /* Small screens: the sliders move from the header into the settings. */
 @media (max-width: 600px) {
   .top-bar .difficulties {
@@ -903,24 +911,30 @@ body,
 
   .open-history {
     padding: 3px 8px;
-    transition: background 0.15s, border-color 0.15s;
-}
+  }
+
 }
 
-.open-history {
-  font: inherit;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-  border-radius: 999px;
-  padding: 3px 12px;
-  cursor: pointer;
+/* Too narrow for a label, slider and level in a row: each slider's label goes above it, and the slider is
+   as wide as the panel allows. */
+@media (max-width: 340px) {
+  .settings-panel .difficulties {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .settings-panel .difficulty-label {
+    grid-column: 1 / -1;
+  }
+
+  .settings-panel .difficulty input {
+    width: 100%;
+  }
 }
 
-.open-history:hover {
-  border-color: var(--accent);
+
+.history-backdrop:focus,
+.word-card-backdrop:focus {
+  outline: none;
 }
 
 .history-backdrop {
@@ -976,10 +990,6 @@ body,
   cursor: pointer;
   opacity: 0.7;
   transition: opacity 0.15s, background 0.15s;
-}
-
-.history .close:hover {
-  opacity: 1;
 }
 
 .history .empty {
@@ -1105,10 +1115,6 @@ body,
   transition: background 0.15s;
 }
 
-.guess-list button:hover {
-  background: rgba(255, 255, 255, 0.12);
-}
-
 /* The guess's number, in the colour it gave the grid. */
 .guess-list .order {
   min-width: 1.8em;
@@ -1150,11 +1156,6 @@ body,
   border-radius: 6px;
   cursor: pointer;
   transition: color 0.15s, background 0.15s;
-}
-
-.book:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.1);
 }
 
 .word-card-backdrop {
@@ -1208,10 +1209,6 @@ body,
   cursor: pointer;
   opacity: 0.7;
   transition: opacity 0.15s, background 0.15s;
-}
-
-.word-card .close:hover {
-  opacity: 1;
 }
 
 .word-card .base,
@@ -1270,17 +1267,6 @@ body,
   color: rgba(255, 255, 255, 0.45);
 }
 
-.word-card .origin {
-  margin: 8px 0 0;
-  font-size: 0.8rem;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.65);
-}
-
-.word-card .origin span {
-  color: rgba(255, 255, 255, 0.45);
-}
-
 .word-card .also {
   margin: 22px 0 0;
   padding-top: 12px;
@@ -1321,26 +1307,36 @@ body,
   }
 
   .shuffle:hover:not(:disabled) {
+    transform: translate(-50%, -50%) rotate(-40deg);
     color: #fff;
     background: rgba(255, 255, 255, 0.18);
     border-color: rgba(255, 255, 255, 0.5);
   }
 
   .open-settings:hover {
+    color: #fff;
     background: rgba(255, 255, 255, 0.14);
   }
 
   .open-history:hover {
+    border-color: var(--accent);
     background: color-mix(in srgb, var(--accent) 25%, transparent);
   }
 
   .history .close:hover,
   .word-card .close:hover {
+    opacity: 1;
     background: rgba(255, 255, 255, 0.14);
   }
 
   .book:hover {
+    color: #fff;
     background: rgba(255, 255, 255, 0.16);
+  }
+
+  .theme-picker button:hover {
+    color: #fff;
+    border-color: var(--chip);
   }
 
   .theme-picker button:not(.active):hover {

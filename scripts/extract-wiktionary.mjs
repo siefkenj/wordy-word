@@ -2,7 +2,7 @@
 // (https://kaikki.org/dictionary/English/, made with wiktextract), into scripts/data/wiktionary.jsonl.gz.
 // Only the words a player may spell are kept (src/game/words-valid.txt), plus the words they are
 // forms of, and only what the game
-// shows: meanings, their labels, short examples that use the word, synonyms, and the word's origin.
+// shows: meanings, their labels, short examples that use the word, and synonyms.
 // The extract is committed, so building the game never needs the full download.
 //
 // Wiktionary's text is licensed CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/);
@@ -78,8 +78,6 @@ function compact(entry) {
   }
   if (!senses.length) return null;
   const out = { w: word, pos: entry.pos, senses };
-  const ety = (entry.etymology_text ?? '').replace(/\s+/g, ' ').trim();
-  if (ety) out.ety = ety;
   return out;
 }
 

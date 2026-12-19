@@ -1,10 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../store';
 import { savedDays } from '../store/savedGames';
 import { dayOpened } from '../store/thunks';
 import { guessFill } from './guessFill';
 import { FIRST_DAY } from './puzzle';
 import { TODAY } from './today';
+import { useDialog } from '../useDialog';
 
 /** The day `n` days from `day` (both YYYY-MM-DD). */
 function addDays(day: string, n: number): string {
@@ -20,7 +21,7 @@ const shortDate = (day: string) =>
  * The words spelled on the open day, in order, each numbered in the colour it gave the grid; pressing one
  * opens its meanings. Other days, back to the first and up to today, open from here.
  */
-export function History({ onClose, onOpenWord }: { onClose: () => void; onOpenWord: (word: string) => void }) {
+export function History({ onClose, onOpenWord, covered }: { onClose: () => void; onOpenWord: (word: string) => void; covered: boolean }) {
   const dispatch = useAppDispatch();
   const day = useAppSelector((s) => s.game.dayKey);
   const guesses = useAppSelector((s) => s.game.guesses);
@@ -36,10 +37,15 @@ export function History({ onClose, onOpenWord }: { onClose: () => void; onOpenWo
   }, [onClose]);
 
   const open = (d: string) => dispatch(dayOpened(d));
+  const backdrop = useDialog(onClose);
+  // The date as typed: the browser reports each digit of a year as its own (out-of-range) date, so the
+  // field keeps what is typed and the day opens once it is a whole date that can be played.
+  const [draft, setDraft] = useState(day);
+  useEffect(() => setDraft(day), [day]);
 
   return (
-    <div className="history-backdrop" onClick={onClose}>
-      <section className="history" role="dialog" aria-label="History" onClick={(e) => e.stopPropagation()}>
+    <div className="history-backdrop" {...backdrop} inert={covered}>
+      <section className="history" role="dialog" aria-modal="true" aria-label="History">
         <header>
           <h2>History</h2>
           <button type="button" className="close" aria-label="Close" title="Close" onClick={onClose}>
@@ -61,10 +67,15 @@ export function History({ onClose, onOpenWord }: { onClose: () => void; onOpenWo
           <input
             type="date"
             aria-label="Day"
-            value={day}
+            value={draft}
             min={FIRST_DAY}
             max={TODAY}
-            onChange={(e) => e.currentTarget.value && open(e.currentTarget.value)}
+            onChange={(e) => {
+              const typed = e.currentTarget.value;
+              setDraft(typed);
+              if (typed >= FIRST_DAY && typed <= TODAY) open(typed);
+            }}
+            onBlur={() => setDraft(day)}
           />
           <button
             type="button"

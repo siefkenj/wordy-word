@@ -103,8 +103,12 @@ const canSpell = (w, pool) => {
   }
   return true;
 };
+// A to Z by character code, the same on every machine (localeCompare follows the system language).
+const alphabetical = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+// Shortest first, then A to Z: the order the game shows the words in (puzzle.ts sorts the same way).
+const byLength = (a, b) => a.length - b.length || alphabetical(a, b);
 // Most common first; among equals, base words before inflected forms.
-const byCommonness = (a, b) => rank(a) - rank(b) || Number(isBase(b)) - Number(isBase(a)) || a.localeCompare(b);
+const byCommonness = (a, b) => rank(a) - rank(b) || Number(isBase(b)) - Number(isBase(a)) || alphabetical(a, b);
 
 // ---------- one puzzle per distinct letter set ----------
 const sets = new Map();
@@ -313,7 +317,7 @@ const vocabLine = ({ words, theme }, p) =>
 const lines = [];
 const review = [];
 chosen.forEach((p, i) => {
-  const words = p.words.slice().sort((a, b) => a.length - b.length || a.localeCompare(b));
+  const words = p.words.slice().sort(byLength);
   lines.push([p.letters, ...words, p.theme ? `#${p.theme}` : ''].join(' ').trim().toUpperCase());
   const show = (w) => (rank(w) === 35 ? `${w}*` : w) + (p.theme && themes[p.theme].has(w) ? '+' : '');
   review.push(`${days[i]}  ${p.letters.toUpperCase()}  ${words.map(show).join(' ').padEnd(46)} ${p.theme ?? ''}`);
@@ -326,7 +330,7 @@ writeFileSync(
 const showVocab = (entry, mark) =>
   entry.words
     .slice()
-    .sort((a, b) => a.length - b.length || a.localeCompare(b))
+    .sort(byLength)
     .map(mark)
     .join(' ');
 writeFileSync(

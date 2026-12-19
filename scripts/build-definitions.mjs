@@ -3,7 +3,7 @@
 // lacks.
 //
 //   public/lexicon/<first three letters>.json  the full entry shown in a word's card: each part of
-//       speech with its meanings, examples that use the word, synonyms, and the word's origin.
+//       speech with its meanings, examples that use the word, and synonyms.
 //
 // Split by how words begin, and served as plain files, so the game downloads only the pieces it
 // needs, when needed.
@@ -91,11 +91,10 @@ function wiktionaryBase(word) {
 const MAX_CARD_SENSES = 8;
 
 /**
- * Card groups: one per Wiktionary entry, each origin shown once where entries share it.
+ * Card groups: one per Wiktionary entry.
  * `ownOnly` leaves out the entries that only say the word is a form of another.
  */
 function wiktionaryGroups(word, ownOnly = false) {
-  let lastEty = null;
   const groups = [];
   for (const entry of wiktionary.get(word) ?? []) {
     const senses = entry.senses.filter((s) => !ownOnly || !isForm(s));
@@ -110,8 +109,6 @@ function wiktionaryGroups(word, ownOnly = false) {
         return sense;
       }),
     };
-    if (entry.ety && entry.ety !== lastEty) group.ety = entry.ety;
-    if (entry.ety) lastEty = entry.ety;
     groups.push(group);
   }
   return groups.length ? groups : null;

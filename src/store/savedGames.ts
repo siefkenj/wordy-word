@@ -21,7 +21,7 @@ export interface SavedGame {
 }
 
 /** Every saved game, under one key: { v: 1, games: { "<day>|<layout>|<vocab>": SavedGame } }. */
-const STORAGE_KEY = 'wordy-word:games';
+export const STORAGE_KEY = 'wordy-word:games';
 const VERSION = 1;
 
 const keyOf = (day: string, layout: Difficulty, vocab: Difficulty) => `${day}|${layout}|${vocab}`;

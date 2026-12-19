@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { lexiconEntry, loadedLexiconEntry, type LexiconEntry, type SenseGroup } from './definitions';
 import { WiktionaryCredit } from './WiktionaryCredit';
+import { useDialog } from '../useDialog';
 
 const POS_NAMES: Record<string, string> = {
   noun: 'noun',
@@ -18,9 +19,9 @@ const POS_NAMES: Record<string, string> = {
   contraction: 'contraction',
 };
 
-/** Parts of speech with their meanings, examples, similar words and origins. */
+/** Parts of speech with their meanings, examples and similar words. */
 function Groups({ groups }: { groups: SenseGroup[] }) {
-  return groups.map(({ pos, senses, ety }, g) => (
+  return groups.map(({ pos, senses }, g) => (
     <div key={g} className="pos-group">
       <h3>{POS_NAMES[pos] ?? pos}</h3>
       <ol>
@@ -45,11 +46,6 @@ function Groups({ groups }: { groups: SenseGroup[] }) {
           </li>
         ))}
       </ol>
-      {ety && (
-        <p className="origin">
-          <span>Origin:</span> {ety}
-        </p>
-      )}
     </div>
   ));
 }
@@ -67,7 +63,7 @@ function FormNote({ note, base }: { note: string; base: string }) {
   );
 }
 
-/** A word's meanings, from Wiktionary: several per part of speech, with examples, similar words and origins. */
+/** A word's meanings, from Wiktionary: several per part of speech, with examples and similar words. */
 export function WordCard({ word, onClose }: { word: string; onClose: () => void }) {
   // Usually fetched ahead of time (App's usePrefetchMeanings), so there is no wait.
   const [entry, setEntry] = useState<LexiconEntry | null | undefined>(() => loadedLexiconEntry(word));
@@ -82,6 +78,8 @@ export function WordCard({ word, onClose }: { word: string; onClose: () => void 
   }, [word, entry]);
 
   // Escape closes this card only, not the History that may be open underneath.
+  const backdrop = useDialog(onClose);
+
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if (e.key !== 'Escape') return;
@@ -93,10 +91,10 @@ export function WordCard({ word, onClose }: { word: string; onClose: () => void 
   }, [onClose]);
 
   return (
-    <div className="word-card-backdrop" onClick={onClose}>
+    <div className="word-card-backdrop" {...backdrop}>
       {/* The card appears whole once its meanings are in, rather than growing as they arrive. */}
       {entry !== undefined && (
-        <section className="word-card" role="dialog" aria-label={`${word} meanings`} onClick={(e) => e.stopPropagation()}>
+        <section className="word-card" role="dialog" aria-modal="true" aria-label={`${word} meanings`}>
           <header>
             <h2>{word}</h2>
             <button type="button" className="close" aria-label="Close" title="Close" onClick={onClose}>

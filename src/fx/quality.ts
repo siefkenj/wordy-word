@@ -84,9 +84,23 @@ export class FrameGovernor {
 
     const p10 = xs[Math.floor(xs.length * 0.1)];
     const median = xs[Math.floor(xs.length / 2)];
-    // Drifts up slowly in case the window moved to a slower display.
-    this.refreshMs = Math.min(this.refreshMs * 1.02, Math.max(4, Math.min(p10, 1000 / 30)));
+    const p90 = xs[Math.floor(xs.length * 0.9)];
+    if (p90 < p10 * 1.25) {
+      // A steady beat is the display's own rate, which can change at any time (a phone's 30 fps power
+      // saving, a 120 Hz screen dropping to 60): frames on that beat are on time, not late.
+      this.refreshMs = Math.max(4, p10);
+    } else {
+      // Drifts up slowly in case the window moved to a slower display.
+      this.refreshMs = Math.min(this.refreshMs * 1.02, Math.max(4, Math.min(p10, 1000 / 30)));
+    }
+    // Only a window spent animating says anything about whether the effects keep up.
+    if (busyShare <= 0.5) {
+      this.slowWindows = 0;
+      return;
+    }
     const lateShare = xs.filter((x) => x > this.refreshMs * 1.5).length / xs.length;
+    // Under 50 fps while animating is slow even on a steady beat: a page that can't keep up settles into
+    // every other refresh, which looks just like a 30 Hz display.
     const slow = lateShare > 0.2 || median > 1000 / 50;
 
     if (slow) {
@@ -94,7 +108,7 @@ export class FrameGovernor {
       if (++this.slowWindows >= SLOW_WINDOWS_TO_DROP && this.level > 0) this.step(-1, now);
     } else {
       this.slowWindows = 0;
-      if (busyShare > 0.5 && lateShare < 0.05 && this.level < TOP) {
+      if (lateShare < 0.05 && this.level < TOP) {
         if (++this.calmWindows >= this.calmNeeded[this.level]) this.step(1, now);
       }
     }

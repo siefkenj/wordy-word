@@ -16,11 +16,11 @@ export function OtherWords({ onOpenWord }: { onOpenWord: (word: string) => void 
   // How far the open stack may reach up the page.
   const [room, setRoom] = useState(0);
 
-  // The newest word stays in view, when a word is added and when the stack opens or closes.
+  // The newest word stays in view: when a word is added, another game opens, or the stack opens or closes.
   useLayoutEffect(() => {
     const el = scrollRef.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [newest?.id, open, room]);
+  }, [others, open, room]);
 
   useLayoutEffect(() => {
     if (open) setRoom(boxRef.current!.getBoundingClientRect().bottom - 8);

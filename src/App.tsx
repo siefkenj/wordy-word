@@ -155,7 +155,8 @@ export default function App() {
       <ThemeBackdrop />
       <StarField />
       <FxCanvas />
-      <header className="top-bar">
+      {/* Out of reach (no focus, no clicks) while a dialog is open over it. */}
+      <header className="top-bar" inert={historyOpen || cardWord !== null}>
         <div>
           <h1>Wordy Word</h1>
           <span className="day">{dayKey}</span>
@@ -180,12 +181,12 @@ export default function App() {
           </div>
         </div>
       </header>
-      <main className="play-area">
+      <main className="play-area" inert={historyOpen || cardWord !== null}>
         <WordGrid onOpenWord={setCardWord} />
         <WordDisplay />
         <LetterWheel />
       </main>
-      {historyOpen && <History onClose={closeHistory} onOpenWord={setCardWord} />}
+      {historyOpen && <History onClose={closeHistory} onOpenWord={setCardWord} covered={cardWord !== null} />}
       {cardWord && <WordCard key={cardWord} word={cardWord} onClose={closeCard} />}
     </div>
   );

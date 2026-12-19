@@ -130,7 +130,8 @@ const gameSlice = createSlice({
       const { word, verdict } = action.payload;
       if (verdict !== 'ok') return;
       const cells = applyGuess(state, word);
-      const id = (state.lastReveal?.id ?? 0) + 1;
+      // The guess's number, as a restored game numbers its words, so ids stay unique after a restore.
+      const id = state.guesses.length;
       state.lastReveal = { id, cells };
       if (rowFilled(word, state.words, state.offsets) === -1) state.others.push({ id, word });
     });

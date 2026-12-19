@@ -10,6 +10,12 @@ export const MIN_WORD_LENGTH = 3;
 /** The first day of the game; History goes back no further. */
 export const FIRST_DAY: string = calendar.start;
 
+/**
+ * Shortest first, then A to Z by character code. Not localeCompare: that follows the player's language
+ * (Czech puts CH after H), and the order decides each word's row and column, so it must be the same for everyone.
+ */
+const byLength = (a: string, b: string) => a.length - b.length || (a < b ? -1 : a > b ? 1 : 0);
+
 export interface Puzzle {
   /** The six letters on the wheel. */
   letters: string[];
@@ -66,7 +72,7 @@ export function dailyPuzzle(dayKey: string, vocab: Difficulty): Puzzle {
   const parts = change.split(' ');
   const removed = parts.filter((x) => x.startsWith('-')).map((x) => x.slice(1));
   const added = parts.filter((x) => x.startsWith('+')).map((x) => x.slice(1));
-  const words = [...regular.words.filter((w) => !removed.includes(w)), ...added].sort((a, b) => a.length - b.length || a.localeCompare(b));
+  const words = [...regular.words.filter((w) => !removed.includes(w)), ...added].sort(byLength);
   const theme = (parts.find((x) => x.startsWith('#'))?.slice(1).toLowerCase() as PuzzleTheme | undefined) ?? null;
   return { letters: letters.split(''), words, theme };
 }
@@ -103,7 +109,7 @@ export function generatedPuzzle(dayKey: string): Puzzle {
     // Don't hand the six-letter word over already spelled out.
     for (let tries = 0; tries < 5 && letters.join('') === root; tries++) letters = shuffled(letters, rng);
 
-    return { letters, words: words.sort((a, b) => a.length - b.length || a.localeCompare(b)), theme: null };
+    return { letters, words: words.sort(byLength), theme: null };
   }
   throw new Error(`No puzzle could be made for ${dayKey}`);
 }

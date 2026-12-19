@@ -1,7 +1,8 @@
 import { configureStore } from '@reduxjs/toolkit';
 import { useDispatch, useSelector, useStore } from 'react-redux';
-import game, { saveDifficulty, toSaved } from './gameSlice';
-import { saveGame } from './savedGames';
+import { gameOpened } from './actions';
+import game, { saveDifficulty, startGame, toSaved } from './gameSlice';
+import { savedGame, saveGame, STORAGE_KEY } from './savedGames';
 import wheel, { saveTheme } from './wheelSlice';
 
 export const store = configureStore({
@@ -25,13 +26,27 @@ store.subscribe(() => {
 });
 
 // Each game is saved after every accepted word (an unplayed day isn't saved, so it stays open to
-// updates of the word lists until it is played).
-let savedGuesses = store.getState().game.guesses;
+// updates of the word lists until it is played). Opening a game (another day or difficulty) isn't
+// playing it, so it isn't saved again or marked as the latest played.
+let last = store.getState().game;
 store.subscribe(() => {
   const game = store.getState().game;
-  if (game.guesses === savedGuesses) return;
-  savedGuesses = game.guesses;
-  if (game.guesses.length) saveGame(toSaved(game));
+  if (game.guesses === last.guesses) return;
+  const sameGame = game.dayKey === last.dayKey && game.layoutDifficulty === last.layoutDifficulty && game.vocabDifficulty === last.vocabDifficulty;
+  last = game;
+  if (sameGame && game.guesses.length) saveGame(toSaved(game));
+});
+
+// The same game played in another tab: take up its words here, so this tab's next word doesn't save over them.
+window.addEventListener('storage', (e) => {
+  if (e.key !== STORAGE_KEY) return;
+  const { dayKey, layoutDifficulty, vocabDifficulty, guesses } = store.getState().game;
+  const saved = savedGame(dayKey, layoutDifficulty, vocabDifficulty);
+  if (!saved || (saved.guesses.length === guesses.length && saved.guesses.every((g, i) => g === guesses[i]))) return;
+  const reopened = startGame(dayKey, layoutDifficulty, vocabDifficulty);
+  // Already saved, by the other tab.
+  last = reopened;
+  store.dispatch(gameOpened(reopened));
 });
 
 export type AppStore = typeof store;
