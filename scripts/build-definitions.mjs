@@ -89,6 +89,8 @@ function wiktionaryBase(word) {
 
 /** A card shows up to this many meanings per part of speech; Wiktionary's first are the main ones. */
 const MAX_CARD_SENSES = 8;
+/** A quotation's heading that Wiktionary has in place of a meaning ("1923 June 18, ‘President Wilson’, Time:"). */
+const QUOTATION_HEADING = /^(c\. )?\d{3,4}\b.*:$/;
 
 /**
  * Card groups: one per Wiktionary entry.
@@ -97,18 +99,19 @@ const MAX_CARD_SENSES = 8;
 function wiktionaryGroups(word, ownOnly = false) {
   const groups = [];
   for (const entry of wiktionary.get(word) ?? []) {
-    const senses = entry.senses.filter((s) => !ownOnly || !isForm(s));
+    // A meaning Wiktionary lists twice is shown once, with the examples and synonyms of both.
+    const byDef = new Map();
+    for (const s of entry.senses) {
+      if ((ownOnly && isForm(s)) || QUOTATION_HEADING.test(s.g)) continue;
+      const sense = byDef.get(s.g) ?? { def: s.g };
+      byDef.set(s.g, sense);
+      for (const field of ['ex', 'syn']) if (s[field]) sense[field] = [...new Set([...(sense[field] ?? []), ...s[field]])];
+      if (s.kind) sense.kind ??= s.kind;
+    }
+    const senses = [...byDef.values()].slice(0, MAX_CARD_SENSES);
     if (!senses.length) continue;
-    const group = {
-      pos: entry.pos,
-      senses: senses.slice(0, MAX_CARD_SENSES).map((s) => {
-        const sense = { def: s.g };
-        if (s.ex) sense.ex = s.ex.slice(0, 2);
-        if (s.syn) sense.syn = s.syn;
-        if (s.kind) sense.kind = s.kind;
-        return sense;
-      }),
-    };
+    for (const sense of senses) if (sense.ex) sense.ex = sense.ex.slice(0, 2);
+    const group = { pos: entry.pos, senses };
     groups.push(group);
   }
   return groups.length ? groups : null;

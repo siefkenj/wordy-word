@@ -1,7 +1,7 @@
 import type { ParticleSystem } from '../particles';
-import { sprite } from '../sprites';
+import { rgba, sprite } from '../sprites';
 import { ribbonTheme } from './ribbonTheme';
-import { forEachSegment, pick, radial, rand, spawnCount, strokeGlow, type Pt, type Theme } from './types';
+import { forEachSegment, pick, radial, rand, spawnCount, strokeGlow, type GlowPass, type Pt, type Theme } from './types';
 
 const SEA = '#4fd2ff';
 const FOAM = '#a6f0ff';
@@ -14,6 +14,8 @@ const W = 13;
 /** How far the river meanders either side of the straight line, px. */
 const MEANDER = 7;
 const MEANDER_LENGTH = 95;
+/** Stretches shorter than this meander less (the win screen's rounded corners), px. */
+const FULL_MEANDER_FROM = 40;
 /** Current along the river in the swipe direction, px/s, plus extra going downhill. */
 const FLOW = 45;
 const DOWNHILL = 60;
@@ -58,10 +60,12 @@ function geometry(pts: Pt[], t: number): Seg[] {
     const dy = (b.y - a.y) / len;
     const n = Math.max(2, Math.ceil(len / 7));
     const bends = Math.max(0.5, len / MEANDER_LENGTH);
+    const amp = MEANDER * Math.min(1, len / FULL_MEANDER_FROM);
     const line: Pt[] = [];
     for (let i = 0; i <= n; i++) {
       const u = i / n;
-      const off = Math.sin(u * Math.PI * bends - t * 0.7) * MEANDER * Math.sin(Math.PI * u);
+      // Straight at both ends (the meander fades in and out), so one stretch runs smoothly into the next.
+      const off = Math.sin(u * Math.PI * bends - t * 0.7) * amp * Math.sin(Math.PI * u) ** 2;
       line.push({ x: a.x + (b.x - a.x) * u - dy * off, y: a.y + (b.y - a.y) * u + dx * off });
     }
     const normals = line.map((_, i) => {
@@ -78,6 +82,20 @@ function geometry(pts: Pt[], t: number): Seg[] {
 /** The centre line pushed sideways by k px (positive = the normal's side). */
 function offset(s: Seg, k: number): Pt[] {
   return s.pts.map((p, i) => ({ x: p.x + s.normals[i].x * k, y: p.y + s.normals[i].y * k }));
+}
+
+/** Stroke several separate lines as one path, in one pass. */
+function strokeLines(ctx: CanvasRenderingContext2D, lines: Pt[][], pass: GlowPass) {
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  for (const line of lines) {
+    ctx.moveTo(line[0].x, line[0].y);
+    for (let i = 1; i < line.length; i++) ctx.lineTo(line[i].x, line[i].y);
+  }
+  ctx.strokeStyle = rgba(pass.color, pass.alpha);
+  ctx.lineWidth = pass.width;
+  ctx.stroke();
 }
 
 /** Hang a bead from the lower bank, stretching as it nears dripping. */
@@ -140,45 +158,55 @@ export const water: Theme = {
 
   drawCords(ctx, pts, t, looseEnd, q) {
     const segs = geometry(pts, t);
+    // The whole river in one go, each pass a single stroke: drawn stretch by stretch, the win screen's long
+    // loops (some fifty stretches) took hundreds of strokes a frame, more than a phone can keep up with.
+    const river = segs.flatMap((s, i) => (i === 0 ? s.pts : s.pts.slice(1)));
+
+    ctx.globalCompositeOperation = 'lighter';
+    strokeGlow(ctx, river, [
+      { width: 36, alpha: 0.05, color: DEEP, heavy: true },
+      { width: 22, alpha: 0.07, color: SEA },
+      { width: W + 4, alpha: 0.22, color: FOAM },
+    ], q.lite);
+
+    // Deep water in the middle, lighter towards the banks.
+    ctx.globalCompositeOperation = 'source-over';
+    strokeGlow(ctx, river, [
+      { width: W, alpha: 0.95, color: '#1d78c2' },
+      { width: W * 0.62, alpha: 0.85, color: '#2f9be0' },
+    ]);
+    ctx.globalCompositeOperation = 'lighter';
+    strokeGlow(ctx, river, [{ width: W * 0.25, alpha: 0.3, color: FOAM }]);
+
+    // Current lines (fastest mid-stream, slower near the banks) and foam lapping at the banks, in moving
+    // dashes. Stretches flowing at the same speed (to 5 px/s) share each stroke; every stretch's dashes
+    // still start at its own beginning. At low quality only the mid-stream line: the lines along the win
+    // screen's loops cost more than the rest of the river.
+    const full = q.name !== 'low';
+    ctx.globalCompositeOperation = 'source-over';
+    const bySpeed = new Map<number, Seg[]>();
     for (const s of segs) {
-      const flow = Math.max(8, FLOW + DOWNHILL * s.slope);
-
-      ctx.globalCompositeOperation = 'lighter';
-      strokeGlow(ctx, s.pts, [
-        { width: 36, alpha: 0.05, color: DEEP, heavy: true },
-        { width: 22, alpha: 0.07, color: SEA },
-        { width: W + 4, alpha: 0.22, color: FOAM },
-      ], q.lite);
-
-      // Deep water in the middle, lighter towards the banks.
-      ctx.globalCompositeOperation = 'source-over';
-      strokeGlow(ctx, s.pts, [
-        { width: W, alpha: 0.95, color: '#1d78c2' },
-        { width: W * 0.62, alpha: 0.85, color: '#2f9be0' },
-      ]);
-      ctx.globalCompositeOperation = 'lighter';
-      strokeGlow(ctx, s.pts, [{ width: W * 0.25, alpha: 0.3, color: FOAM }]);
-
-      // Current lines: fastest mid-stream, slower near the banks.
-      ctx.globalCompositeOperation = 'source-over';
+      const flow = Math.round(Math.max(8, FLOW + DOWNHILL * s.slope) / 5) * 5;
+      bySpeed.set(flow, [...(bySpeed.get(flow) ?? []), s]);
+    }
+    for (const [flow, group] of bySpeed) {
       const current: [number, number[], number, number, number][] = [
         // [offset across, dash, speed factor, width, alpha]
         [-W * 0.26, [10, 24], 0.75, 1.2, 0.6],
         [W * 0.04, [16, 20], 1.1, 1.6, 0.8],
         [W * 0.3, [7, 28], 0.7, 1.1, 0.55],
       ];
-      for (const [k, dash, speed, width, alpha] of current) {
+      for (const [k, dash, speed, width, alpha] of full ? current : [current[1]]) {
         ctx.setLineDash(dash);
         ctx.lineDashOffset = -t * flow * speed + k * 3;
-        strokeGlow(ctx, offset(s, k), [{ width, alpha, color: '#ffffff' }]);
+        strokeLines(ctx, group.map((s) => offset(s, k)), { width, alpha, color: '#ffffff' });
       }
-      // Foam lapping at the banks.
+      if (!full) continue;
       ctx.setLineDash([2, 6]);
       ctx.lineDashOffset = -t * flow * 0.35;
-      strokeGlow(ctx, offset(s, -W * 0.48), [{ width: 1.3, alpha: 0.55, color: FOAM }]);
-      strokeGlow(ctx, offset(s, W * 0.48), [{ width: 1.3, alpha: 0.55, color: FOAM }]);
-      ctx.setLineDash([]);
+      strokeLines(ctx, group.flatMap((s) => [offset(s, -W * 0.48), offset(s, W * 0.48)]), { width: 1.3, alpha: 0.55, color: FOAM });
     }
+    ctx.setLineDash([]);
 
     // Beads hanging under the river: soft glow, then the drop.
     const live = beads.filter((b) => b.seg < segs.length);

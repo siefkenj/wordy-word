@@ -59,7 +59,9 @@ function compact(entry) {
   const word = entry.word;
   const senses = [];
   for (const s of entry.senses ?? []) {
-    const gloss = (s.raw_glosses ?? s.glosses ?? [])[0];
+    // A sub-meaning lists the meanings it falls under first, then its own: keep its own, or every sub-meaning
+    // would repeat the wording of the meaning above it.
+    const gloss = (s.raw_glosses ?? s.glosses ?? []).at(-1);
     if (!gloss) continue;
     const sense = { g: gloss.replace(/\s+/g, ' ').trim() };
     // "simple past of walk", "plural of goose": the word this is a form of.
