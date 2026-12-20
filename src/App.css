@@ -370,6 +370,37 @@ body,
   }
 }
 
+/* A hidden word has gone from the stack into its row. */
+.other-list.settled {
+  animation: other-settle 0.3s ease-out;
+}
+
+@keyframes other-settle {
+  from {
+    transform: translateY(calc(-1 * var(--other-line)));
+  }
+}
+
+/* A hidden word in the stack, on its way to its row: its letters leave (as .arriving-letter) and move down. */
+.other-row.arriving .other-letter,
+.arriving-letter {
+  color: #fff;
+  text-shadow: 0 0 10px var(--accent);
+}
+
+.other-row.arriving.moving .other-letter {
+  visibility: hidden;
+}
+
+.arriving-letter {
+  position: fixed;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  pointer-events: none;
+}
+
 @keyframes other-arrive {
   from {
     opacity: 0;
@@ -558,28 +589,11 @@ body,
   animation: word-rise 0.9s ease-out forwards;
 }
 
-/* A hidden word typed in other columns slides into its own first, then rises. */
-.word-submitted.slid {
-  animation-delay: var(--slide-time);
-  animation-fill-mode: both;
-}
-
 .placed-word {
   display: flex;
   gap: calc(var(--tile) * 0.14);
   font-size: min(2rem, calc(var(--tile) * 0.85));
   letter-spacing: 0;
-}
-
-.placed-word.slides {
-  animation: word-slide var(--slide-time) ease-in-out both;
-}
-
-@keyframes word-slide {
-  from {
-    /* One column is a tile and the gap after it. */
-    translate: calc(var(--slide) * var(--tile) * 1.14) 0;
-  }
 }
 
 .placed-word > span {
@@ -1169,6 +1183,35 @@ body,
   border-color: var(--accent);
 }
 
+/* Stays at the bottom while the rest scrolls, so the open day's game is always a press away. */
+.history-footer {
+  position: sticky;
+  bottom: -20px;
+  z-index: 1;
+  margin: 18px -18px -20px;
+  padding: 12px 18px 16px;
+  background: inherit;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.play-day {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: color-mix(in srgb, var(--accent) 55%, var(--bg-2));
+  border: 1px solid color-mix(in srgb, var(--accent) 80%, white);
+  border-radius: 999px;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 40%, transparent);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
 /* In columns, numbered down each column and on into the next. */
 .guess-list {
   list-style: none;
@@ -1649,6 +1692,10 @@ body,
 
   .guess-list button:hover {
     background: rgba(255, 255, 255, 0.14);
+  }
+
+  .play-day:hover {
+    background: color-mix(in srgb, var(--accent) 75%, var(--bg-2));
   }
 
   .day-step:not(:disabled):hover,

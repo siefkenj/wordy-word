@@ -1,7 +1,7 @@
 import { useAppSelector } from '../store';
-import { isSpace } from '../store/wheelSlice';
+import { spelled } from '../store/wheelSlice';
 import { letterRegistry } from '../wheel/letterRegistry';
-import { SLIDE_MS, useSlide } from '../wheel/WordDisplay';
+import { useArrival } from './arrival';
 import { GRID_WIDTH } from './layout';
 import { OtherWords } from './OtherWords';
 import { BookIcon } from './BookIcon';
@@ -20,21 +20,29 @@ export function WordGrid({ onOpenWord }: { onOpenWord: (word: string) => void })
   const lastReveal = useAppSelector((s) => s.game.lastReveal);
   const theme = useAppSelector((s) => s.game.theme);
   // Leading spaces in the word being spelled: the columns before it are out of its reach.
-  const shift = useAppSelector((s) => s.wheel.selected.filter((i) => isSpace(s.wheel.letters, i)).length);
+  const shift = useAppSelector((s) => {
+    const typed = spelled(s.wheel.letters, s.wheel.selected);
+    return typed.length - typed.trimStart().length;
+  });
 
   const { rows } = useScore();
-  // A hidden word spelled in other columns slides into its own (under the grid) before it is revealed.
-  const slide = useSlide();
-  const accepted = useAppSelector((s) => s.wheel.lastSubmission?.verdict === 'ok');
-  const slid = slide !== 0 && accepted;
-  // Order within the latest reveal, so newly found letters pop in one after another.
-  const freshOrder = new Map(lastReveal?.cells.map(([r, c], i) => [`${r}:${c}`, i]) ?? []);
+  // A hidden word just sent fills its row once its letters have come down into it.
+  const { arrival } = useArrival();
+  // The row of the hidden word sent last, if it was one.
+  const sentRow = useAppSelector((s) => {
+    const sub = s.wheel.lastSubmission;
+    return sub?.verdict === 'ok' ? s.game.words.indexOf(sub.word.trimStart()) : -1;
+  });
+  // Order within the latest reveal, so newly found letters pop in one after another; those of the hidden
+  // word's own row all at once, as its letters land there together.
+  const freshOrder = new Map(lastReveal?.cells.map(([r, c], i) => [`${r}:${c}`, r === sentRow ? 0 : i]) ?? []);
 
   return (
     <div className="word-grid" aria-label="Hidden words">
       <OtherWords onOpenWord={onOpenWord} />
       {theme && <p className="puzzle-theme">{PUZZLE_THEME_NAMES[theme]}</p>}
-      <div className="grid-rows" ref={(el) => letterRegistry.setGrid(el)}>
+      {/* One lasting ref, so the grid stays registered through re-renders (OtherWords reads it as they happen). */}
+      <div className="grid-rows" ref={letterRegistry.setGrid}>
         {words.map((word, r) => {
           const solved = revealed[r].every((g) => g !== null);
           return (
@@ -56,9 +64,10 @@ export function WordGrid({ onOpenWord }: { onOpenWord: (word: string) => void })
                 const c = col - offsets[r];
                 const ch = word[c];
                 if (!ch) return <span key={`gap-${col}`} className="grid-tile gap" />;
-                const by = revealed[r][c];
+                const waiting = arrival?.row === r && freshOrder.has(`${r}:${c}`);
+                const by = waiting ? null : revealed[r][c];
                 const shown = by !== null;
-                const fresh = freshOrder.get(`${r}:${c}`);
+                const fresh = waiting ? undefined : freshOrder.get(`${r}:${c}`);
                 return (
                   <span
                     // Re-mount newly revealed tiles so their animation plays.
@@ -66,7 +75,7 @@ export function WordGrid({ onOpenWord }: { onOpenWord: (word: string) => void })
                     className={['grid-tile', shown && `shown ${guessFill(by)}`, fresh !== undefined && 'fresh', col < shift && 'out-of-reach']
                       .filter(Boolean)
                       .join(' ')}
-                    style={fresh !== undefined ? { animationDelay: `${(slid ? SLIDE_MS : 0) + fresh * 70}ms` } : undefined}
+                    style={fresh !== undefined ? { animationDelay: `${fresh * 70}ms` } : undefined}
                   >
                     {shown ? ch : ''}
                   </span>

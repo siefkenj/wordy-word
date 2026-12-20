@@ -75,7 +75,8 @@ function Play({
 
 /**
  * The words spelled on the open day, in order, each numbered in the colour it gave the grid; pressing one
- * opens its meanings. Other days, back to the first and up to today, open from here.
+ * opens its meanings. Other days, back to the first and up to today, open from here, and the button at the
+ * bottom goes to the open day's game.
  */
 export function History({ onClose, onOpenWord, covered }: { onClose: () => void; onOpenWord: (word: string) => void; covered: boolean }) {
   const dispatch = useAppDispatch();
@@ -184,6 +185,13 @@ export function History({ onClose, onOpenWord, covered }: { onClose: () => void;
             </div>
           </>
         )}
+
+        {/* The open day is already the one behind the dialog: this goes to it. */}
+        <footer className="history-footer">
+          <button type="button" className="play-day" onClick={onClose}>
+            {game.solved ? 'View' : 'Play'} {day === TODAY ? 'today' : shortDate(day)}
+          </button>
+        </footer>
       </section>
     </div>
   );
