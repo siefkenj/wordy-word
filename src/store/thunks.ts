@@ -11,7 +11,11 @@ import { cleared, isSpace, spelled, swipeCancelled, swipeEntered } from './wheel
 
 type AppThunk = ThunkAction<void, RootState, unknown, UnknownAction>;
 
-/** Check the connected letters as a word and submit them. */
+/**
+ * Check the connected letters as a word and submit them. If they are refused, the word without some of the
+ * letters the swipe only grazed (between the first and the last) is sent instead, if that one is accepted:
+ * with the fewest left out, the first found.
+ */
 export const submitWord = (): AppThunk => (dispatch, getState) => {
   const { wheel, game } = getState();
   if (!wheel.selected.length) return;
@@ -20,25 +24,31 @@ export const submitWord = (): AppThunk => (dispatch, getState) => {
     dispatch(cleared());
     return;
   }
-  const word = placeGuess(spelled(wheel.letters, wheel.selected), game.words, game.offsets);
-  dispatch(wordSubmitted({ word, indices: [...wheel.selected], verdict: judge(word, game.guesses) }));
+  const guess = (indices: number[]) => {
+    const word = placeGuess(spelled(wheel.letters, indices), game.words, game.offsets);
+    return { word, indices, verdict: judge(word, game.guesses) };
+  };
+  const connected = guess([...wheel.selected]);
+  const grazed = wheel.selected.slice(1, -1).filter((i) => wheel.grazed.includes(i));
+  // Every choice of grazed letters to leave out, fewest first.
+  const leftOut = Array.from({ length: 2 ** grazed.length }, (_, set) => grazed.filter((_, k) => set & (1 << k)))
+    .filter((out) => out.length > 0)
+    .sort((a, b) => a.length - b.length);
+  const without = connected.verdict === 'ok' ? undefined : leftOut.map((out) => guess(wheel.selected.filter((i) => !out.includes(i))));
+  dispatch(wordSubmitted(without?.find((g) => g.verdict === 'ok') ?? connected));
 };
 
 /**
- * The finger lifted over the wheel index `at` (null if over neither a letter nor a space key). Lifting off the
- * letters cancels the word; lifting on a letter the swipe hadn't caught yet adds it first. A single letter is
- * no word, so that cancels too.
+ * The finger lifted near the letters (LetterWheel cancels a swipe let go clearly away from them), over the
+ * wheel index `at` (null if over none). Lifting on a letter the swipe hadn't caught yet adds it first. A single
+ * letter is no word, so that cancels too.
  */
 export const swipeReleased =
   (at: number | null): AppThunk =>
   (dispatch, getState) => {
     const { input, letters } = getState().wheel;
     if (input !== 'swipe') return;
-    if (at === null || isSpace(letters, at)) {
-      dispatch(swipeCancelled());
-      return;
-    }
-    if (!getState().wheel.selected.includes(at)) dispatch(swipeEntered(at));
+    if (at !== null && !getState().wheel.selected.includes(at)) dispatch(swipeEntered({ index: at, depth: 0 }));
     const { selected } = getState().wheel;
     if (selected.filter((i) => !isSpace(letters, i)).length <= 1) dispatch(swipeCancelled());
     else dispatch(submitWord());

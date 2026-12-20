@@ -54,6 +54,12 @@ export const letterRegistry = {
     }
     return null;
   },
+
+  /** How far (x, y) is from the letter's middle, as a fraction of its radius. */
+  depth(index: number, x: number, y: number): number {
+    const c = this.circle(index);
+    return c ? Math.hypot(x - c.x, y - c.y) / c.r : Infinity;
+  },
 };
 
 /** Where the finger or mouse is while swiping, for the loose end of the cord. */

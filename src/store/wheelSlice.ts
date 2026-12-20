@@ -17,6 +17,13 @@ export const SPACE_COUNT = 3;
 export const spaceIndices = (letters: readonly string[]) => Array.from({ length: SPACE_COUNT }, (_, k) => letters.length + k);
 export const isSpace = (letters: readonly string[], index: number) => index >= letters.length;
 
+/**
+ * A swipe that never gets nearer a letter's middle than this (a fraction of its radius) only grazes it, as a
+ * curve between two letters does to the one between them. A grazed letter is left out if the word is refused
+ * with it, and grazing the letter before the last doesn't count as going back to it.
+ */
+export const GRAZE = 0.5;
+
 /** Spaces only lead the word, and the word with its spaces must fit the grid. */
 function canAdd(state: WheelState, index: number): boolean {
   if (state.selected.includes(index)) return false;
@@ -45,6 +52,8 @@ export interface WheelState {
   shuffleCount: number;
   /** Wheel indices connected so far, in order: any spaces first, then letters. */
   selected: number[];
+  /** Selected letters the swipe has only grazed so far (see GRAZE). */
+  grazed: number[];
   /** How the current word is being entered. */
   input: 'none' | 'swipe' | 'keyboard';
   /** Look of the cords, sparkles and colours. */
@@ -86,6 +95,7 @@ function initialState(): WheelState {
     order: letters.map((_, i) => i),
     shuffleCount: 0,
     selected: [],
+    grazed: [],
     input: 'none',
     theme: loadTheme(),
     lastSubmission: null,
@@ -99,21 +109,40 @@ const wheelSlice = createSlice({
   reducers: {
     swipeStarted(state, action: PayloadAction<number>) {
       state.selected = [action.payload];
+      state.grazed = [];
       state.input = 'swipe';
     },
-    /** The swipe passed over a letter: connect it, or undo the last one when backtracking. */
-    swipeEntered(state, action: PayloadAction<number>) {
+    /**
+     * The swipe is over a letter, `depth` from its middle (a fraction of its radius): connect it, or undo the
+     * last one when backtracking. Short of GRAZE the letter is only grazed: it is connected, but marked, and
+     * grazing the one before the last isn't backtracking. Going to a letter it had only grazed earlier
+     * connects it there instead.
+     */
+    swipeEntered(state, action: PayloadAction<{ index: number; depth: number }>) {
       if (state.input !== 'swipe') return;
+      const { index, depth } = action.payload;
       const sel = state.selected;
-      const at = sel.indexOf(action.payload);
+      const deep = depth <= GRAZE;
+      const at = sel.indexOf(index);
       if (at === -1) {
-        if (canAdd(state, action.payload)) sel.push(action.payload);
-      } else if (at === sel.length - 2) sel.pop();
+        if (!canAdd(state, index)) return;
+        sel.push(index);
+        if (!deep) state.grazed.push(index);
+      } else if (!deep) {
+        return;
+      } else if (at === sel.length - 2) {
+        const undone = sel.pop();
+        state.grazed = state.grazed.filter((i) => i !== undone);
+      } else if (state.grazed.includes(index)) {
+        state.grazed = state.grazed.filter((i) => i !== index);
+        if (at !== sel.length - 1) sel.push(...sel.splice(at, 1));
+      }
     },
     /** A swipe let go on a single letter: nothing to submit. */
     swipeCancelled(state) {
       if (state.input !== 'swipe') return;
       state.selected = [];
+      state.grazed = [];
       state.input = 'none';
     },
     letterTyped(state, action: PayloadAction<string>) {
@@ -171,6 +200,7 @@ const wheelSlice = createSlice({
       state.order = action.payload.letters.map((_, i) => i);
       state.shuffleCount = 0;
       state.selected = [];
+      state.grazed = [];
       state.input = 'none';
       state.lastSubmission = null;
     });
@@ -179,6 +209,7 @@ const wheelSlice = createSlice({
       state.lastSubmission = { id: (state.lastSubmission?.id ?? 0) + 1, word, indices, verdict };
       if (verdict !== 'ok') state.rejectCount++;
       state.selected = [];
+      state.grazed = [];
       state.input = 'none';
     });
   },

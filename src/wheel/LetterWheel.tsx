@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, type CSSProperties, type PointerEvent } from 'react';
 import { useAppDispatch, useAppSelector } from '../store';
 import { swipeReleased } from '../store/thunks';
-import { lettersShuffled, spaceIndices, swipeEntered, swipeStarted } from '../store/wheelSlice';
+import { isSpace, lettersShuffled, spaceIndices, swipeCancelled, swipeEntered, swipeStarted } from '../store/wheelSlice';
 import { letterRegistry, pointer } from './letterRegistry';
 
 /** A letter's width, as a share of the wheel's. */
@@ -36,6 +36,8 @@ export function wheelLayout(width: number, height: number, wide: boolean) {
 /** Pressing, or swiping into the first letter, counts on the whole bubble; passing over later ones needs to be nearer the middle. */
 const PRESS_REACH = 1.0;
 const PASS_REACH = 0.72;
+/** Letting go within this of a letter (as a share of its radius) sends the word, as when overshooting the last letter; further off, it is called off. */
+const RELEASE_REACH = 1.8;
 
 export function LetterWheel({ onSeeScore }: { onSeeScore: () => void }) {
   const dispatch = useAppDispatch();
@@ -55,8 +57,8 @@ export function LetterWheel({ onSeeScore }: { onSeeScore: () => void }) {
       if (pointerId.current === null) return;
       pointerId.current = null;
       pointer.active = false;
-      // Left the window mid-swipe: there is no letter to end on, so the word is cancelled.
-      if (started.current) dispatch(swipeReleased(null));
+      // Left the window mid-swipe: the word is cancelled.
+      if (started.current) dispatch(swipeCancelled());
       started.current = false;
     }
     window.addEventListener('blur', onBlur);
@@ -102,28 +104,34 @@ export function LetterWheel({ onSeeScore }: { onSeeScore: () => void }) {
         continue;
       }
       const idx = letterRegistry.hitTest(ev.clientX, ev.clientY, PASS_REACH);
-      if (idx !== null) dispatch(swipeEntered(idx));
+      if (idx !== null) dispatch(swipeEntered({ index: idx, depth: letterRegistry.depth(idx, ev.clientX, ev.clientY) }));
     }
     pointer.x = e.clientX;
     pointer.y = e.clientY;
   }
 
-  /** Lifted on a letter (anywhere on its bubble): submit; anywhere else: cancel. */
+  /** Lifted near a letter: submit; on a space key or clearly away from the letters: cancel. */
   function onPointerUp(e: PointerEvent<HTMLDivElement>) {
-    finish(e, letterRegistry.hitTest(e.clientX, e.clientY, PRESS_REACH));
+    if (!finish(e)) return;
+    const at = letterRegistry.hitTest(e.clientX, e.clientY, PRESS_REACH);
+    const near = letters.some((_, i) => letterRegistry.depth(i, e.clientX, e.clientY) <= RELEASE_REACH);
+    if (!near || (at !== null && isSpace(letters, at))) dispatch(swipeCancelled());
+    else dispatch(swipeReleased(at));
   }
 
   /** The browser or system took the gesture away (an edge swipe, palm rejection): cancel, never submit. */
   function onPointerCancel(e: PointerEvent<HTMLDivElement>) {
-    finish(e, null);
+    if (finish(e)) dispatch(swipeCancelled());
   }
 
-  function finish(e: PointerEvent<HTMLDivElement>, at: number | null) {
-    if (e.pointerId !== pointerId.current) return;
+  /** Ends this pointer's swipe; whether it had reached a letter. */
+  function finish(e: PointerEvent<HTMLDivElement>): boolean {
+    if (e.pointerId !== pointerId.current) return false;
     pointerId.current = null;
     pointer.active = false;
-    if (started.current) dispatch(swipeReleased(at));
+    const reached = started.current;
     started.current = false;
+    return reached;
   }
 
   // The wheel takes the room the rest of the page leaves it, with the space keys where they cost it least.
