@@ -158,10 +158,10 @@ export default function App() {
   } as CSSProperties;
 
   return (
-    <div className="app" style={themeVars}>
+    <div className={covered ? 'app covered' : 'app'} style={themeVars}>
       <ThemeBackdrop />
       <StarField />
-      <FxCanvas />
+      <FxCanvas paused={covered} />
       {/* Out of reach (no focus, no clicks) while a dialog is open over it. */}
       <header className="top-bar" inert={covered}>
         <div>

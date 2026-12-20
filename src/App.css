@@ -109,6 +109,12 @@ body,
   animation: twinkle ease-in-out infinite alternate;
 }
 
+/* A dialog is open over the page: everything behind it holds still (the effects canvas too, in FxCanvas).
+   Important, to win over each animation's own rule, however specific. */
+.app.covered :is(.starfield, .top-bar, .play-area) * {
+  animation-play-state: paused !important;
+}
+
 .star img {
   display: block;
   width: 100%;

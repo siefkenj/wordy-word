@@ -22,10 +22,17 @@ const SHOW_FPS = new URLSearchParams(window.location.search).has('fps');
  * Two canvases covering the wheel and a margin around it (not the whole
  * window; fewer pixels means more frames). The back one sits under the
  * letters and holds halos and cords; the front one sits over everything
- * and holds the flying sparkles.
+ * and holds the flying sparkles. While `paused` (a dialog is open over the page), they hold still.
  */
-export function FxCanvas() {
+export function FxCanvas({ paused }: { paused: boolean }) {
   const store = useAppStore();
+  const pausedRef = useRef(paused);
+  // Set by the effect below: starts the frame loop again.
+  const wakeRef = useRef(() => {});
+  useEffect(() => {
+    pausedRef.current = paused;
+    if (!paused) wakeRef.current();
+  }, [paused]);
   const backRef = useRef<HTMLCanvasElement>(null);
   const frontRef = useRef<HTMLCanvasElement>(null);
   const meterRef = useRef<HTMLDivElement>(null);
@@ -161,6 +168,11 @@ export function FxCanvas() {
     }
 
     function frame(now: number) {
+      // Hold the last frame until the dialog closes (wake() then starts again without a jump).
+      if (pausedRef.current) {
+        raf = 0;
+        return;
+      }
       raf = requestAnimationFrame(frame);
       governor.tick(now, now - lastFrame, busy);
       lastFrame = now;
@@ -231,6 +243,7 @@ export function FxCanvas() {
         }
       }
     }
+    wakeRef.current = wake;
     wake();
 
     return () => {
