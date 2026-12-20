@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { GRID_WIDTH } from '../game/layout';
 import { useAppSelector } from '../store';
 import { isSpace, spelled } from '../store/wheelSlice';
@@ -52,6 +52,10 @@ export function WordDisplay() {
   const lastReveal = useAppSelector((s) => s.game.lastReveal);
   const slide = useSlide();
   const displayRef = useRef<HTMLDivElement>(null);
+  // The sent word has had its turn once another is being spelled: if that one is called off, the line stays
+  // empty rather than showing the sent word (and its rise) again.
+  const [spent, setSpent] = useState<number | null>(null);
+  if (selected.length > 0 && lastSubmission && lastSubmission.id !== spent) setSpent(lastSubmission.id);
 
   useEffect(() => {
     if (rejectCount === 0) return;
@@ -78,7 +82,8 @@ export function WordDisplay() {
           <Columns word={spelled(letters, selected)} />
         </div>
       ) : (
-        lastSubmission && (
+        lastSubmission &&
+        lastSubmission.id !== spent && (
           <div
             key={lastSubmission.id}
             className={['word-submitted', !accepted && 'refused', slide && 'slid'].filter(Boolean).join(' ')}
