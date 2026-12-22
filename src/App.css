@@ -164,7 +164,7 @@ body,
   position: relative;
   z-index: 3;
   width: 100%;
-  max-width: 480px;
+  max-width: 500px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -332,8 +332,14 @@ body,
   bottom: 0;
   left: 50%;
   translate: -50% 0;
+  /* The newest three words, at the bottom; older ones are cut off above. Words that run past the grid's edge
+     show their letters out to the side. */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   max-height: calc(var(--other-line) * 3);
-  overflow: hidden;
+  overflow-x: visible;
+  overflow-y: clip;
   scrollbar-width: none;
   border-radius: 12px;
   transition: background 0.2s, box-shadow 0.2s;
@@ -345,9 +351,12 @@ body,
 
 /* Open, it reaches up the page (over the header if need be) and scrolls; the newest word stays put. */
 .other-words.open .other-scroll {
+  display: block;
+  overflow-x: hidden;
   bottom: calc(-1 * var(--other-pad));
   max-height: min(var(--room), var(--other-line) * 16 + 2 * var(--other-pad));
-  padding: var(--other-pad) 0;
+  /* Room at the sides for the first letter past the grid's edge. */
+  padding: var(--other-pad) calc(var(--tile) * 0.5);
   overflow-y: auto;
   overscroll-behavior: contain;
   background: color-mix(in srgb, var(--bg-2) 88%, black);
@@ -406,6 +415,24 @@ body,
     opacity: 0;
     filter: blur(3px);
   }
+}
+
+/* A guess in the grid's columns (GuessColumns); letters past the last column hang off the edge, fainter. */
+.guess-columns {
+  position: relative;
+  display: flex;
+  gap: calc(var(--tile) * 0.14);
+}
+
+.guess-columns .overhang {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(100% + var(--tile) * 0.14);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--tile) * 0.14);
+  opacity: 0.45;
 }
 
 /* The same columns as the grid's rows, book slots included. */
@@ -596,7 +623,7 @@ body,
   letter-spacing: 0;
 }
 
-.placed-word > span {
+.placed-letter {
   width: var(--tile);
   text-align: center;
 }
@@ -870,6 +897,24 @@ body,
   color: #fff;
 }
 
+.open-help {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.75);
+  background: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
 .open-settings[aria-expanded='true'] {
   rotate: 60deg;
 }
@@ -1024,7 +1069,8 @@ body,
 
 .history-backdrop:focus,
 .word-card-backdrop:focus,
-.score-backdrop:focus {
+.score-backdrop:focus,
+.how-backdrop:focus {
   outline: none;
 }
 
@@ -1041,7 +1087,8 @@ body,
 
 .history,
 .word-card,
-.score-card {
+.score-card,
+.how-to {
   animation: panel-in 0.15s ease-out;
 }
 
@@ -1286,7 +1333,8 @@ body,
 
 /* ---------- the score card ---------- */
 
-.score-backdrop {
+.score-backdrop,
+.how-backdrop {
   position: fixed;
   inset: 0;
   z-index: 10;
@@ -1297,7 +1345,8 @@ body,
   backdrop-filter: blur(4px);
 }
 
-.score-card {
+.score-card,
+.how-to {
   /* The grid inside takes its tile size from the card's width. */
   container-type: inline-size;
   width: min(360px, 100%);
@@ -1310,7 +1359,8 @@ body,
   box-shadow: 0 0 40px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
-.score-card header {
+.score-card header,
+.how-to header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1323,14 +1373,16 @@ body,
   background: inherit;
 }
 
-.score-card h2 {
+.score-card h2,
+.how-to h2 {
   margin: 0;
   font-size: 1.3rem;
   font-weight: 900;
   text-shadow: 0 0 10px var(--accent);
 }
 
-.score-card .close {
+.score-card .close,
+.how-to .close {
   display: grid;
   place-items: center;
   width: 32px;
@@ -1370,6 +1422,10 @@ body,
 
 .score-line.waiting {
   visibility: hidden;
+}
+
+.score-line + .score-line {
+  margin-top: 6px;
 }
 
 /* A small copy of the grid, in the card's width. */
@@ -1459,6 +1515,231 @@ body,
 }
 
 /* ---------- book buttons and the word card ---------- */
+
+/* ---------- how to play: a small game playing itself ---------- */
+
+.how-caption {
+  /* Room for three lines, so the board doesn't move as captions change. */
+  min-height: 3.9em;
+  margin: 8px 0 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-align: center;
+  animation: how-caption-in 0.35s ease-out;
+}
+
+@keyframes how-caption-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+.how-board {
+  --tile: min(30px, 100cqi / 8.4, 4.2vh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.how-status {
+  position: relative;
+  margin: 6px 0 8px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.how-fuel {
+  display: inline-block;
+  min-width: 1.4em;
+  font-size: 1.05rem;
+  letter-spacing: 0;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  animation: number-bump 0.25s ease-out;
+}
+
+/* The fuel a word took (or an unlocked row gave back), rising beside the count. */
+.how-change {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  font-size: 1rem;
+  letter-spacing: 0;
+  color: #ffb3c1;
+  animation: how-change 1.1s ease-out forwards;
+}
+
+.how-change.gain {
+  color: var(--accent);
+  text-shadow: 0 0 8px var(--accent);
+}
+
+@keyframes how-change {
+  0% {
+    opacity: 0;
+    translate: 0 4px;
+  }
+  15% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -12px;
+  }
+}
+
+.how-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(var(--tile) * 0.16);
+}
+
+.how-grid .row-mark {
+  animation: chip-in 0.3s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+.how-grid .grid-row.unlocking .grid-tile {
+  animation: row-unlock 0.6s ease-out;
+}
+
+/* The word being swiped, a row under the grid in the same columns. */
+.how-word {
+  margin-top: calc(var(--tile) * 0.2);
+  height: var(--tile);
+}
+
+.how-letter {
+  width: var(--tile);
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--tile) * 0.7);
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 0 8px var(--f1);
+}
+
+/* A hidden word's letter on its way from the word under the grid to its row: --dc columns and --dr rows away. */
+.how-fly {
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  display: grid;
+  place-items: center;
+  width: var(--tile);
+  height: var(--tile);
+  font-size: calc(var(--tile) * 0.7);
+  color: #fff;
+  text-shadow: 0 0 8px var(--f1);
+  animation: how-fly 0.45s cubic-bezier(0.5, 0, 0.6, 1) both;
+}
+
+.how-grid .grid-tile {
+  position: relative;
+}
+
+@keyframes how-fly {
+  from {
+    translate: calc(var(--dc) * var(--tile) * 1.14) calc(var(--dr) * var(--tile) * 1.16 + var(--tile) * 0.2);
+  }
+}
+
+.how-found {
+  height: 1.2em;
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* The wheel, with the space keys in a column on its left and as much room kept on its right. */
+.how-wheel {
+  --wheel-size: min(170px, 100cqi / 1.7, 25vh);
+  padding: 10px calc(var(--wheel-size) * 0.28) 6px;
+}
+
+.how-space {
+  position: absolute;
+  z-index: 3;
+  --space-key: calc(var(--wheel-size) * 0.18);
+  translate: -50% -50%;
+}
+
+.how-cord {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: visible;
+}
+
+.how-cord polyline {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px var(--accent));
+}
+
+/* The finger: a light touch mark, pressed in while it swipes. */
+.how-finger {
+  position: absolute;
+  z-index: 4;
+  width: calc(var(--wheel-size) * 0.13);
+  height: calc(var(--wheel-size) * 0.13);
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+  transition: scale 0.15s;
+}
+
+.how-finger.pressed {
+  scale: 0.8;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.how-steps {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 10px;
+}
+
+.how-steps button {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.how-steps button::before {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: auto;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transition: background 0.2s, scale 0.2s;
+}
+
+.how-steps button.current::before {
+  background: var(--accent);
+  box-shadow: 0 0 6px var(--accent);
+  scale: 1.3;
+}
 
 .book-slot {
   width: calc(var(--tile) * 0.8);
@@ -1654,7 +1935,8 @@ body,
     border-color: rgba(255, 255, 255, 0.5);
   }
 
-  .open-settings:hover {
+  .open-settings:hover,
+  .open-help:hover {
     color: #fff;
     background: rgba(255, 255, 255, 0.14);
   }
@@ -1671,7 +1953,8 @@ body,
 
   .history .close:hover,
   .word-card .close:hover,
-  .score-card .close:hover {
+  .score-card .close:hover,
+  .how-to .close:hover {
     opacity: 1;
     background: rgba(255, 255, 255, 0.14);
   }

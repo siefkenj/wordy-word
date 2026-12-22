@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { GRID_WIDTH } from '../game/layout';
+import { GuessColumns } from '../game/GuessColumns';
 import { useAppSelector } from '../store';
 import { spelled } from '../store/wheelSlice';
 
@@ -8,17 +8,6 @@ const REFUSAL: Record<string, string> = {
   unknown: 'Not in the word list',
   repeat: 'Already tried',
 };
-
-/** A word in the grid's columns, shifted by its leading spaces. */
-function Columns({ word }: { word: string }) {
-  return (
-    <span className="placed-word">
-      {Array.from({ length: GRID_WIDTH }, (_, col) => (
-        <span key={col}>{word[col] === ' ' ? '' : (word[col] ?? '')}</span>
-      ))}
-    </span>
-  );
-}
 
 /**
  * Under the grid: the word being spelled, in the columns it will be matched against; once sent, it floats away
@@ -58,14 +47,14 @@ export function WordDisplay() {
     <div className="word-display" ref={displayRef}>
       {selected.length > 0 ? (
         <div className="word-spelling">
-          <Columns word={spelled(letters, selected)} />
+          <GuessColumns word={spelled(letters, selected)} className="placed-word" letterClass="placed-letter" />
         </div>
       ) : (
         lastSubmission &&
         lastSubmission.id !== spent && (
           <div key={lastSubmission.id} className={accepted ? 'word-submitted' : 'word-submitted refused'}>
             {/* As typed: a hidden word is placed in its own columns only once it reaches the grid. */}
-            <Columns word={spelled(letters, lastSubmission.indices)} />
+            <GuessColumns word={spelled(letters, lastSubmission.indices)} className="placed-word" letterClass="placed-letter" />
             <small>{accepted ? (found ? `+${found}` : 'No matches') : REFUSAL[lastSubmission.verdict]}</small>
           </div>
         )

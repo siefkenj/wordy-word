@@ -216,7 +216,7 @@ export function LetterWheel({ onSeeScore }: { onSeeScore: () => void }) {
               e.currentTarget.blur();
             }}
           >
-            See score
+            See fuel
           </button>
         )}
       </div>

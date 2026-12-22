@@ -3,6 +3,7 @@ import { useAppSelector } from '../store';
 import { useDialog } from '../useDialog';
 import { guessFill } from './guessFill';
 import { GRID_WIDTH } from './layout';
+import { START_FUEL } from './score';
 import { useScore } from './useScore';
 
 /** Pauses (ms) before the first word, between words (at most; a long game goes faster), and around the unlocked rows. */
@@ -12,16 +13,16 @@ const ALL_WORDS = 4000;
 const UNLOCK_BEAT = 600;
 
 /**
- * How the score adds up, played out on a small copy of the grid: the words go in again one by one, each
- * shown under the grid in its columns as its letters light up, counting up; then each unlocked row gets its
- * ◆ and comes off the count; then the score. Pressing the card skips to the end.
+ * How the fuel adds up, played out on a small copy of the grid: the words go in again one by one, each
+ * shown under the grid in its columns as its letters light up, each taking 1 fuel; then each unlocked row gets
+ * its ◆ and gives 1 back; then the fuel left. Pressing the card skips to the end.
  */
 export function ScoreCard({ onClose }: { onClose: () => void }) {
   const guesses = useAppSelector((s) => s.game.guesses);
   const words = useAppSelector((s) => s.game.words);
   const offsets = useAppSelector((s) => s.game.offsets);
   const revealed = useAppSelector((s) => s.game.revealed);
-  const { score, rows, unlocks } = useScore();
+  const { fuel, rows, unlocks } = useScore();
   // The unlocked rows, in the order they were unlocked.
   const unlockOrder = unlocks.flat();
 
@@ -47,13 +48,13 @@ export function ScoreCard({ onClose }: { onClose: () => void }) {
   const wordsShown = Math.min(step, total);
   const unlockedShown = Math.max(0, Math.min(step - total, unlockOrder.length));
   const done = step >= end;
-  const running = wordsShown - unlockedShown;
+  const running = START_FUEL - wordsShown + unlockedShown;
   // The word going in now (none once they all have).
   const latest = step >= 1 && step <= total ? step - 1 : null;
 
   return (
     <div className="score-backdrop" {...backdrop}>
-      <section className="score-card" role="dialog" aria-modal="true" aria-label={`Score ${score}`} onClick={() => setStep(end)}>
+      <section className="score-card" role="dialog" aria-modal="true" aria-label={`Fuel ${fuel}`} onClick={() => setStep(end)}>
         <header>
           <h2>Solved</h2>
           <button type="button" className="close" aria-label="Close" title="Close" onClick={onClose}>
@@ -104,19 +105,23 @@ export function ScoreCard({ onClose }: { onClose: () => void }) {
         </div>
 
         <div className="score-line">
+          <span>Start</span>
+          <span className="score-count">{START_FUEL}</span>
+        </div>
+        <div className="score-line">
           <span>Words</span>
-          <span className="score-count">{wordsShown}</span>
+          <span className="score-count">{wordsShown ? `−${wordsShown}` : '0'}</span>
         </div>
         <div className={step > total ? 'score-line' : 'score-line waiting'}>
-          <span>Unlocked</span>
-          <span className="score-count">{unlockedShown ? `−${unlockedShown}` : '0'}</span>
+          <span>Bonus</span>
+          <span className="score-count">{unlockedShown ? `+${unlockedShown}` : '0'}</span>
         </div>
 
         <div className={done ? 'score-total done' : 'score-total'}>
-          <span>Score</span>
+          <span>Fuel</span>
           {/* Keyed by its value, so each change bumps it. */}
           <span key={done ? 'done' : running} className="score-number">
-            {done ? score : running}
+            {done ? fuel : running}
           </span>
         </div>
       </section>

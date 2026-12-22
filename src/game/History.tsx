@@ -19,7 +19,7 @@ function addDays(day: string, n: number): string {
 const shortDate = (day: string) =>
   new Date(+day.slice(0, 4), +day.slice(5, 7) - 1, +day.slice(8, 10)).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
-/** One play's score and its words in order, each numbered in the colour it gave the grid; pressing one opens its meanings. */
+/** One play's fuel and its words in order, each numbered in the colour it gave the grid; pressing one opens its meanings. */
 function Play({
   title,
   words,
@@ -35,14 +35,14 @@ function Play({
   solved: boolean;
   onOpenWord: (word: string) => void;
 }) {
-  const { unlocked, score, unlocks } = useMemo(() => scoreOf(words, revealed, guesses), [words, revealed, guesses]);
+  const { unlocked, fuel, unlocks } = useMemo(() => scoreOf(words, revealed, guesses), [words, revealed, guesses]);
   return (
     <section className="play">
       {title && <h3 className="play-title">{title}</h3>}
       {guesses.length > 0 && (
         <p className="day-score">
-          {solved ? `Score ${score}` : 'Not finished'}
-          {unlocked > 0 ? ` · ${guesses.length} words − ${unlocked} unlocked` : !solved && ` · ${guesses.length} ${guesses.length === 1 ? 'word' : 'words'}`}
+          {solved ? `Fuel ${fuel}` : 'Not finished'} · {guesses.length} {guesses.length === 1 ? 'word' : 'words'}
+          {unlocked > 0 && `, +${unlocked} bonus`}
         </p>
       )}
       {guesses.length ? (
@@ -56,7 +56,7 @@ function Play({
                   <span
                     className="unlocks"
                     role="img"
-                    title={`Unlocked ${unlocks[i].map((r) => words[r]).join(' and ')}`}
+                    title={`Unlocked ${unlocks[i].map((r) => words[r]).join(' and ')}: +${unlocks[i].length} fuel`}
                     aria-label={`Unlocked ${unlocks[i].map((r) => words[r]).join(' and ')}`}
                   >
                     ◆

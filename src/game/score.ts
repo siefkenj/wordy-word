@@ -1,17 +1,20 @@
 /**
- * Scoring: every word used counts 1, and every unlocked row takes 1 off. Lower is better. A row is unlocked when
- * its last letter is uncovered by some other word, so its own word was never needed; it stays unlocked if its
- * word is spelled afterwards (that can still uncover letters in other rows).
+ * Fuel: a game starts with START_FUEL, every word used costs 1, and every unlocked row gives 1 back. Higher is
+ * better. A row is unlocked when its last letter is uncovered by some other word, so its own word was never
+ * needed; it stays unlocked if its word is spelled afterwards (that can still uncover letters in other rows).
  */
 
 /** How each row was finished: by spelling its own word, by other words (unlocked), or not yet. */
 export type RowFinish = 'spelled' | 'unlocked' | null;
 
+/** The fuel a game starts with. */
+export const START_FUEL = 10;
+
 export interface Score {
   words: number;
   unlocked: number;
-  /** Words minus unlocked rows. */
-  score: number;
+  /** The fuel left: START_FUEL, less the words, plus the unlocked rows. */
+  fuel: number;
   rows: RowFinish[];
   /** For each guess, the rows it unlocked. */
   unlocks: number[][];
@@ -32,5 +35,5 @@ export function scoreOf(words: readonly string[], revealed: readonly (readonly (
     return 'unlocked';
   });
   const unlocked = rows.filter((f) => f === 'unlocked').length;
-  return { words: guesses.length, unlocked, score: guesses.length - unlocked, rows, unlocks };
+  return { words: guesses.length, unlocked, fuel: START_FUEL - guesses.length + unlocked, rows, unlocks };
 }

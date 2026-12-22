@@ -24,22 +24,16 @@ export const isSpace = (letters: readonly string[], index: number) => index >= l
  */
 export const GRAZE = 0.5;
 
-/** Spaces only lead the word, and the word must fit the grid (its spaces needn't: see spelled). */
+/** Spaces only lead the word, and the word must fit the grid; with its spaces it may run past the grid's edge. */
 function canAdd(state: WheelState, index: number): boolean {
   if (state.selected.includes(index)) return false;
   if (isSpace(state.letters, index)) return state.selected.every((i) => isSpace(state.letters, i));
   return state.selected.filter((i) => !isSpace(state.letters, i)).length < GRID_WIDTH;
 }
 
-/**
- * The guess as typed: a space for each leading space key, then the letters. A word too long to fit the grid
- * after its spaces keeps only the spaces that leave it room.
- */
-export function spelled(letters: readonly string[], selected: readonly number[]): string {
-  const word = selected.filter((i) => !isSpace(letters, i)).map((i) => letters[i]);
-  const spaces = Math.min(selected.length - word.length, GRID_WIDTH - word.length);
-  return ' '.repeat(spaces) + word.join('');
-}
+/** The guess as typed: a space for each leading space key, then the letters. */
+export const spelled = (letters: readonly string[], selected: readonly number[]) =>
+  selected.map((i) => (isSpace(letters, i) ? ' ' : letters[i])).join('');
 
 export interface Submission {
   id: number;

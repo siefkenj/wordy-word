@@ -3,6 +3,7 @@ import { useAppSelector } from '../store';
 import { letterRegistry } from '../wheel/letterRegistry';
 import { ARRIVE_MOVE_MS, useArrival } from './arrival';
 import { BookIcon } from './BookIcon';
+import { GuessColumns } from './GuessColumns';
 import { GRID_WIDTH } from './layout';
 
 /**
@@ -44,11 +45,11 @@ export function OtherWords({ onOpenWord }: { onOpenWord: (word: string) => void 
     if (!from || !to) return;
     const lead = arrival.typed.length - arrival.typed.trimStart().length;
     const flying: HTMLElement[] = [];
-    // A row's children are its book slot, then a tile (or letter) per column.
     for (let col = lead; col < arrival.typed.length; col++) {
-      const source = from.children[1 + col] as HTMLElement;
+      const source = from.querySelector<HTMLElement>(`[data-col="${col}"]`);
+      // A grid row's children are its book slot, then a tile per column.
       const target = to.children[1 + offsets[arrival.row] + col - lead] as HTMLElement | undefined;
-      if (!target) continue;
+      if (!source || !target) continue;
       const a = source.getBoundingClientRect();
       const b = target.getBoundingClientRect();
       const look = getComputedStyle(source);
@@ -122,39 +123,36 @@ export function OtherWords({ onOpenWord }: { onOpenWord: (word: string) => void 
           key={arrival ? `arriving-${arrival.id}` : settling ? `left-${left.id}` : (newest?.id ?? 0)}
           className={arrival || newest ? `other-list ${settling && !arrival ? 'settled' : 'pushed'}` : 'other-list'}
         >
-          {others.map(({ id, word }) => (
-            <div key={id} className="other-row" aria-label={word.trimStart()}>
-              <span className="book-slot" />
-              {Array.from({ length: GRID_WIDTH }, (_, col) => (
-                <span key={col} className="other-letter">
-                  {word[col] ?? ''}
-                </span>
-              ))}
-              <span className="book-slot">
-                <button
-                  type="button"
-                  className="book"
-                  aria-label={`Meanings of ${word.trimStart()}`}
-                  title={`Meanings of ${word.trimStart()}`}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onOpenWord(word.trimStart());
-                    e.currentTarget.blur();
-                  }}
-                >
-                  <BookIcon />
-                </button>
-              </span>
-            </div>
-          ))}
+          {others.map(({ id, word }) => {
+            const book = (
+              <button
+                type="button"
+                className="book"
+                aria-label={`Meanings of ${word.trimStart()}`}
+                title={`Meanings of ${word.trimStart()}`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onOpenWord(word.trimStart());
+                  e.currentTarget.blur();
+                }}
+              >
+                <BookIcon />
+              </button>
+            );
+            // A word running past the grid's edge has its book on the left, clear of the letters.
+            const overhangs = word.length > GRID_WIDTH;
+            return (
+              <div key={id} className="other-row" aria-label={word.trimStart()}>
+                <span className="book-slot">{overhangs && book}</span>
+                <GuessColumns word={word} className="other-columns" letterClass="other-letter" />
+                <span className="book-slot">{!overhangs && book}</span>
+              </div>
+            );
+          })}
           {arrival && (
             <div ref={arrivingRef} className={phase === 'move' ? 'other-row arriving moving' : 'other-row arriving'} aria-hidden="true">
               <span className="book-slot" />
-              {Array.from({ length: GRID_WIDTH }, (_, col) => (
-                <span key={col} className="other-letter">
-                  {arrival.typed[col]?.trim() ?? ''}
-                </span>
-              ))}
+              <GuessColumns word={arrival.typed} className="other-columns" letterClass="other-letter" />
               <span className="book-slot" />
             </div>
           )}

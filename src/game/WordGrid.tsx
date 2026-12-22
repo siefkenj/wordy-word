@@ -1,5 +1,5 @@
 import { useAppSelector } from '../store';
-import { spelled } from '../store/wheelSlice';
+import { isSpace } from '../store/wheelSlice';
 import { letterRegistry } from '../wheel/letterRegistry';
 import { useArrival } from './arrival';
 import { GRID_WIDTH } from './layout';
@@ -20,10 +20,7 @@ export function WordGrid({ onOpenWord }: { onOpenWord: (word: string) => void })
   const lastReveal = useAppSelector((s) => s.game.lastReveal);
   const theme = useAppSelector((s) => s.game.theme);
   // Leading spaces in the word being spelled: the columns before it are out of its reach.
-  const shift = useAppSelector((s) => {
-    const typed = spelled(s.wheel.letters, s.wheel.selected);
-    return typed.length - typed.trimStart().length;
-  });
+  const shift = useAppSelector((s) => s.wheel.selected.filter((i) => isSpace(s.wheel.letters, i)).length);
 
   const { rows } = useScore();
   // A hidden word just sent fills its row once its letters have come down into it.
@@ -50,7 +47,7 @@ export function WordGrid({ onOpenWord }: { onOpenWord: (word: string) => void })
               {/* How the row was finished; it also balances the book button on the right, keeping the columns centred. */}
               <span className="book-slot">
                 {rows[r] === 'unlocked' && (
-                  <span className="row-mark unlocked" role="img" title="Unlocked: found without spelling it" aria-label="Unlocked">
+                  <span className="row-mark unlocked" role="img" title="Unlocked: found without spelling it, +1 fuel" aria-label="Unlocked">
                     ◆
                   </span>
                 )}

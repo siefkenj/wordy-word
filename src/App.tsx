@@ -4,6 +4,7 @@ import { StarField } from './fx/StarField';
 import { ThemeBackdrop } from './fx/ThemeBackdrop';
 import { THEMES } from './fx/themes';
 import { History } from './game/History';
+import { HowToPlay } from './game/HowToPlay';
 import { prefetchMeanings } from './game/definitions';
 import { DIFFICULTIES, DIFFICULTY_NAMES, type Difficulty } from './game/difficulty';
 import { ScoreCard } from './game/ScoreCard';
@@ -133,7 +134,7 @@ export default function App() {
   const themeId = useAppSelector((s) => s.wheel.theme);
   const dayKey = useAppSelector((s) => s.wheel.dayKey);
   const solved = useAppSelector((s) => s.game.solved);
-  const { words, unlocked, score } = useScore();
+  const { words, unlocked, fuel } = useScore();
   const [historyOpen, setHistoryOpen] = useState(false);
   const closeHistory = useCallback(() => setHistoryOpen(false), []);
   // The completed word whose meanings are showing.
@@ -142,8 +143,10 @@ export default function App() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [scoreOpen, setScoreOpen] = useState(false);
   const closeScore = useCallback(() => setScoreOpen(false), []);
+  const [helpOpen, setHelpOpen] = useState(false);
+  const closeHelp = useCallback(() => setHelpOpen(false), []);
   // A dialog is open over the page.
-  const covered = historyOpen || cardWord !== null || scoreOpen;
+  const covered = historyOpen || cardWord !== null || scoreOpen || helpOpen;
   useKeyboardInput(!covered && !settingsOpen);
   usePrefetchMeanings();
 
@@ -171,23 +174,27 @@ export default function App() {
         </div>
         <div className="top-right">
           <p className={solved ? 'status solved' : 'status'}>
-            {solved ? (
-              <>
-                Score {score}
-                {unlocked > 0 && (
-                  <span className="score-detail">
-                    {words} words − {unlocked} unlocked
-                  </span>
-                )}
-              </>
-            ) : (
-              <>
-                {words} {words === 1 ? 'word' : 'words'} tried
-                {unlocked > 0 && <span className="score-detail">{unlocked} unlocked</span>}
-              </>
+            Fuel {fuel}
+            {words > 0 && (
+              <span className="score-detail">
+                {words} {words === 1 ? 'word' : 'words'}
+                {unlocked > 0 && `, +${unlocked} bonus`}
+              </span>
             )}
           </p>
           <div className="top-buttons">
+            <button
+              type="button"
+              className="open-help"
+              aria-label="How to play"
+              title="How to play"
+              onClick={(e) => {
+                setHelpOpen(true);
+                e.currentTarget.blur();
+              }}
+            >
+              ?
+            </button>
             <Settings open={settingsOpen} onToggle={setSettingsOpen} />
             {/* Start the level again: Restart while playing, Replay once solved. Either way the play so far stays in History. */}
             {words > 0 && (
@@ -225,6 +232,7 @@ export default function App() {
       </main>
       {historyOpen && <History onClose={closeHistory} onOpenWord={setCardWord} covered={cardWord !== null} />}
       {scoreOpen && <ScoreCard onClose={closeScore} />}
+      {helpOpen && <HowToPlay onClose={closeHelp} />}
       {cardWord && <WordCard key={cardWord} word={cardWord} onClose={closeCard} />}
     </div>
   );
