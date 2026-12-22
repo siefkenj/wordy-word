@@ -907,14 +907,23 @@ body,
   pointer-events: none;
 }
 
-/* Over the middle of the wheel once the game is won; it comes in after the win's burst. */
-.see-score {
+/* Over the middle of the wheel once the game is won, Launch | ?, as one pill; it comes in after the win's burst. */
+.launch-pad {
   position: absolute;
   z-index: 4;
   left: 50%;
   top: 50%;
   translate: -50% -50%;
-  padding: calc(var(--letter-size) * 0.16) calc(var(--letter-size) * 0.3);
+  display: flex;
+  border: 1px solid color-mix(in srgb, var(--accent) 80%, white);
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 60%, transparent);
+  animation: see-score-in 0.5s 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+.launch-pad button {
+  padding: calc(var(--letter-size) * 0.16) calc(var(--letter-size) * 0.26);
   font: inherit;
   font-size: max(0.85rem, calc(var(--letter-size) * 0.24));
   font-weight: 900;
@@ -922,12 +931,48 @@ body,
   white-space: nowrap;
   color: #fff;
   background: color-mix(in srgb, var(--accent) 55%, var(--bg-2));
-  border: 1px solid color-mix(in srgb, var(--accent) 80%, white);
-  border-radius: 999px;
-  box-shadow: 0 0 24px color-mix(in srgb, var(--accent) 60%, transparent);
+  border: 0;
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
   cursor: pointer;
-  animation: see-score-in 0.5s 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  transition: background 0.15s, opacity 0.15s;
+}
+
+.launch-pad .launch {
+  padding-left: calc(var(--letter-size) * 0.32);
+}
+
+.launch-pad .launch:disabled {
+  cursor: default;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.launch-pad .see-score {
+  padding-right: calc(var(--letter-size) * 0.3);
+  border-left: 1px solid color-mix(in srgb, var(--accent) 80%, white);
+}
+
+/* A big launch shakes the page. */
+.launch-shake .top-bar,
+.launch-shake .play-area {
+  animation: launch-shake 0.45s ease-out;
+}
+
+@keyframes launch-shake {
+  15% {
+    translate: -6px 3px;
+  }
+  30% {
+    translate: 5px -4px;
+  }
+  45% {
+    translate: -4px -2px;
+  }
+  60% {
+    translate: 3px 3px;
+  }
+  80% {
+    translate: -1px -1px;
+  }
 }
 
 @keyframes see-score-in {
@@ -2066,7 +2111,7 @@ body,
     background: rgba(255, 255, 255, 0.14);
   }
 
-  .see-score:hover {
+  .launch-pad button:not(:disabled):hover {
     background: color-mix(in srgb, var(--accent) 75%, var(--bg-2));
   }
 

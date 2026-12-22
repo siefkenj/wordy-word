@@ -40,9 +40,10 @@ export interface Theme {
 
 /**
  * Which cord is drawn: 'word' joins the letters being swiped; 'loop 0', 'loop 1' are the win screen's closed
- * loops, with no letters along them. A theme that keeps a cord's state between frames keeps it per track.
+ * loops, and 'launch <n>' a launched mascot's trail, with no letters along them. A theme that keeps a cord's
+ * state between frames keeps it per track.
  */
-export type CordTrack = 'word' | `loop ${number}`;
+export type CordTrack = 'word' | `loop ${number}` | `launch ${number}`;
 
 export interface GlowPass {
   width: number;

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useAppStore } from '../store';
 import { letterRegistry, pointer } from '../wheel/letterRegistry';
 import { ParticleSystem } from './particles';
+import { drawRacers, launchHooks, racing } from './launch';
 import { FrameGovernor } from './quality';
 import { sprite } from './sprites';
 import { THEMES } from './themes';
@@ -20,7 +21,7 @@ const SHOW_FPS = new URLSearchParams(window.location.search).has('fps');
 
 /**
  * Two canvases covering the wheel and a margin around it (not the whole
- * window; fewer pixels means more frames). The back one sits under the
+ * window; fewer pixels means more frames), and the whole window while a mascot is launched. The back one sits under the
  * letters and holds halos and cords; the front one sits over everything
  * and holds the flying sparkles. While `paused` (a dialog is open over the page), they hold still.
  */
@@ -60,6 +61,7 @@ export function FxCanvas({ paused }: { paused: boolean }) {
     let meterFrames = 0;
     let meterStart = lastFrame;
     let dirty = true;
+    let launching = false;
 
     function layout() {
       const wheel = letterRegistry.wheel()?.getBoundingClientRect();
@@ -77,6 +79,8 @@ export function FxCanvas({ paused }: { paused: boolean }) {
         right = Math.max(right, grid.right + GRID_REACH_PX);
         bottom = Math.max(bottom, grid.bottom + GRID_REACH_PX);
       }
+      // A launch crosses the whole screen.
+      if (launching) [left, top, right, bottom] = [0, 0, window.innerWidth, window.innerHeight];
       left = Math.max(0, Math.floor(left));
       top = Math.max(0, Math.floor(top));
       right = Math.min(window.innerWidth, Math.ceil(right));
@@ -113,6 +117,11 @@ export function FxCanvas({ paused }: { paused: boolean }) {
     }
     layout();
     window.addEventListener('resize', layout);
+    launchHooks.wake = () => {
+      launching = true;
+      layout();
+      wake();
+    };
     const wheelEl = letterRegistry.wheel();
     const observer = new ResizeObserver(layout);
     if (wheelEl) observer.observe(wheelEl);
@@ -186,7 +195,7 @@ export function FxCanvas({ paused }: { paused: boolean }) {
       const state = store.getState().wheel;
       const theme = THEMES[state.theme];
       const circles = state.selected.map((i) => letterRegistry.circle(i)).filter((c) => c !== null);
-      busy = circles.length > 0 || particles.count > 0 || solved;
+      busy = circles.length > 0 || particles.count > 0 || solved || launching;
       if (!busy && !dirty) {
         // Nothing on screen and nothing to draw: stop until woken.
         cancelAnimationFrame(raf);
@@ -231,6 +240,12 @@ export function FxCanvas({ paused }: { paused: boolean }) {
 
       particles.update(dt);
       particles.draw(front, t);
+      // Launched mascots: their trails behind, themselves in front of the sparkles. Once they've gone, back to
+      // the wheel and the grid.
+      if (launching && !drawRacers(back, front, particles, quality, now, dt)) {
+        launching = racing();
+        layout();
+      }
       dirty = busy;
 
       if (SHOW_FPS && meterRef.current) {
@@ -248,6 +263,7 @@ export function FxCanvas({ paused }: { paused: boolean }) {
 
     return () => {
       cancelAnimationFrame(raf);
+      launchHooks.wake = () => {};
       unsubscribe();
       observer.disconnect();
       window.removeEventListener('resize', layout);

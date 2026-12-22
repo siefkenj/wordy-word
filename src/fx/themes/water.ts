@@ -27,7 +27,7 @@ const BEAD_RATE = 0.012;
 const BEAD_START = 4.5;
 /** Stretch of river at each end hidden under a letter, px. */
 const UNDER_LETTER = 40;
-/** The win screen's loops are long: beads form on them at this share of the rate. */
+/** The win screen's loops are long (and a launch's trail quick): beads form on them at this share of the rate. */
 const LOOP_BEAD_SHARE = 0.35;
 
 interface Seg {
@@ -245,9 +245,10 @@ export const water: Theme = {
     // A long gap means this theme wasn't running (or nothing was drawn); start fresh.
     if (now - state.lastSim > 250) beads.length = 0;
     state.lastSim = now;
-    // A win-screen loop has no letters along it: beads form all along it, and creep on round it.
-    const loop = track !== 'word';
-    const under = loop ? 0 : UNDER_LETTER;
+    // A win-screen loop or a launch's trail has no letters along it: beads form all along it. Round a loop
+    // they creep on and on.
+    const loop = track.startsWith('loop');
+    const under = track === 'word' ? UNDER_LETTER : 0;
 
     const t = now / 1000;
     const segs = geometry(pts, t);
@@ -264,7 +265,7 @@ export const water: Theme = {
     segs.forEach((s, i) => {
       const visible = s.len - under * 2;
       if (visible <= 0) return;
-      for (let n = spawnCount(visible * dt * BEAD_RATE * (loop ? LOOP_BEAD_SHARE : 1) * ps.density); n > 0; n--) {
+      for (let n = spawnCount(visible * dt * BEAD_RATE * (track === 'word' ? 1 : LOOP_BEAD_SHARE) * ps.density); n > 0; n--) {
         beads.push(newBead(i, under + rand(0, visible * 0.8)));
       }
     });

@@ -1,4 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, type CSSProperties, type PointerEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
+import { launch } from '../fx/launch';
+import { useScore } from '../game/useScore';
 import { useAppDispatch, useAppSelector } from '../store';
 import { swipeReleased } from '../store/thunks';
 import { isSpace, lettersShuffled, spaceIndices, swipeCancelled, swipeEntered, swipeStarted } from '../store/wheelSlice';
@@ -47,6 +49,10 @@ export function LetterWheel({ onSeeScore }: { onSeeScore: () => void }) {
   const order = useAppSelector((s) => s.wheel.order);
   const selected = useAppSelector((s) => s.wheel.selected);
   const typing = useAppSelector((s) => s.wheel.input === 'keyboard' && s.wheel.selected.length > 0);
+  const theme = useAppSelector((s) => s.wheel.theme);
+  const { fuel } = useScore();
+  // The mascot in flight (Launch waits for it to land, so to speak, before it can go again).
+  const [flying, setFlying] = useState(false);
   const pointerId = useRef<number | null>(null);
   // Whether the swipe has reached its first letter yet.
   const started = useRef(false);
@@ -206,20 +212,37 @@ export function LetterWheel({ onSeeScore }: { onSeeScore: () => void }) {
         >
           ⟲
         </button>
-        {/* Over the middle of the wheel once the game is won (in place of the shuffle). */}
+        {/* Over the middle of the wheel once the game is won (in place of the shuffle): launch the mascot on the
+            fuel left, or see how the fuel adds up. */}
         {solved && (
-          <button
-            type="button"
-            className="see-score"
-            // Not the start of a swipe.
-            onPointerDown={(e) => e.stopPropagation()}
-            onClick={(e) => {
-              onSeeScore();
-              e.currentTarget.blur();
-            }}
-          >
-            See fuel
-          </button>
+          // Not the start of a swipe.
+          <div className="launch-pad" onPointerDown={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="launch"
+              disabled={flying}
+              onClick={(e) => {
+                const wheel = e.currentTarget.closest('.wheel')!.getBoundingClientRect();
+                setFlying(true);
+                void launch(theme, fuel, { x: wheel.left + wheel.width / 2, y: wheel.top + wheel.height / 2 }).then(() => setFlying(false));
+                e.currentTarget.blur();
+              }}
+            >
+              Launch
+            </button>
+            <button
+              type="button"
+              className="see-score"
+              aria-label="How the fuel adds up"
+              title="How the fuel adds up"
+              onClick={(e) => {
+                onSeeScore();
+                e.currentTarget.blur();
+              }}
+            >
+              ?
+            </button>
+          </div>
         )}
       </div>
     </div>
