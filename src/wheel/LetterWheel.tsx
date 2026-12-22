@@ -1,5 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import { launch } from '../fx/launch';
+import { competitorsFor } from '../game/competitors';
 import { useScore } from '../game/useScore';
 import { useAppDispatch, useAppSelector } from '../store';
 import { swipeReleased } from '../store/thunks';
@@ -51,7 +52,17 @@ export function LetterWheel({ onSeeScore }: { onSeeScore: () => void }) {
   const typing = useAppSelector((s) => s.wheel.input === 'keyboard' && s.wheel.selected.length > 0);
   const theme = useAppSelector((s) => s.wheel.theme);
   const { fuel } = useScore();
-  // The mascot in flight (Launch waits for it to land, so to speak, before it can go again).
+  const dayKey = useAppSelector((s) => s.game.dayKey);
+  const words = useAppSelector((s) => s.game.words);
+  const offsets = useAppSelector((s) => s.game.offsets);
+  // The board's six letters (the wheel's letters include the space keys).
+  const boardLetters = useAppSelector((s) => s.game.letters);
+  // The day's two computer players, who race the player's mascot (worked out once the game is won).
+  const competitors = useMemo(
+    () => (solved ? competitorsFor({ dayKey, letters: boardLetters, words, offsets }, theme) : []),
+    [solved, dayKey, boardLetters, words, offsets, theme],
+  );
+  // The mascot on its way up (Launch waits for it to reach its height before it can go again).
   const [flying, setFlying] = useState(false);
   const pointerId = useRef<number | null>(null);
   // Whether the swipe has reached its first letter yet.
@@ -222,9 +233,13 @@ export function LetterWheel({ onSeeScore }: { onSeeScore: () => void }) {
               className="launch"
               disabled={flying}
               onClick={(e) => {
-                const wheel = e.currentTarget.closest('.wheel')!.getBoundingClientRect();
                 setFlying(true);
-                void launch(theme, fuel, { x: wheel.left + wheel.width / 2, y: wheel.top + wheel.height / 2 }).then(() => setFlying(false));
+                const [left, right] = competitors;
+                void launch([
+                  { theme, fuel, lane: 0 },
+                  { ...left, lane: -1 },
+                  { ...right, lane: 1 },
+                ]).then(() => setFlying(false));
                 e.currentTarget.blur();
               }}
             >
@@ -240,7 +255,11 @@ export function LetterWheel({ onSeeScore }: { onSeeScore: () => void }) {
                 e.currentTarget.blur();
               }}
             >
-              ?
+              {/* A receipt: the fuel itemised. */}
+              <svg viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3.5 1.5h9v13l-1.5-1-1.5 1-1.5-1-1.5 1-1.5-1-1.5 1z" />
+                <path d="M6 5h4M6 7.75h4M6 10.5h2.5" />
+              </svg>
             </button>
           </div>
         )}

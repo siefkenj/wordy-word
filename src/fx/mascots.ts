@@ -18,38 +18,40 @@ export interface Mascot {
 const circle = (cx: number, cy: number, r: number) => `M${cx - r},${cy} a${r},${r} 0 1,0 ${2 * r},0 a${r},${r} 0 1,0 ${-2 * r},0 Z`;
 
 export const MASCOTS: Record<ThemeId, Mascot> = {
-  // A small dragon on the storm clouds: bat wing raised, horns, a spade on its tail.
+  // The little dragon on the storm cloud: a big head with horns, a bat wing raised, spikes down its back, its
+  // tail ending in a spade.
   lightning: {
     name: 'Dragon',
     color: '#b59cff',
     shapes: [
-      'M28,70 C28,52 52,48 62,58 C68,66 64,80 50,82 C40,84 28,80 28,70 Z',
-      'M56,60 C60,46 62,38 66,32 C70,26 80,24 86,28 L97,33 C96,37 90,39 84,40 C78,42 74,46 70,56 Z',
-      'M69,29 L62,13 L74,25 Z',
-      'M76,27 L77,11 L82,25 Z',
-      'M42,58 L22,14 L34,24 L38,10 L46,24 L54,16 L58,52 Z',
-      'M30,74 C18,82 8,76 8,66 L2,62 L10,58 L12,64 C14,70 22,72 30,68 Z',
-      'M40,78 L37,94 L46,94 L49,80 Z',
-      'M54,78 L57,94 L65,94 L61,76 Z',
+      'M50,50 L30,5 C27,13 21,16 14,13 C15,20 11,26 4,28 C10,33 12,40 8,46 C19,43 31,46 43,57 Z',
+      'M40,74 C30,81 18,85 10,79 C6,75 6,69 10,66 L3,61 L14,59 L15,66 C15,72 23,73 34,67 Z',
+      'M44,46 C48,40 60,40 66,46 C72,54 72,70 64,78 C56,84 44,82 38,74 C32,64 36,52 44,46 Z',
+      'M46,78 L44,92 C44,96 52,96 52,92 L54,80 Z',
+      'M58,78 L60,92 C60,96 68,96 68,92 L66,76 Z',
+      'M64,57 L76,60 L74,65 L62,63 Z',
+      'M54,31 C54,17 66,10 76,12 C84,13 88,18 90,24 C95,25 98,29 97,33 C96,37 91,38 86,38 C82,43 74,46 66,45 C58,44 54,39 54,31 Z',
+      'M61,16 C57,9 54,5 51,3 C58,4 65,8 68,13 Z',
+      'M72,12 C71,7 73,3 75,0 C78,4 78,9 77,13 Z',
+      'M54,36 L47,33 L53,42 Z',
+      'M46,45 L39,45 L44,51 Z',
     ],
-    eyes: [[82, 32, 2.6]],
+    eyes: [[79, 24, 3.2]],
   },
-  // The bunny cupid: long ears, a feathered wing, a bow and a heart-tipped arrow.
+  // The bunny: long ears, a round tail, sitting up.
   hearts: {
     name: 'Bunny',
     color: '#ffe3ee',
     shapes: [
-      circle(46, 64, 18),
-      circle(60, 42, 14),
-      'M51,32 C45,16 45,4 51,2 C57,4 58,18 58,30 Z',
-      'M62,30 C64,14 70,4 75,6 C79,10 73,22 67,32 Z',
-      'M34,54 C20,38 6,38 2,46 C9,48 5,54 13,57 C9,62 14,66 22,63 C20,70 29,71 35,64 Z',
-      'M30,78 C24,88 38,92 46,84 Z',
-      'M80,36 C97,50 97,74 80,88 L77,85 C91,72 91,52 77,39 Z',
-      'M56,61 L90,61 L90,64 L56,64 Z',
-      'M88,56 C88,52 93,52 94,56 C95,52 100,52 100,56 C100,60 94,64 94,66 C94,64 88,60 88,56 Z',
+      circle(46, 66, 19),
+      circle(26, 70, 7),
+      circle(62, 42, 14),
+      'M53,32 C47,16 47,4 53,2 C59,4 60,18 60,30 Z',
+      'M64,30 C66,14 72,4 77,6 C81,10 75,22 69,32 Z',
+      'M34,82 C28,92 44,94 52,86 Z',
+      'M58,58 C64,60 68,66 66,72 C62,72 58,68 56,64 Z',
     ],
-    eyes: [[64, 40, 2.4]],
+    eyes: [[67, 40, 2.4]],
   },
   // The fairy: flowing hair, a leaf skirt, two pairs of leaf wings, one arm reaching ahead.
   plant: {
@@ -69,16 +71,24 @@ export const MASCOTS: Record<ThemeId, Mascot> = {
     ],
     eyes: [[64, 21, 2]],
   },
-  // The fox in the tree: sitting, pointed ears, its bushy tail swept round behind.
+  // The fox in the forest, little and round: a big head with big ears, on all fours, its fluffy tail curling up
+  // behind (unlike the snow fox, who sits).
   animal: {
     name: 'Fox',
     color: '#ffa25e',
     shapes: [
-      'M40,88 C14,94 2,74 8,56 C12,44 24,42 28,52 C26,64 32,78 46,82 Z',
-      'M38,92 C30,70 34,48 50,42 C62,40 68,60 66,92 Z',
-      'M50,46 C46,32 54,24 60,24 L59,9 L69,21 C72,20 75,21 77,23 L87,12 L85,29 C89,33 94,36 97,39 C92,43 84,45 76,45 C70,49 58,51 50,46 Z',
+      'M36,58 C20,64 4,56 3,40 C2,28 12,22 18,28 C16,40 24,48 38,48 Z',
+      'M30,58 C30,48 40,44 54,45 C65,46 70,53 68,62 C66,70 57,73 47,73 C37,73 30,67 30,58 Z',
+      'M34,66 L33,81 C33,85 40,85 40,81 L41,68 Z',
+      'M44,69 L44,83 C44,87 51,87 51,83 L51,69 Z',
+      'M56,68 L57,83 C57,87 64,87 64,83 L63,67 Z',
+      circle(70, 38, 17),
+      'M58,30 C55,20 55,11 58,5 C64,9 69,16 71,23 Z',
+      'M73,22 C76,13 81,7 87,5 C88,12 87,20 84,27 Z',
+      'M82,38 C88,38 94,41 97,45 C94,50 87,51 81,50 Z',
+      'M56,44 L51,52 L60,49 Z',
     ],
-    eyes: [[76, 31, 2.4]],
+    eyes: [[76, 34, 3.6]],
   },
   // The crystal creature: a round rock with crystals growing from its top, big fists in front.
   mineral: {

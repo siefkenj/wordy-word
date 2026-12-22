@@ -26,6 +26,9 @@ export function FuelGauge() {
       </span>
       <span className="fuel-track">
         <span className="fuel-fill" />
+        <span className="fuel-word" aria-hidden="true">
+          FUEL
+        </span>
       </span>
     </div>
   );

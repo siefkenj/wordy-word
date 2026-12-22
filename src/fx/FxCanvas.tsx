@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useAppStore } from '../store';
 import { letterRegistry, pointer } from '../wheel/letterRegistry';
 import { ParticleSystem } from './particles';
-import { drawRacers, launchHooks, racing } from './launch';
+import { clearRacers, drawRacers, launchHooks, type Stage } from './launch';
 import { FrameGovernor } from './quality';
 import { sprite } from './sprites';
 import { THEMES } from './themes';
@@ -18,6 +18,30 @@ const GRID_REACH_PX = 110;
 const EDGE_FADE_PX = 70;
 
 const SHOW_FPS = new URLSearchParams(window.location.search).has('fps');
+
+/** A launch's fuel scale: its 0 this far above the wheel, its top this far below the header, px. */
+const SCALE_ZERO_GAP = 34;
+const SCALE_TOP_GAP = 36;
+/** The lanes are this share of the wheel's width apart (at most LANE_GAP px). */
+const LANE_SHARE = 0.3;
+const LANE_GAP = 110;
+/** The scale stands this far right of the grid and the wheel, but with room for its numbers on the screen, px. */
+const SCALE_GAP = 30;
+const SCALE_ROOM = 30;
+
+/** Where a launch happens: from the ground just above the wheel (the scale's 0), up a scale beside the grid and the wheel. */
+function launchStage(): Stage | null {
+  const wheel = letterRegistry.wheel()?.getBoundingClientRect();
+  if (!wheel) return null;
+  const grid = letterRegistry.grid()?.getBoundingClientRect();
+  return {
+    from: { x: wheel.left + wheel.width / 2, y: wheel.top - SCALE_ZERO_GAP },
+    zero: wheel.top - SCALE_ZERO_GAP,
+    top: (document.querySelector('.top-bar')?.getBoundingClientRect().bottom ?? 0) + SCALE_TOP_GAP,
+    scaleX: Math.min(window.innerWidth - SCALE_ROOM, Math.max(wheel.right, grid?.right ?? 0) + SCALE_GAP),
+    laneGap: Math.min(LANE_GAP, wheel.width * LANE_SHARE),
+  };
+}
 
 /**
  * Two canvases covering the wheel and a margin around it (not the whole
@@ -141,6 +165,11 @@ export function FxCanvas({ paused }: { paused: boolean }) {
       const nowSolved = store.getState().game.solved;
       if (nowSolved !== solved) {
         solved = nowSolved;
+        // Started again: the launched mascot comes down.
+        if (!solved) {
+          clearRacers();
+          launching = false;
+        }
         layout();
         // Only when a word just finished it, not when a game already won is opened (lastReveal is then empty).
         if (solved && store.getState().game.lastReveal) {
@@ -240,12 +269,9 @@ export function FxCanvas({ paused }: { paused: boolean }) {
 
       particles.update(dt);
       particles.draw(front, t);
-      // Launched mascots: their trails behind, themselves in front of the sparkles. Once they've gone, back to
-      // the wheel and the grid.
-      if (launching && !drawRacers(back, front, particles, quality, now, dt)) {
-        launching = racing();
-        layout();
-      }
+      // A launched mascot: its trail behind, itself and its scale in front of the sparkles.
+      const stage = launching ? launchStage() : null;
+      if (stage) drawRacers(back, front, particles, quality, stage, now, dt);
       dirty = busy;
 
       if (SHOW_FPS && meterRef.current) {
