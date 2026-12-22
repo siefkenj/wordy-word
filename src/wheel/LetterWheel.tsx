@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, type CSSProperties, type PointerEve
 import { useAppDispatch, useAppSelector } from '../store';
 import { swipeReleased } from '../store/thunks';
 import { isSpace, lettersShuffled, spaceIndices, swipeCancelled, swipeEntered, swipeStarted } from '../store/wheelSlice';
+import { FuelGauge } from './FuelGauge';
 import { letterRegistry, pointer } from './letterRegistry';
 
 /** A letter's width, as a share of the wheel's. */
@@ -68,8 +69,8 @@ export function LetterWheel({ onSeeScore }: { onSeeScore: () => void }) {
   function onPointerDown(e: PointerEvent<HTMLDivElement>) {
     // Only the main mouse button (touch and pen also report 0): a right-click's
     // release is swallowed by the context menu and would leave the swipe open.
-    // The shuffle button keeps its own click.
-    if (pointerId.current !== null || e.button !== 0 || (e.target as Element).closest('button')) return;
+    // The shuffle button keeps its own click. Once the game is won, no more words.
+    if (solved || pointerId.current !== null || e.button !== 0 || (e.target as Element).closest('button')) return;
     // No preventDefault here: it would stop the press from moving keyboard focus
     // into the page. Scrolling and text selection are already off in the CSS.
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -164,6 +165,7 @@ export function LetterWheel({ onSeeScore }: { onSeeScore: () => void }) {
       >
         <div className="wheel-disk" />
         <div className="space-keys">
+          <FuelGauge />
           {spaceIndices(letters).map((idx) => (
             <div
               key={idx}

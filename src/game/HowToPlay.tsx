@@ -42,21 +42,23 @@ function keyPoint(key: number) {
   return { x: 50 + Math.cos(angle) * 35, y: 50 + Math.sin(angle) * 35 };
 }
 
+/** Every timing below is this many times as long: the demo plays at 80% speed. */
+const PACE = 1.25;
 /** Timings, ms: the finger coming in, pressing the first key, going on to each next one, and staying on the last. */
-const REACH = 650;
-const PRESS = 200;
-const STEP = 380;
-const HOLD = 250;
+const REACH = 650 * PACE;
+const PRESS = 200 * PACE;
+const STEP = 380 * PACE;
+const HOLD = 250 * PACE;
 /** A hidden word sent waits under the grid this long, then its letters take FLY to move into its row. */
-const WAIT = 550;
-const FLY = 450;
+const WAIT = 550 * PACE;
+const FLY = 450 * PACE;
 /** Time to take in what the word did before the next one. */
-const READ = 2600;
-const LIFT = 300;
+const READ = 2600 * PACE;
+const LIFT = 300 * PACE;
 /** How long a change in fuel shows beside it. */
-const CHANGE = 1100;
+const CHANGE = 1100 * PACE;
 /** How long after its letters an unlocked row lights up and gives its fuel back. */
-const BONUS = 600;
+const BONUS = 600 * PACE;
 
 const TIMES = SCENES.map(({ typed }, i) => {
   const lift = REACH + PRESS + STEP * (KEYS[i].length - 1) + HOLD;
@@ -98,8 +100,9 @@ const revealedBy = (count: number) => BY_GUESS.map((row) => row.map((g) => (g !=
 const endOf = (scene: number) => ({ scene, t: TIMES[scene].end - 1 });
 
 /**
- * How to play, shown by a small game playing itself. The dots go to each scene. With reduced motion it doesn't
- * play: each scene shows as it ends, and the dots go from one to the next.
+ * How to play, shown by a small game playing itself. The dots, and the left and right arrow keys, go to each
+ * scene. With reduced motion it doesn't play: each scene shows as it ends, and the dots and arrows go from one
+ * to the next.
  */
 export function HowToPlay({ onClose }: { onClose: () => void }) {
   const still = useRef(window.matchMedia('(prefers-reduced-motion: reduce)').matches).current;
@@ -123,9 +126,21 @@ export function HowToPlay({ onClose }: { onClose: () => void }) {
     return () => cancelAnimationFrame(frame);
   }, [still]);
 
+  // Starts scene i from its beginning (or, with reduced motion, shows its end).
+  const goTo = (i: number) => {
+    origin.current = { scene: i, at: performance.now() };
+    if (still) setClock(endOf(i));
+  };
+  const goToRef = useRef(goTo);
+  goToRef.current = goTo;
+
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') onClose();
+      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      goToRef.current((origin.current.scene + step + SCENES.length) % SCENES.length);
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -147,8 +162,8 @@ export function HowToPlay({ onClose }: { onClose: () => void }) {
 
   const done = scene + (revealed ? 1 : 0);
   const grid = revealedBy(done);
-  const { rows, unlocks, unlocked } = scoreOf(WORDS, grid, PLACED.slice(0, done));
-  // Rows this word unlocks get their ◆ and light up a moment after its letters, and give their fuel back then.
+  const { unlocks, unlocked } = scoreOf(WORDS, grid, PLACED.slice(0, done));
+  // Rows this word unlocks show "+1 fuel" and light up a moment after its letters, and give their fuel back then.
   const unlocking = unlocks[scene] ?? [];
   const bonus = t >= time.reveal + BONUS;
   const fuel = START_FUEL - (scene + (sent ? 1 : 0)) + unlocked - (bonus ? 0 : unlocking.length);
@@ -160,13 +175,36 @@ export function HowToPlay({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="how-backdrop" {...backdrop}>
-      <section className="how-to" role="dialog" aria-modal="true" aria-label="How to play">
+      <section
+        className="how-to"
+        role="dialog"
+        aria-modal="true"
+        aria-label="How to play"
+        // The letters' flight and the fuel change's rise, timed with the scene.
+        style={{ '--fly': `${FLY}ms`, '--change': `${CHANGE}ms` } as CSSProperties}
+      >
         <header>
           <h2>How to play</h2>
           <button type="button" className="close" aria-label="Close" title="Close" onClick={onClose}>
             ✕
           </button>
         </header>
+
+        <div className="how-steps">
+          {SCENES.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              className={i === scene ? 'current' : ''}
+              aria-label={`Step ${i + 1}`}
+              aria-current={i === scene ? 'step' : undefined}
+              onClick={(e) => {
+                goTo(i);
+                e.currentTarget.blur();
+              }}
+            />
+          ))}
+        </div>
 
         {/* Read out as it changes; the text inside is keyed by scene, so each caption comes in. */}
         <p className="how-caption" aria-live="polite">
@@ -187,14 +225,9 @@ export function HowToPlay({ onClose }: { onClose: () => void }) {
             {WORDS.map((word, r) => {
               const solved = grid[r].every((g) => g !== null);
               const lighting = bonus && unlocking.includes(r);
-              const mark = lighting || !unlocking.includes(r) ? rows[r] : null;
               return (
                 <div key={r} className={['grid-row', solved && 'solved', lighting && 'unlocking'].filter(Boolean).join(' ')}>
-                  <span className="book-slot">
-                    {mark && (
-                      <span className={mark === 'unlocked' ? 'row-mark unlocked' : 'row-mark'}>{mark === 'unlocked' ? '◆' : '○'}</span>
-                    )}
-                  </span>
+                  <span className="book-slot">{lighting && <span className="fuel-gain">+1 fuel</span>}</span>
                   {Array.from({ length: GRID_WIDTH }, (_, col) => {
                     const c = col - OFFSETS[r];
                     if (!word[c]) return <span key={col} className="grid-tile gap" />;
@@ -276,23 +309,6 @@ export function HowToPlay({ onClose }: { onClose: () => void }) {
               />
             </div>
           </div>
-        </div>
-
-        <div className="how-steps">
-          {SCENES.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              className={i === scene ? 'current' : ''}
-              aria-label={`Step ${i + 1}`}
-              aria-current={i === scene ? 'step' : undefined}
-              onClick={(e) => {
-                origin.current = { scene: i, at: performance.now() };
-                if (still) setClock(endOf(i));
-                e.currentTarget.blur();
-              }}
-            />
-          ))}
         </div>
       </section>
     </div>

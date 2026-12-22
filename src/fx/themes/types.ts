@@ -29,14 +29,20 @@ export interface Theme {
   palette: Palette;
   /**
    * Draw the cord through `pts`. When `looseEnd` is true the last point is
-   * the finger/mouse rather than a letter.
+   * the finger/mouse rather than a letter. `track` says which cord it is (see CordTrack).
    */
-  drawCords(ctx: CanvasRenderingContext2D, pts: Pt[], t: number, looseEnd: boolean, q: FxQuality): void;
+  drawCords(ctx: CanvasRenderingContext2D, pts: Pt[], t: number, looseEnd: boolean, q: FxQuality, track: CordTrack): void;
   /** Ambient particles shed along the cord, called every frame. Scale counts by ps.density. */
-  emitAlong(ps: ParticleSystem, pts: Pt[], dt: number): void;
+  emitAlong(ps: ParticleSystem, pts: Pt[], dt: number, track: CordTrack): void;
   /** One-off burst, e.g. when a letter is connected (strength ~0.6) or a word submitted (~1.2). */
   burst(ps: ParticleSystem, at: Pt, strength: number): void;
 }
+
+/**
+ * Which cord is drawn: 'word' joins the letters being swiped; 'loop 0', 'loop 1' are the win screen's closed
+ * loops, with no letters along them. A theme that keeps a cord's state between frames keeps it per track.
+ */
+export type CordTrack = 'word' | `loop ${number}`;
 
 export interface GlowPass {
   width: number;

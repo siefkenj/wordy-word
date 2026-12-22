@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useAppSelector } from '../store';
 import { spelled } from '../store/wheelSlice';
+import { rowFilled } from './rules';
 
 // A hidden word, once sent, first joins the other words above the grid in the columns it was typed in, then
 // its letters move down into its own row: whatever spaces were typed, a hidden word goes to its own columns.
@@ -26,11 +27,13 @@ export function useArrival(): { arrival: Arrival | null; phase: ArrivalPhase } {
   const sub = useAppSelector((s) => s.wheel.lastSubmission);
   const letters = useAppSelector((s) => s.wheel.letters);
   const words = useAppSelector((s) => s.game.words);
+  const offsets = useAppSelector((s) => s.game.offsets);
   const arrival = useMemo(() => {
     if (!sub || sub.verdict !== 'ok') return null;
-    const row = words.indexOf(sub.word.trimStart());
+    // Only a word going into its own row (not a hidden word sent again, with other spaces).
+    const row = rowFilled(sub.word, words, offsets);
     return row === -1 ? null : { id: sub.id, typed: spelled(letters, sub.indices), row };
-  }, [sub, letters, words]);
+  }, [sub, letters, words, offsets]);
 
   // One already there when the page (or this part of it) appears has arrived.
   const [state, setState] = useState<{ id: number | null; phase: ArrivalPhase }>(() => ({ id: arrival?.id ?? null, phase: 'done' }));

@@ -1,7 +1,7 @@
 import type { ParticleSystem } from '../particles';
 import { rgba, sprite } from '../sprites';
 import { ribbonTheme } from './ribbonTheme';
-import { forEachSegment, pick, radial, rand, spawnCount, strokeGlow, type GlowPass, type Pt, type Theme } from './types';
+import { forEachSegment, pick, radial, rand, spawnCount, strokeGlow, type CordTrack, type GlowPass, type Pt, type Theme } from './types';
 
 const SEA = '#4fd2ff';
 const FOAM = '#a6f0ff';
@@ -27,6 +27,8 @@ const BEAD_RATE = 0.012;
 const BEAD_START = 4.5;
 /** Stretch of river at each end hidden under a letter, px. */
 const UNDER_LETTER = 40;
+/** The win screen's loops are long: beads form on them at this share of the rate. */
+const LOOP_BEAD_SHARE = 0.35;
 
 interface Seg {
   len: number;
@@ -118,8 +120,13 @@ function place(b: Bead, s: Seg, t: number) {
   b.y = y + ny * W * 0.45 + b.h * 0.285 - 1.5;
 }
 
-const beads: Bead[] = [];
-let lastSim = 0;
+/** Each cord's beads (the swiped word's and each win-screen loop's), and when they were last moved. */
+const tracks = new Map<CordTrack, { beads: Bead[]; lastSim: number }>();
+function trackOf(track: CordTrack) {
+  let state = tracks.get(track);
+  if (!state) tracks.set(track, (state = { beads: [], lastSim: 0 }));
+  return state;
+}
 
 function newBead(seg: number, d: number, size = BEAD_START): Bead {
   return { seg, d, size, max: rand(18, 26), grow: rand(5, 9), phase: rand(0, 6), x: 0, y: 0, h: size };
@@ -156,7 +163,7 @@ const base = ribbonTheme({
 export const water: Theme = {
   ...base,
 
-  drawCords(ctx, pts, t, looseEnd, q) {
+  drawCords(ctx, pts, t, looseEnd, q, track) {
     const segs = geometry(pts, t);
     // The whole river in one go, each pass a single stroke: drawn stretch by stretch, the win screen's long
     // loops (some fifty stretches) took hundreds of strokes a frame, more than a phone can keep up with.
@@ -209,7 +216,7 @@ export const water: Theme = {
     ctx.setLineDash([]);
 
     // Beads hanging under the river: soft glow, then the drop.
-    const live = beads.filter((b) => b.seg < segs.length);
+    const live = trackOf(track).beads.filter((b) => b.seg < segs.length);
     for (const b of live) place(b, segs[b.seg], t);
     ctx.globalCompositeOperation = 'lighter';
     ctx.globalAlpha = 0.6;
@@ -230,12 +237,17 @@ export const water: Theme = {
     ctx.globalCompositeOperation = 'source-over';
   },
 
-  emitAlong(ps, pts, dt) {
-    base.emitAlong(ps, pts, dt);
+  emitAlong(ps, pts, dt, track) {
+    base.emitAlong(ps, pts, dt, track);
+    const state = trackOf(track);
+    const { beads } = state;
     const now = performance.now();
     // A long gap means this theme wasn't running (or nothing was drawn); start fresh.
-    if (now - lastSim > 250) beads.length = 0;
-    lastSim = now;
+    if (now - state.lastSim > 250) beads.length = 0;
+    state.lastSim = now;
+    // A win-screen loop has no letters along it: beads form all along it, and creep on round it.
+    const loop = track !== 'word';
+    const under = loop ? 0 : UNDER_LETTER;
 
     const t = now / 1000;
     const segs = geometry(pts, t);
@@ -250,10 +262,10 @@ export const water: Theme = {
 
     // New beads form on the visible stretch of each river.
     segs.forEach((s, i) => {
-      const visible = s.len - UNDER_LETTER * 2;
+      const visible = s.len - under * 2;
       if (visible <= 0) return;
-      for (let n = spawnCount(visible * dt * BEAD_RATE * ps.density); n > 0; n--) {
-        beads.push(newBead(i, UNDER_LETTER + rand(0, visible * 0.8)));
+      for (let n = spawnCount(visible * dt * BEAD_RATE * (loop ? LOOP_BEAD_SHARE : 1) * ps.density); n > 0; n--) {
+        beads.push(newBead(i, under + rand(0, visible * 0.8)));
       }
     });
 
@@ -262,6 +274,11 @@ export const water: Theme = {
       // Fed by the flow they swell, and the heavier they get the less they creep.
       b.d += Math.max(3, BEAD_CREEP + BEAD_DOWNHILL * s.slope) * (1 - 0.7 * (b.size / b.max)) * dt;
       b.size += b.grow * dt;
+      // Round a loop, on into the next stretch.
+      if (loop && b.d > s.len) {
+        b.d -= s.len;
+        b.seg = (b.seg + 1) % segs.length;
+      }
     }
 
     // Beads that touch merge, keeping the total amount of water (area).
@@ -280,7 +297,7 @@ export const water: Theme = {
     for (let i = beads.length - 1; i >= 0; i--) {
       const b = beads[i];
       const s = segs[b.seg];
-      if (b.d > s.len - UNDER_LETTER) {
+      if (b.d > s.len - under) {
         // Crept under the next letter.
         beads.splice(i, 1);
       } else if (b.size >= b.max) {

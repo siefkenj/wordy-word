@@ -210,10 +210,10 @@ export function FxCanvas({ paused }: { paused: boolean }) {
 
       // Won: the theme's cord runs round the wheel and the grid.
       if (solved) {
-        for (const loop of victoryLoops()) {
-          theme.drawCords(back, loop, t, false, quality);
-          theme.emitAlong(particles, loop, dt);
-        }
+        victoryLoops().forEach((loop, i) => {
+          theme.drawCords(back, loop, t, false, quality, `loop ${i}`);
+          theme.emitAlong(particles, loop, dt, `loop ${i}`);
+        });
       }
 
       // Cords, with a loose end following the finger while swiping.
@@ -226,8 +226,8 @@ export function FxCanvas({ paused }: { paused: boolean }) {
           looseEnd = true;
         }
       }
-      theme.drawCords(back, pts, t, looseEnd, quality);
-      theme.emitAlong(particles, pts, dt);
+      theme.drawCords(back, pts, t, looseEnd, quality, 'word');
+      theme.emitAlong(particles, pts, dt, 'word');
 
       particles.update(dt);
       particles.draw(front, t);

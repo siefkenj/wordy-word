@@ -4,9 +4,9 @@ import { letterRegistry } from '../wheel/letterRegistry';
 import { useArrival } from './arrival';
 import { GRID_WIDTH } from './layout';
 import { OtherWords } from './OtherWords';
+import { rowFilled } from './rules';
 import { BookIcon } from './BookIcon';
 import { guessFill } from './guessFill';
-import { PUZZLE_THEME_NAMES } from './themes';
 import { useScore } from './useScore';
 
 /**
@@ -18,42 +18,40 @@ export function WordGrid({ onOpenWord }: { onOpenWord: (word: string) => void })
   const offsets = useAppSelector((s) => s.game.offsets);
   const revealed = useAppSelector((s) => s.game.revealed);
   const lastReveal = useAppSelector((s) => s.game.lastReveal);
-  const theme = useAppSelector((s) => s.game.theme);
   // Leading spaces in the word being spelled: the columns before it are out of its reach.
   const shift = useAppSelector((s) => s.wheel.selected.filter((i) => isSpace(s.wheel.letters, i)).length);
 
-  const { rows } = useScore();
+  const guesses = useAppSelector((s) => s.game.guesses);
+  const { unlocks } = useScore();
   // A hidden word just sent fills its row once its letters have come down into it.
   const { arrival } = useArrival();
-  // The row of the hidden word sent last, if it was one.
+  // The row the word sent last went into, if it was a hidden word going into its row.
   const sentRow = useAppSelector((s) => {
     const sub = s.wheel.lastSubmission;
-    return sub?.verdict === 'ok' ? s.game.words.indexOf(sub.word.trimStart()) : -1;
+    return sub?.verdict === 'ok' ? rowFilled(sub.word, s.game.words, s.game.offsets) : -1;
   });
   // Order within the latest reveal, so newly found letters pop in one after another; those of the hidden
   // word's own row all at once, as its letters land there together.
   const freshOrder = new Map(lastReveal?.cells.map(([r, c], i) => [`${r}:${c}`, r === sentRow ? 0 : i]) ?? []);
+  // Rows the last word unlocked: each shows the fuel it gave back, once its letters are in.
+  const gained = lastReveal ? (unlocks[guesses.length - 1] ?? []) : [];
+  const gainDelay = (r: number) =>
+    Math.max(0, ...lastReveal!.cells.filter(([row]) => row === r).map(([, c]) => freshOrder.get(`${r}:${c}`)!)) * 70 + 450;
 
   return (
     <div className="word-grid" aria-label="Hidden words">
       <OtherWords onOpenWord={onOpenWord} />
-      {theme && <p className="puzzle-theme">{PUZZLE_THEME_NAMES[theme]}</p>}
       {/* One lasting ref, so the grid stays registered through re-renders (OtherWords reads it as they happen). */}
       <div className="grid-rows" ref={letterRegistry.setGrid}>
         {words.map((word, r) => {
           const solved = revealed[r].every((g) => g !== null);
           return (
             <div key={r} className={solved ? 'grid-row solved' : 'grid-row'} aria-label={solved ? word : `${word.length} letters`}>
-              {/* How the row was finished; it also balances the book button on the right, keeping the columns centred. */}
+              {/* Balances the book button on the right, keeping the columns centred; a row just unlocked shows its fuel here. */}
               <span className="book-slot">
-                {rows[r] === 'unlocked' && (
-                  <span className="row-mark unlocked" role="img" title="Unlocked: found without spelling it, +1 fuel" aria-label="Unlocked">
-                    ◆
-                  </span>
-                )}
-                {rows[r] === 'spelled' && (
-                  <span className="row-mark" role="img" title="Spelled" aria-label="Spelled">
-                    ○
+                {gained.includes(r) && (
+                  <span key={lastReveal!.id} className="fuel-gain" aria-hidden="true" style={{ animationDelay: `${gainDelay(r)}ms` }}>
+                    +1 fuel
                   </span>
                 )}
               </span>

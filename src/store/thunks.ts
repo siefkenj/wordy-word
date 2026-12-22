@@ -18,14 +18,15 @@ type AppThunk = ThunkAction<void, RootState, unknown, UnknownAction>;
  */
 export const submitWord = (): AppThunk => (dispatch, getState) => {
   const { wheel, game } = getState();
-  if (!wheel.selected.length) return;
+  // Once the game is won, no more words.
+  if (!wheel.selected.length || game.solved) return;
   // Only spaces: nothing to check.
   if (wheel.selected.every((i) => isSpace(wheel.letters, i))) {
     dispatch(cleared());
     return;
   }
   const guess = (indices: number[]) => {
-    const word = placeGuess(spelled(wheel.letters, indices), game.words, game.offsets);
+    const word = placeGuess(spelled(wheel.letters, indices), game.words, game.offsets, game.guesses);
     return { word, indices, verdict: judge(word, game.guesses) };
   };
   const connected = guess([...wheel.selected]);

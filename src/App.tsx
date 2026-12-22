@@ -148,7 +148,8 @@ export default function App() {
   const closeHelp = useCallback(() => setHelpOpen(false), []);
   // A dialog is open over the page.
   const covered = historyOpen || cardWord !== null || scoreOpen || helpOpen;
-  useKeyboardInput(!covered && !settingsOpen);
+  // Once won, no more words.
+  useKeyboardInput(!covered && !settingsOpen && !solved);
   usePrefetchMeanings();
 
   const { palette } = THEMES[themeId];

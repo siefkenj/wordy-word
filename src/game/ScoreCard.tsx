@@ -15,14 +15,14 @@ const UNLOCK_BEAT = 600;
 /**
  * How the fuel adds up, played out on a small copy of the grid: the words go in again one by one, each
  * shown under the grid in its columns as its letters light up, each taking 1 fuel; then each unlocked row gets
- * its ◆ and gives 1 back; then the fuel left. Pressing the card skips to the end.
+ * "+1 fuel" and gives 1 back; then the fuel left. Pressing the card skips to the end.
  */
 export function ScoreCard({ onClose }: { onClose: () => void }) {
   const guesses = useAppSelector((s) => s.game.guesses);
   const words = useAppSelector((s) => s.game.words);
   const offsets = useAppSelector((s) => s.game.offsets);
   const revealed = useAppSelector((s) => s.game.revealed);
-  const { fuel, rows, unlocks } = useScore();
+  const { fuel, unlocks } = useScore();
   // The unlocked rows, in the order they were unlocked.
   const unlockOrder = unlocks.flat();
 
@@ -66,13 +66,11 @@ export function ScoreCard({ onClose }: { onClose: () => void }) {
           {words.map((word, r) => {
             const finished = Math.max(...revealed[r].map((g) => g ?? Infinity)) < wordsShown;
             const unlockedAt = unlockOrder.indexOf(r);
-            const marked = rows[r] === 'spelled' ? finished : unlockedAt !== -1 && unlockedAt < unlockedShown;
+            const gained = unlockedAt !== -1 && unlockedAt < unlockedShown;
             const unlocking = unlockedAt !== -1 && unlockedAt === unlockedShown - 1 && !done;
             return (
               <div key={r} className={['grid-row', finished && 'solved', unlocking && 'unlocking'].filter(Boolean).join(' ')}>
-                <span className="book-slot">
-                  {marked && <span className={rows[r] === 'unlocked' ? 'row-mark unlocked' : 'row-mark'}>{rows[r] === 'unlocked' ? '◆' : '○'}</span>}
-                </span>
+                <span className="book-slot">{gained && <span className="fuel-gain">+1 fuel</span>}</span>
                 {Array.from({ length: GRID_WIDTH }, (_, col) => {
                   const c = col - offsets[r];
                   if (!word[c]) return <span key={col} className="grid-tile gap" />;
