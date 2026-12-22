@@ -3,7 +3,7 @@ import { useAppSelector } from '../store';
 import { useDialog } from '../useDialog';
 import { guessFill } from './guessFill';
 import { GRID_WIDTH } from './layout';
-import { START_FUEL } from './score';
+import { START_FUEL, fuelText } from './score';
 import { useScore } from './useScore';
 
 /** Pauses (ms) before the first word, between words (at most; a long game goes faster), and around the unlocked rows. */
@@ -54,7 +54,7 @@ export function ScoreCard({ onClose }: { onClose: () => void }) {
 
   return (
     <div className="score-backdrop" {...backdrop}>
-      <section className="score-card" role="dialog" aria-modal="true" aria-label={`Fuel ${fuel}`} onClick={() => setStep(end)}>
+      <section className="score-card" role="dialog" aria-modal="true" aria-label={`Fuel ${fuelText(fuel)}`} onClick={() => setStep(end)}>
         <header>
           <h2>Solved</h2>
           <button type="button" className="close" aria-label="Close" title="Close" onClick={onClose}>
@@ -121,7 +121,7 @@ export function ScoreCard({ onClose }: { onClose: () => void }) {
           <span>Fuel</span>
           {/* Keyed by its value, so each change bumps it. */}
           <span key={done ? 'done' : running} className="score-number">
-            {done ? fuel : running}
+            {fuelText(done ? fuel : running)}
           </span>
         </div>
       </section>

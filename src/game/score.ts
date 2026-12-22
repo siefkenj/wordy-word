@@ -10,6 +10,9 @@ export type RowFinish = 'spelled' | 'unlocked' | null;
 /** The fuel a game starts with. */
 export const START_FUEL = 10;
 
+/** Fuel as shown: below zero, with a minus sign rather than a hyphen. */
+export const fuelText = (fuel: number) => (fuel < 0 ? `−${-fuel}` : `${fuel}`);
+
 export interface Score {
   words: number;
   unlocked: number;

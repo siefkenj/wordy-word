@@ -15,10 +15,10 @@ const WORDS = ['ARE', 'ERA', 'RAN', 'DARE', 'HARD'];
 const OFFSETS = [1, 0, 0, 2, 0];
 /** What each scene says, and the word it swipes (with the spaces typed before it). */
 const SCENES = [
-  { caption: 'Swipe or type letters to match the hidden words.', typed: 'ERA' },
+  { caption: 'Swipe or type letters to match the hidden words', typed: 'ERA' },
   { caption: 'Common letters of hidden words in a column are revealed', typed: 'RAN' },
   { caption: 'Hidden words are always matched, regardless of alignment', typed: 'DARE' },
-  { caption: "Words that aren't on the hidden list, can still reveal letters", typed: 'HER' },
+  { caption: "Words that aren't on the hidden list can still reveal letters", typed: 'HER' },
   { caption: 'Indirectly spelling a word on the hidden list gets you bonus fuel', typed: 'HAND' },
   { caption: 'Use spaces to align strategic guesses', typed: '  DEAN' },
 ];
@@ -72,13 +72,12 @@ const between = (a: { x: number; y: number }, b: { x: number; y: number }, p: nu
 });
 
 /** Where the finger is `t` ms into a scene, and how many keys it has joined. */
-function fingerAt(scene: number, t: number, still: boolean) {
+function fingerAt(scene: number, t: number) {
   const keys = KEYS[scene].map(keyPoint);
   const { lift } = TIMES[scene];
-  const glide = (p: number) => (still ? Math.round(p) : ease(p));
   if (t < REACH) {
     const p = t / REACH;
-    return { at: between({ x: keys[0].x + 22, y: keys[0].y + 30 }, keys[0], glide(p)), shown: p, pressed: false, joined: 0 };
+    return { at: between({ x: keys[0].x + 22, y: keys[0].y + 30 }, keys[0], ease(p)), shown: p, pressed: false, joined: 0 };
   }
   if (t >= lift) {
     const p = Math.min(1, (t - lift) / LIFT);
@@ -88,20 +87,27 @@ function fingerAt(scene: number, t: number, still: boolean) {
   const moved = Math.max(0, t - REACH - PRESS);
   const step = Math.floor(moved / STEP);
   const joined = Math.min(keys.length, 1 + step);
-  const at = step < keys.length - 1 ? between(keys[step], keys[step + 1], glide((moved % STEP) / STEP)) : keys[keys.length - 1];
+  const at = step < keys.length - 1 ? between(keys[step], keys[step + 1], ease((moved % STEP) / STEP)) : keys[keys.length - 1];
   return { at, shown: 1, pressed: true, joined };
 }
 
 /** The grid as it is once the first `count` words have gone in. */
 const revealedBy = (count: number) => BY_GUESS.map((row) => row.map((g) => (g !== null && g < count ? g : null)));
 
-/** How to play, shown by a small game playing itself. The dots go to each scene. */
+/** A scene as it ends: its word gone in, and everything it does shown. */
+const endOf = (scene: number) => ({ scene, t: TIMES[scene].end - 1 });
+
+/**
+ * How to play, shown by a small game playing itself. The dots go to each scene. With reduced motion it doesn't
+ * play: each scene shows as it ends, and the dots go from one to the next.
+ */
 export function HowToPlay({ onClose }: { onClose: () => void }) {
   const still = useRef(window.matchMedia('(prefers-reduced-motion: reduce)').matches).current;
-  const [{ scene, t }, setClock] = useState({ scene: 0, t: 0 });
+  const [{ scene, t }, setClock] = useState(() => (still ? endOf(0) : { scene: 0, t: 0 }));
   // The scene playing and when it began; the frames below follow it, and the dots move it.
   const origin = useRef({ scene: 0, at: 0 });
   useEffect(() => {
+    if (still) return;
     origin.current = { scene: 0, at: performance.now() };
     let frame = requestAnimationFrame(function tick(now) {
       const o = origin.current;
@@ -110,11 +116,12 @@ export function HowToPlay({ onClose }: { onClose: () => void }) {
         o.at += TIMES[o.scene].end;
         o.scene = (o.scene + 1) % SCENES.length;
       }
-      setClock({ scene: o.scene, t: now - o.at });
+      // A frame's time can be from just before a dot was pressed.
+      setClock({ scene: o.scene, t: Math.max(0, now - o.at) });
       frame = requestAnimationFrame(tick);
     });
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [still]);
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
@@ -127,7 +134,7 @@ export function HowToPlay({ onClose }: { onClose: () => void }) {
 
   const { typed } = SCENES[scene];
   const time = TIMES[scene];
-  const finger = fingerAt(scene, t, still);
+  const finger = fingerAt(scene, t);
   const sent = t >= time.lift;
   const revealed = t >= time.reveal;
   const flying = time.moves && t >= time.fly && !revealed;
@@ -161,9 +168,9 @@ export function HowToPlay({ onClose }: { onClose: () => void }) {
           </button>
         </header>
 
-        {/* Keyed by scene, so each caption comes in. */}
-        <p key={scene} className="how-caption" aria-live="polite">
-          {SCENES[scene].caption}
+        {/* Read out as it changes; the text inside is keyed by scene, so each caption comes in. */}
+        <p className="how-caption" aria-live="polite">
+          <span key={scene}>{SCENES[scene].caption}</span>
         </p>
 
         <div className="how-board" aria-hidden="true">
@@ -281,6 +288,7 @@ export function HowToPlay({ onClose }: { onClose: () => void }) {
               aria-current={i === scene ? 'step' : undefined}
               onClick={(e) => {
                 origin.current = { scene: i, at: performance.now() };
+                if (still) setClock(endOf(i));
                 e.currentTarget.blur();
               }}
             />

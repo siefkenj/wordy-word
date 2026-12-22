@@ -9,6 +9,7 @@ import { prefetchMeanings } from './game/definitions';
 import { DIFFICULTIES, DIFFICULTY_NAMES, type Difficulty } from './game/difficulty';
 import { ScoreCard } from './game/ScoreCard';
 import { WordCard } from './game/WordCard';
+import { fuelText } from './game/score';
 import { useScore } from './game/useScore';
 import { WordGrid } from './game/WordGrid';
 import { GearIcon } from './GearIcon';
@@ -174,7 +175,7 @@ export default function App() {
         </div>
         <div className="top-right">
           <p className={solved ? 'status solved' : 'status'}>
-            Fuel {fuel}
+            Fuel {fuelText(fuel)}
             {words > 0 && (
               <span className="score-detail">
                 {words} {words === 1 ? 'word' : 'words'}

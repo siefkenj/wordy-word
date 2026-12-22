@@ -314,15 +314,16 @@ body,
   z-index: 5;
 }
 
-/* How many older words are out of sight, above the left end of the stack. */
+/* How many older words are out of sight: just above the stack's left end, clear of the book a word running
+   past the grid's edge has there. */
 .other-more {
   position: absolute;
-  top: 0;
+  bottom: 100%;
   left: 50%;
   translate: calc(var(--tile) * -3.9 - 50%) 0;
   font-size: calc(var(--tile) * 0.32);
   font-weight: 800;
-  line-height: var(--other-line);
+  line-height: 1.1;
   color: #ff9fb4;
   opacity: 0.7;
 }
@@ -339,6 +340,8 @@ body,
   justify-content: flex-end;
   max-height: calc(var(--other-line) * 3);
   overflow-x: visible;
+  /* For browsers without clip (Safari before 16): hidden, though it hides the letters past the grid's edge too. */
+  overflow-y: hidden;
   overflow-y: clip;
   scrollbar-width: none;
   border-radius: 12px;
@@ -1526,7 +1529,18 @@ body,
   font-weight: 800;
   line-height: 1.3;
   text-align: center;
+}
+
+.how-caption span {
+  display: block;
   animation: how-caption-in 0.35s ease-out;
+}
+
+/* Reduced motion: each scene shows as it ends (HowToPlay), without its reveals and flights playing. */
+@media (prefers-reduced-motion: reduce) {
+  .how-to * {
+    animation: none !important;
+  }
 }
 
 @keyframes how-caption-in {

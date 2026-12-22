@@ -6,7 +6,7 @@ import { dayOpened } from '../store/thunks';
 import { guessFill } from './guessFill';
 import { FIRST_DAY } from './puzzle';
 import { TODAY } from './today';
-import { scoreOf } from './score';
+import { fuelText, scoreOf } from './score';
 import { useDialog } from '../useDialog';
 
 /** The day `n` days from `day` (both YYYY-MM-DD). */
@@ -41,7 +41,7 @@ function Play({
       {title && <h3 className="play-title">{title}</h3>}
       {guesses.length > 0 && (
         <p className="day-score">
-          {solved ? `Fuel ${fuel}` : 'Not finished'} · {guesses.length} {guesses.length === 1 ? 'word' : 'words'}
+          {solved ? `Fuel ${fuelText(fuel)}` : 'Not finished'} · {guesses.length} {guesses.length === 1 ? 'word' : 'words'}
           {unlocked > 0 && `, +${unlocked} bonus`}
         </p>
       )}
