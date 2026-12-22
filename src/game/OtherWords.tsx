@@ -116,7 +116,12 @@ export function OtherWords({ onOpenWord }: { onOpenWord: (word: string) => void 
       aria-expanded={canOpen ? open : undefined}
       onClick={() => canOpen && setOpen((o) => !o)}
     >
-      {canOpen && !open && <span className="other-more">+{others.length - 3}</span>}
+      {/* More words above the three shown. */}
+      {canOpen && !open && (
+        <span className="other-more" aria-hidden="true">
+          ⋮
+        </span>
+      )}
       <div ref={scrollRef} className="other-scroll" style={{ '--room': `${room}px` } as CSSProperties}>
         {/* Re-mounted for each new word, so the stack slides up to make room (and back down once a hidden word has left). */}
         <div

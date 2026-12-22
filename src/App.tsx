@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { FxCanvas } from './fx/FxCanvas';
+import { ReplayPicks } from './fx/ReplayPicks';
 import { StarField } from './fx/StarField';
 import { ThemeBackdrop } from './fx/ThemeBackdrop';
 import { THEMES } from './fx/themes';
@@ -8,8 +9,8 @@ import { HowToPlay } from './game/HowToPlay';
 import { prefetchMeanings } from './game/definitions';
 import { DIFFICULTIES, DIFFICULTY_NAMES, type Difficulty } from './game/difficulty';
 import { ScoreCard } from './game/ScoreCard';
+import { useCompetitors } from './game/useCompetitors';
 import { WordCard } from './game/WordCard';
-import { fuelText } from './game/score';
 import { useScore } from './game/useScore';
 import { WordGrid } from './game/WordGrid';
 import { GearIcon } from './GearIcon';
@@ -135,15 +136,19 @@ export default function App() {
   const themeId = useAppSelector((s) => s.wheel.theme);
   const dayKey = useAppSelector((s) => s.wheel.dayKey);
   const solved = useAppSelector((s) => s.game.solved);
-  const { words, unlocked, fuel } = useScore();
+  const { words } = useScore();
   const [historyOpen, setHistoryOpen] = useState(false);
   const closeHistory = useCallback(() => setHistoryOpen(false), []);
   // The completed word whose meanings are showing.
   const [cardWord, setCardWord] = useState<string | null>(null);
   const closeCard = useCallback(() => setCardWord(null), []);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [scoreOpen, setScoreOpen] = useState(false);
-  const closeScore = useCallback(() => setScoreOpen(false), []);
+  // The replay open, if one is: 0 the player's, -1 and 1 a competitor's (by its lane in the launch), or the
+  // player's as a fuel summary (from the fuel gauge).
+  const [replay, setReplay] = useState<number | 'summary' | null>(null);
+  const scoreOpen = replay !== null;
+  const closeScore = useCallback(() => setReplay(null), []);
+  const competitors = useCompetitors();
   const [helpOpen, setHelpOpen] = useState(false);
   const closeHelp = useCallback(() => setHelpOpen(false), []);
   // A dialog is open over the page.
@@ -175,15 +180,6 @@ export default function App() {
           <DifficultySliders />
         </div>
         <div className="top-right">
-          <p className={solved ? 'status solved' : 'status'}>
-            Fuel {fuelText(fuel)}
-            {words > 0 && (
-              <span className="score-detail">
-                {words} {words === 1 ? 'word' : 'words'}
-                {unlocked > 0 && `, +${unlocked} bonus`}
-              </span>
-            )}
-          </p>
           <div className="top-buttons">
             <button
               type="button"
@@ -222,7 +218,7 @@ export default function App() {
                 e.currentTarget.blur();
               }}
             >
-              History
+              History <span aria-hidden="true">◷</span>
             </button>
           </div>
         </div>
@@ -230,10 +226,21 @@ export default function App() {
       <main className="play-area" inert={covered}>
         <WordGrid onOpenWord={setCardWord} />
         <WordDisplay />
-        <LetterWheel onSeeScore={() => setScoreOpen(true)} />
+        <LetterWheel onSeeScore={() => setReplay(0)} onFuelSummary={() => setReplay('summary')} competitors={competitors} />
       </main>
+      <div inert={covered}>
+        <ReplayPicks competitors={competitors} onPick={setReplay} />
+      </div>
       {historyOpen && <History onClose={closeHistory} onOpenWord={setCardWord} covered={cardWord !== null} />}
-      {scoreOpen && <ScoreCard onClose={closeScore} />}
+      {scoreOpen && (
+        <ScoreCard
+          onClose={closeScore}
+          onOpenWord={setCardWord}
+          covered={cardWord !== null}
+          competitor={typeof replay === 'number' && replay !== 0 ? competitors[replay < 0 ? 0 : 1] : undefined}
+          summary={replay === 'summary'}
+        />
+      )}
       {helpOpen && <HowToPlay onClose={closeHelp} />}
       {cardWord && <WordCard key={cardWord} word={cardWord} onClose={closeCard} />}
     </div>

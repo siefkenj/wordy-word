@@ -50,3 +50,12 @@ export function rowFilled(guess: string, hidden: readonly string[], offsets: rea
   const shift = guess.length - word.length;
   return hidden.findIndex((h, r) => h === word && offsets[r] === shift);
 }
+
+/** revealed[row][letter] for a game of these guesses (as placed): which guess uncovered each cell, or null. */
+export function revealedBy(words: readonly string[], offsets: readonly number[], guesses: readonly string[]): (number | null)[][] {
+  const revealed = words.map((w) => [...w].map((): number | null => null));
+  guesses.forEach((guess, g) => {
+    for (const [r, c] of cellsMatched(guess, words, offsets)) revealed[r][c] ??= g;
+  });
+  return revealed;
+}

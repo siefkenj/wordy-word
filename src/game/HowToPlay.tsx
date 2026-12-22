@@ -189,124 +189,125 @@ export function HowToPlay({ onClose }: { onClose: () => void }) {
             ✕
           </button>
         </header>
-
-        <div className="how-steps">
-          {SCENES.map((_, i) => (
-            <button
-              key={i}
-              type="button"
-              className={i === scene ? 'current' : ''}
-              aria-label={`Step ${i + 1}`}
-              aria-current={i === scene ? 'step' : undefined}
-              onClick={(e) => {
-                goTo(i);
-                e.currentTarget.blur();
-              }}
-            />
-          ))}
-        </div>
-
-        {/* Read out as it changes; the text inside is keyed by scene, so each caption comes in. */}
-        <p className="how-caption" aria-live="polite">
-          <span key={scene}>{SCENES[scene].caption}</span>
-        </p>
-
-        <div className="how-board" aria-hidden="true">
-          {/* Fuel, as in the header; each word takes 1, and an unlocked row gives 1 back. */}
-          <p className="how-status">
-            Fuel{' '}
-            <span key={fuel} className="how-fuel">
-              {fuel}
-            </span>
-            {sent && t < time.lift + CHANGE && !gaining && <span className="how-change">−1</span>}
-            {gaining && <span className="how-change gain">+{unlocking.length}</span>}
-          </p>
-          <div className="how-grid">
-            {WORDS.map((word, r) => {
-              const solved = grid[r].every((g) => g !== null);
-              const lighting = bonus && unlocking.includes(r);
-              return (
-                <div key={r} className={['grid-row', solved && 'solved', lighting && 'unlocking'].filter(Boolean).join(' ')}>
-                  <span className="book-slot">{lighting && <span className="fuel-gain">+1 fuel</span>}</span>
-                  {Array.from({ length: GRID_WIDTH }, (_, col) => {
-                    const c = col - OFFSETS[r];
-                    if (!word[c]) return <span key={col} className="grid-tile gap" />;
-                    const by = grid[r][c];
-                    const fresh = revealed && by === scene;
-                    return (
-                      <span
-                        // Re-mounted as the word that uncovers it goes in, so its reveal plays.
-                        key={fresh ? `${col}-${scene}` : col}
-                        className={['grid-tile', by !== null && `shown ${guessFill(by)}`, fresh && 'fresh', col < shift && 'out-of-reach']
-                          .filter(Boolean)
-                          .join(' ')}
-                      >
-                        {by !== null && word[c]}
-                        {flying && r === arrivalRow && (
-                          <span
-                            className={`how-fly ${guessFill(scene)}`}
-                            style={{ '--dc': lead - OFFSETS[r], '--dr': WORDS.length - r } as CSSProperties}
-                          >
-                            {word[c]}
-                          </span>
-                        )}
-                      </span>
-                    );
-                  })}
-                  <span className="book-slot" />
-                </div>
-              );
-            })}
-            {/* The word being swiped, in the columns it is matched against. */}
-            <div className="grid-row how-word">
-              <span className="book-slot" />
-              {Array.from({ length: GRID_WIDTH }, (_, col) => (
-                <span key={col} className={`how-letter ${guessFill(scene)}`}>
-                  {lettersGone ? '' : (shownWord[col] ?? '').trim()}
-                </span>
-              ))}
-              <span className="book-slot" />
-            </div>
-          </div>
-          <p className="how-found">{revealed && `+${found}`}</p>
-
-          <div className="how-wheel">
-            <div className="wheel">
-              <div className="wheel-disk" />
-              {Array.from({ length: SPACE_COUNT }, (_, k) => {
-                const key = LETTERS.length + k;
-                const { x, y } = keyPoint(key);
-                const on = KEYS[scene].slice(0, finger.joined).includes(key) && !sent;
-                return (
-                  <div
-                    key={key}
-                    className={on ? 'space-key how-space selected' : 'space-key how-space'}
-                    style={{ left: `${x}%`, top: `${y}%` }}
-                  >
-                    <span>␣</span>
-                  </div>
-                );
-              })}
-              {LETTERS.map((letter, i) => {
-                const angle = (i / LETTERS.length) * Math.PI * 2 - Math.PI / 2;
-                const on = KEYS[scene].slice(0, finger.joined).includes(i) && !sent;
-                return (
-                  <div
-                    key={i}
-                    className={on ? 'letter selected' : 'letter'}
-                    style={{ '--cx': Math.cos(angle), '--cy': Math.sin(angle) } as CSSProperties}
-                  >
-                    <span>{letter}</span>
-                  </div>
-                );
-              })}
-              <svg className="how-cord" viewBox="0 0 100 100">
-                {cord.length > 1 && <polyline points={cord.map((p) => `${p.x},${p.y}`).join(' ')} />}
-              </svg>
-              <span
-                className={finger.pressed ? 'how-finger pressed' : 'how-finger'}
-                style={{ left: `${finger.at.x}%`, top: `${finger.at.y}%`, opacity: finger.shown }}
+        <div className="dialog-body">
+          <div className="how-steps">
+            {SCENES.map((_, i) => (
+              <button
+                key={i}
+                type="button"
+                className={i === scene ? 'current' : ''}
+                aria-label={`Step ${i + 1}`}
+                aria-current={i === scene ? 'step' : undefined}
+                onClick={(e) => {
+                  goTo(i);
+                  e.currentTarget.blur();
+                }}
               />
+            ))}
+          </div>
+
+          {/* Read out as it changes; the text inside is keyed by scene, so each caption comes in. */}
+          <p className="how-caption" aria-live="polite">
+            <span key={scene}>{SCENES[scene].caption}</span>
+          </p>
+
+          <div className="how-board" aria-hidden="true">
+            {/* Fuel, as in the header; each word takes 1, and an unlocked row gives 1 back. */}
+            <p className="how-status">
+              Fuel{' '}
+              <span key={fuel} className="how-fuel">
+                {fuel}
+              </span>
+              {sent && t < time.lift + CHANGE && !gaining && <span className="how-change">−1</span>}
+              {gaining && <span className="how-change gain">+{unlocking.length}</span>}
+            </p>
+            <div className="how-grid">
+              {WORDS.map((word, r) => {
+                const solved = grid[r].every((g) => g !== null);
+                const lighting = bonus && unlocking.includes(r);
+                return (
+                  <div key={r} className={['grid-row', solved && 'solved', lighting && 'unlocking'].filter(Boolean).join(' ')}>
+                    <span className="book-slot">{lighting && <span className="fuel-gain">+1 fuel</span>}</span>
+                    {Array.from({ length: GRID_WIDTH }, (_, col) => {
+                      const c = col - OFFSETS[r];
+                      if (!word[c]) return <span key={col} className="grid-tile gap" />;
+                      const by = grid[r][c];
+                      const fresh = revealed && by === scene;
+                      return (
+                        <span
+                          // Re-mounted as the word that uncovers it goes in, so its reveal plays.
+                          key={fresh ? `${col}-${scene}` : col}
+                          className={['grid-tile', by !== null && `shown ${guessFill(by)}`, fresh && 'fresh', col < shift && 'out-of-reach']
+                            .filter(Boolean)
+                            .join(' ')}
+                        >
+                          {by !== null && word[c]}
+                          {flying && r === arrivalRow && (
+                            <span
+                              className={`how-fly ${guessFill(scene)}`}
+                              style={{ '--dc': lead - OFFSETS[r], '--dr': WORDS.length - r } as CSSProperties}
+                            >
+                              {word[c]}
+                            </span>
+                          )}
+                        </span>
+                      );
+                    })}
+                    <span className="book-slot" />
+                  </div>
+                );
+              })}
+              {/* The word being swiped, in the columns it is matched against. */}
+              <div className="grid-row how-word">
+                <span className="book-slot" />
+                {Array.from({ length: GRID_WIDTH }, (_, col) => (
+                  <span key={col} className={`how-letter ${guessFill(scene)}`}>
+                    {lettersGone ? '' : (shownWord[col] ?? '').trim()}
+                  </span>
+                ))}
+                <span className="book-slot" />
+              </div>
+            </div>
+            <p className="how-found">{revealed && `+${found}`}</p>
+
+            <div className="how-wheel">
+              <div className="wheel">
+                <div className="wheel-disk" />
+                {Array.from({ length: SPACE_COUNT }, (_, k) => {
+                  const key = LETTERS.length + k;
+                  const { x, y } = keyPoint(key);
+                  const on = KEYS[scene].slice(0, finger.joined).includes(key) && !sent;
+                  return (
+                    <div
+                      key={key}
+                      className={on ? 'space-key how-space selected' : 'space-key how-space'}
+                      style={{ left: `${x}%`, top: `${y}%` }}
+                    >
+                      <span>␣</span>
+                    </div>
+                  );
+                })}
+                {LETTERS.map((letter, i) => {
+                  const angle = (i / LETTERS.length) * Math.PI * 2 - Math.PI / 2;
+                  const on = KEYS[scene].slice(0, finger.joined).includes(i) && !sent;
+                  return (
+                    <div
+                      key={i}
+                      className={on ? 'letter selected' : 'letter'}
+                      style={{ '--cx': Math.cos(angle), '--cy': Math.sin(angle) } as CSSProperties}
+                    >
+                      <span>{letter}</span>
+                    </div>
+                  );
+                })}
+                <svg className="how-cord" viewBox="0 0 100 100">
+                  {cord.length > 1 && <polyline points={cord.map((p) => `${p.x},${p.y}`).join(' ')} />}
+                </svg>
+                <span
+                  className={finger.pressed ? 'how-finger pressed' : 'how-finger'}
+                  style={{ left: `${finger.at.x}%`, top: `${finger.at.y}%`, opacity: finger.shown }}
+                />
+              </div>
             </div>
           </div>
         </div>

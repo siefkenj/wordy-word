@@ -1,5 +1,5 @@
-import { rngFor, shuffled, type Rng } from '../daily/random';
-import { ANSWER_WORDS, VALID_WORDS } from './dictionary';
+import { rngFor, type Rng } from '../daily/random';
+import { ANSWER_WORDS, VALID_WORDS, wordFrequency } from './dictionary';
 import { MIN_WORD_LENGTH, canSpell } from './puzzle';
 import { cellsMatched, placeGuess } from './rules';
 import { scoreOf } from './score';
@@ -14,6 +14,12 @@ export interface Board {
   letters: readonly string[];
   words: readonly string[];
   offsets: readonly number[];
+}
+
+/** A computer player's game: the words it sent, as placed in the grid, and the fuel it finished with. */
+export interface Play {
+  guesses: string[];
+  fuel: number;
 }
 
 /** Gives up after this many words (it never should). */
@@ -72,31 +78,42 @@ function spellable(list: readonly string[], letters: readonly string[]) {
 
 /**
  * Random games played each day, and which of their scores (counting from the best) represents random play: the
- * 13th best of 100 ends above zero on about half the days on regular (51%; 85% on easy, 17% on hard).
+ * 11th best of 100 ends above zero on about half the days on regular (50%; 87% on easy, 19% on hard). Re-check
+ * it when the words a player may spell, or how common they are, change (the random player plays them).
  */
 const RANDOM_GAMES = 100;
-const RANDOM_RANK = 13;
+const RANDOM_RANK = 11;
 
-/** One game sending any word it can spell, in a random order, until the board is solved. */
-function randomGame(board: Board, words: readonly string[], rng: Rng): number {
+/**
+ * The words in a random order where the more common a word is, the likelier it is to come early: each next word is
+ * drawn with a chance in proportion to how often it's used (a word ten times as common, ten times as likely).
+ */
+function byFrequency(words: readonly string[], rng: Rng): string[] {
+  // Efraimidis and Spirakis's weighted shuffle: each word's key is u^(1/weight) for a random u; highest first.
+  const keyed = words.map((word) => ({ word, key: Math.log(1 - rng()) / wordFrequency(word) }));
+  return keyed.sort((a, b) => b.key - a.key).map((k) => k.word);
+}
+
+/** One game sending any word it can spell, the commoner ones likelier first, until the board is solved. */
+function randomGame(board: Board, words: readonly string[], rng: Rng): Play {
   const game = new Game(board);
-  for (const word of shuffled(words, rng)) {
+  for (const word of byFrequency(words, rng)) {
     if (game.solved || game.guesses.length >= MAX_WORDS) break;
     game.send(game.spacesFor(word, rng) + word);
   }
-  return game.fuel;
+  return { guesses: game.guesses, fuel: game.fuel };
 }
 
 /** Random play's score for the day: the RANDOM_RANK-th best of RANDOM_GAMES random games, each seeded by the date and its number. */
-export function randomPlayer(board: Board): number {
-  return randomScores(board)[RANDOM_RANK - 1];
+export function randomPlayer(board: Board): Play {
+  return randomGames(board)[RANDOM_RANK - 1];
 }
 
-/** The day's RANDOM_GAMES random games' scores, best first. */
-export function randomScores(board: Board): number[] {
+/** The day's RANDOM_GAMES random games, best first (in the order played on a tie). */
+export function randomGames(board: Board): Play[] {
   const words = spellable(VALID_WORDS, board.letters);
-  const scores = Array.from({ length: RANDOM_GAMES }, (_, i) => randomGame(board, words, rngFor('competitor', 'random', board.dayKey, i)));
-  return scores.sort((a, b) => b - a);
+  const games = Array.from({ length: RANDOM_GAMES }, (_, i) => randomGame(board, words, rngFor('competitor', 'random', board.dayKey, i)));
+  return games.sort((a, b) => b.fuel - a.fuel);
 }
 
 /**
@@ -106,7 +123,7 @@ export function randomScores(board: Board): number[] {
  * already sent without filling a row. It takes the row with the fewest left (the shorter on a tie), and sends
  * the one sharing the most letters, column by column, with the row's other possibilities.
  */
-export function carefulPlayer(board: Board): number {
+export function carefulPlayer(board: Board): Play {
   const rng = rngFor('competitor', 'careful', board.dayKey);
   const game = new Game(board);
   const { words, offsets } = board;
@@ -164,5 +181,5 @@ export function carefulPlayer(board: Board): number {
     });
     if (!words.includes(word)) notHidden.add(word);
   }
-  return game.fuel;
+  return { guesses: game.guesses, fuel: game.fuel };
 }

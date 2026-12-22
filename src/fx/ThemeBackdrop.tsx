@@ -1,10 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useAppSelector } from '../store';
 import type { ThemeId } from '../store/wheelSlice';
-
-/** The picture's two pieces and the colour between them (scripts/build-backgrounds.py). */
-const partsOf = (theme: ThemeId) =>
-  ['left.webp', 'right.webp', 'fill.png'].map((part) => `${import.meta.env.BASE_URL}backgrounds/${theme}-${part}`);
+import { backgroundFiles } from './backgroundFiles';
 
 /**
  * The theme's picture behind everything, widened to the screen: its left piece against the left edge,
@@ -21,7 +18,7 @@ export function ThemeBackdrop() {
   useEffect(() => {
     let current = true;
     Promise.all(
-      partsOf(theme).map((src) => {
+      backgroundFiles(theme).map((src) => {
         const image = new Image();
         image.src = src;
         return image.decode();
@@ -42,7 +39,15 @@ export function ThemeBackdrop() {
   return (
     <div className="theme-backdrops" aria-hidden="true">
       {ready.map((id) => (
-        <div key={id} className={id === shown ? 'theme-backdrop shown' : 'theme-backdrop'} style={{ backgroundImage: partsOf(id).map((src) => `url(${src})`).join(', ') }} />
+        <div
+          key={id}
+          className={id === shown ? 'theme-backdrop shown' : 'theme-backdrop'}
+          style={{
+            backgroundImage: backgroundFiles(id)
+              .map((src) => `url(${src})`)
+              .join(', '),
+          }}
+        />
       ))}
     </div>
   );

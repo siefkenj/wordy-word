@@ -301,16 +301,15 @@ body,
   z-index: 5;
 }
 
-/* How many older words are out of sight: just above the stack's left end, clear of the book a word running
-   past the grid's edge has there. */
+/* Older words out of sight above the three shown: a vertical ellipsis, centred above the stack. */
 .other-more {
   position: absolute;
   bottom: 100%;
   left: 50%;
-  translate: calc(var(--tile) * -3.9 - 50%) 0;
-  font-size: calc(var(--tile) * 0.32);
+  translate: -50% 0;
+  font-size: calc(var(--tile) * 0.5);
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1;
   color: #ff9fb4;
   opacity: 0.7;
 }
@@ -491,8 +490,8 @@ body,
 }
 
 /*
- * Colour of the guess that revealed a letter: red, orange, yellow, green, blue, purple,
- * then blends of neighbouring colours (--f1 into --f2), then a rainbow.
+ * Colour of the guess that revealed a letter (--f1 into --f2): red, orange, yellow, green, blue, purple; after six
+ * guesses things turn drab, every one the same grey-silver.
  */
 .app {
   --g-r: #ff8a8a;
@@ -509,25 +508,7 @@ body,
 .fill-3 { --f1: var(--g-g); --f2: var(--g-g); }
 .fill-4 { --f1: var(--g-b); --f2: var(--g-b); }
 .fill-5 { --f1: var(--g-p); --f2: var(--g-p); }
-.fill-6 { --f1: var(--g-r); --f2: var(--g-o); }
-.fill-7 { --f1: var(--g-o); --f2: var(--g-y); }
-.fill-8 { --f1: var(--g-y); --f2: var(--g-g); }
-.fill-9 { --f1: var(--g-g); --f2: var(--g-b); }
-.fill-10 { --f1: var(--g-b); --f2: var(--g-p); }
-.fill-11 { --f1: var(--g-p); --f2: var(--g-r); }
-.fill-12 { --f1: #ffffff; --f2: #ffffff; }
-
-.grid-tile.shown.fill-12 {
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--g-r) 24%, transparent),
-    color-mix(in srgb, var(--g-o) 24%, transparent),
-    color-mix(in srgb, var(--g-y) 24%, transparent),
-    color-mix(in srgb, var(--g-g) 24%, transparent),
-    color-mix(in srgb, var(--g-b) 24%, transparent),
-    color-mix(in srgb, var(--g-p) 24%, transparent)
-  );
-}
+.fill-6 { --f1: #c4c9d1; --f2: #7d838d; }
 
 .grid-row.solved .grid-tile {
   border-color: color-mix(in srgb, var(--f1) 90%, white);
@@ -546,34 +527,6 @@ body,
   60% {
     box-shadow: 0 0 28px var(--accent), 0 0 8px #fff;
   }
-}
-
-.status {
-  margin: 0;
-  white-space: nowrap;
-  font-size: 0.9rem;
-  font-weight: 700;
-  opacity: 0.7;
-}
-
-.status.solved {
-  opacity: 1;
-  font-size: 1.05rem;
-  font-weight: 900;
-  text-shadow: 0 0 12px var(--accent);
-}
-
-/* Under the count or score, so the header fits on a phone. */
-.score-detail {
-  display: block;
-  text-align: right;
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.status.solved .score-detail {
-  opacity: 0.8;
-  text-shadow: none;
 }
 
 .word-display {
@@ -709,7 +662,12 @@ body,
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  pointer-events: none;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
 }
 
 .fuel-number {
@@ -984,6 +942,24 @@ body,
   stroke-linejoin: round;
 }
 
+/* Over each mascot's icon on the launch's scale (drawn on the canvas below it): opens its replay. */
+.replay-pick {
+  position: fixed;
+  z-index: 5;
+  width: var(--size);
+  height: var(--size);
+  translate: -50% -50%;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.replay-pick:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
 /* A big launch shakes the page. */
 .launch-shake .top-bar,
 .launch-shake .play-area {
@@ -1177,15 +1153,6 @@ body,
     white-space: nowrap;
   }
 
-  .status {
-    font-size: 0.7rem;
-    white-space: nowrap;
-  }
-
-  .score-detail {
-    display: none;
-  }
-
   .top-buttons {
     flex-wrap: wrap;
     justify-content: flex-end;
@@ -1252,8 +1219,6 @@ body,
 .history {
   width: min(380px, 100%);
   max-height: min(640px, 100%);
-  overflow-y: auto;
-  padding: 16px 18px 20px;
   border-radius: 18px;
   background: color-mix(in srgb, var(--bg-2) 85%, black);
   border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
@@ -1264,13 +1229,36 @@ body,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  /* Stays at the top while the rest scrolls, so the close button is always in reach. */
-  position: sticky;
-  top: -16px;
-  z-index: 1;
-  margin: -16px -18px 0;
   padding: 16px 18px 4px;
-  background: inherit;
+}
+
+/* The dialogs: a header (with the close button) and a footer stay put, and only what's between them scrolls. */
+.history,
+.word-card,
+.score-card,
+.how-to {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.history header,
+.word-card header,
+.score-card header,
+.how-to header,
+.history-footer {
+  flex-shrink: 0;
+}
+
+.dialog-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 20px 20px;
+}
+
+.history .dialog-body {
+  padding: 0 18px 16px;
 }
 
 .history h2 {
@@ -1389,12 +1377,7 @@ body,
 
 /* Stays at the bottom while the rest scrolls, so the open day's game is always a press away. */
 .history-footer {
-  position: sticky;
-  bottom: -20px;
-  z-index: 1;
-  margin: 18px -18px -20px;
   padding: 12px 18px 16px;
-  background: inherit;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -1416,45 +1399,6 @@ body,
   transition: background 0.15s;
 }
 
-/* In columns, numbered down each column and on into the next. */
-.guess-list {
-  list-style: none;
-  margin: 14px 0 0;
-  padding: 0;
-  columns: 140px;
-  column-gap: 4px;
-}
-
-.guess-list li {
-  break-inside: avoid;
-  margin-bottom: 4px;
-}
-
-.guess-list button {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 10px;
-  font: inherit;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  text-align: left;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.05);
-  border: 0;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background 0.15s;
-}
-
-/* A word that unlocked a row. */
-.guess-list .unlocks {
-  margin-left: auto;
-  font-size: 0.75rem;
-  color: var(--accent);
-}
-
 /* Straight under its play's title. */
 .play-title + .day-score {
   margin-top: 0;
@@ -1464,28 +1408,6 @@ body,
   margin: 12px 0 0;
   font-size: 0.9rem;
   font-weight: 800;
-}
-
-/* The guess's number, in the colour it gave the grid. */
-.guess-list .order {
-  min-width: 1.8em;
-  padding: 1px 4px;
-  font-size: 0.75rem;
-  letter-spacing: 0;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-  border-radius: 5px;
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--f1) 45%, transparent) 25%,
-    color-mix(in srgb, var(--f2) 45%, transparent) 75%
-  );
-  border: 1px solid color-mix(in srgb, var(--f1) 70%, transparent);
-}
-
-.guess-list .order.fill-12 {
-  color: #1c0b3d;
-  background: linear-gradient(135deg, var(--g-r), var(--g-o), var(--g-y), var(--g-g), var(--g-b), var(--g-p));
 }
 
 /* ---------- the score card ---------- */
@@ -1504,12 +1426,8 @@ body,
 
 .score-card,
 .how-to {
-  /* The grid inside takes its tile size from the card's width. */
-  container-type: inline-size;
   width: min(360px, 100%);
   max-height: min(640px, 100%);
-  overflow-y: auto;
-  padding: 16px 20px 22px;
   border-radius: 18px;
   background: color-mix(in srgb, var(--bg-2) 85%, black);
   border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
@@ -1521,13 +1439,14 @@ body,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  /* Stays at the top while the rest scrolls, so the close button is always in reach. */
-  position: sticky;
-  top: -16px;
-  z-index: 1;
-  margin: -16px -20px 0;
   padding: 16px 20px 4px;
-  background: inherit;
+}
+
+/* The grid inside takes its tile size from the card's width. */
+.score-card .dialog-body,
+.how-to .dialog-body {
+  container-type: inline-size;
+  padding-bottom: 22px;
 }
 
 .score-card h2,
@@ -1536,6 +1455,169 @@ body,
   font-size: 1.3rem;
   font-weight: 900;
   text-shadow: 0 0 10px var(--accent);
+}
+
+/* Swaps the grid for the word list, and back: once the recap is done, in the row under the grid where each word
+   showed as it went in; under the word list while that's open. */
+.score-history-toggle {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  height: var(--tile);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 16px;
+  font: inherit;
+  font-weight: 800;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  cursor: pointer;
+  animation: chip-in 0.3s ease-out both;
+}
+
+/* In the replay, the word list (with the button under it) takes just the grid's room, and scrolls in it on its
+   own, so the rest of the card stays put. */
+.score-recap.listing {
+  display: flex;
+  flex-direction: column;
+  height: var(--recap-height, auto);
+}
+
+.score-recap.listing .guess-stack {
+  flex: 1 1 auto;
+  margin-top: 14px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.score-recap.listing .score-history-toggle {
+  position: static;
+  flex-shrink: 0;
+  translate: none;
+  margin: 8px auto 0;
+}
+
+.score-history-toggle[aria-expanded='true'] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+/* The words sent, stacked in order (GuessStack): each numbered, in the grid's columns so they line up. */
+.guess-stack {
+  --tile: 1.45em;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.guess-stack li + li {
+  margin-top: 3px;
+}
+
+.guess-stack button,
+.guess-stack .stack-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 10px;
+  font: inherit;
+  font-weight: 900;
+  color: #fff;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.05);
+  border: 0;
+  border-radius: 8px;
+}
+
+.guess-stack button {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+/* Room for letters that ran past the grid's edge. */
+.guess-stack.overhanging .guess-columns {
+  margin-right: calc(var(--tile) * 3.5);
+}
+
+/* Every column a faint slot, as in the grid, so letters in a column sit under each other and gaps show. */
+.stack-letter {
+  display: grid;
+  place-items: center;
+  width: var(--tile);
+  height: var(--tile);
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.guess-stack .overhang .stack-letter {
+  background: none;
+}
+
+/* The guess's number, in the colour it gave the grid. */
+.guess-stack .order {
+  /* One width for every number, so two-digit ones don't push their row's columns out of line. */
+  box-sizing: border-box;
+  flex-shrink: 0;
+  width: 2.4em;
+  padding: 1px 0;
+  font-size: 0.75rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  border-radius: 5px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--f1) 45%, transparent) 25%,
+    color-mix(in srgb, var(--f2) 45%, transparent) 75%
+  );
+  border: 1px solid color-mix(in srgb, var(--f1) 70%, transparent);
+}
+
+/* A word that unlocked a row. */
+.guess-stack .unlocks {
+  /* "+1" over "fuel", to leave the columns room. */
+  width: min-content;
+  margin-left: auto;
+  font-size: 0.7rem;
+  line-height: 1.05;
+  text-align: center;
+  color: var(--accent);
+}
+
+/* For screen readers only. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* How fuel works, under the fuel summary's title. */
+.score-notes {
+  margin: 4px 0 0;
+  padding-left: 1.2em;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  opacity: 0.85;
+}
+
+.score-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* A competitor's mascot beside its replay's title (in its halo, as in the launch). */
+.score-mascot {
+  width: 1.7em;
+  height: 1.7em;
+  flex-shrink: 0;
 }
 
 .score-card .close,
@@ -1586,8 +1668,15 @@ body,
 }
 
 /* A small copy of the grid, in the card's width. */
-.score-grid {
+/* The grid (or the word list) and the History button. */
+.score-recap {
   --tile: min(34px, 100cqi / 8.4);
+  position: relative;
+  /* Holds the grid's top margin, so its measured height (for the word list) includes it. */
+  display: flow-root;
+}
+
+.score-grid {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1990,8 +2079,6 @@ body,
 .word-card {
   width: min(420px, 100%);
   max-height: min(680px, 100%);
-  overflow-y: auto;
-  padding: 16px 20px 20px;
   border-radius: 18px;
   background: color-mix(in srgb, var(--bg-2) 85%, black);
   border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
@@ -2004,13 +2091,7 @@ body,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  /* Stays at the top while the rest scrolls, so the close button is always in reach. */
-  position: sticky;
-  top: -16px;
-  z-index: 1;
-  margin: -16px -20px 0;
   padding: 16px 20px 4px;
-  background: inherit;
 }
 
 .word-card h2 {
@@ -2144,6 +2225,10 @@ body,
     background: rgba(255, 255, 255, 0.14);
   }
 
+  .score-history-toggle:hover {
+    border-color: var(--accent);
+  }
+
   .launch-pad button:not(:disabled):hover {
     background: color-mix(in srgb, var(--accent) 75%, var(--bg-2));
   }
@@ -2176,7 +2261,7 @@ body,
     background: color-mix(in srgb, var(--chip) 22%, transparent);
   }
 
-  .guess-list button:hover {
+  .guess-stack button:hover {
     background: rgba(255, 255, 255, 0.14);
   }
 

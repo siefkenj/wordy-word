@@ -3,7 +3,7 @@ import { useAppDispatch, useAppSelector } from '../store';
 import { playedWith } from '../store/gameSlice';
 import { savedDays } from '../store/savedGames';
 import { dayOpened } from '../store/thunks';
-import { guessFill } from './guessFill';
+import { GuessStack } from './GuessStack';
 import { FIRST_DAY } from './puzzle';
 import { TODAY } from './today';
 import { fuelText, scoreOf } from './score';
@@ -19,7 +19,7 @@ function addDays(day: string, n: number): string {
 const shortDate = (day: string) =>
   new Date(+day.slice(0, 4), +day.slice(5, 7) - 1, +day.slice(8, 10)).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
-/** One play's fuel and its words in order, each numbered in the colour it gave the grid; pressing one opens its meanings. */
+/** One play's fuel and its words in order, stacked in the grid's columns (GuessStack); pressing one opens its meanings. */
 function Play({
   title,
   words,
@@ -45,30 +45,7 @@ function Play({
           {unlocked > 0 && `, +${unlocked} bonus`}
         </p>
       )}
-      {guesses.length ? (
-        <ol className="guess-list">
-          {guesses.map((guess, i) => (
-            <li key={i}>
-              <button type="button" title={`Meanings of ${guess.trimStart()}`} onClick={() => onOpenWord(guess.trimStart())}>
-                <span className={`order ${guessFill(i)}`}>{i + 1}</span>
-                {guess.trimStart()}
-                {unlocks[i].length > 0 && (
-                  <span
-                    className="unlocks"
-                    role="img"
-                    title={`Unlocked ${unlocks[i].map((r) => words[r]).join(' and ')}: +${unlocks[i].length} fuel`}
-                    aria-label={`Unlocked ${unlocks[i].map((r) => words[r]).join(' and ')}`}
-                  >
-                    ◆
-                  </span>
-                )}
-              </button>
-            </li>
-          ))}
-        </ol>
-      ) : (
-        <p className="empty">None yet</p>
-      )}
+      {guesses.length ? <GuessStack guesses={guesses} unlocks={unlocks} onOpenWord={onOpenWord} /> : <p className="empty">None yet</p>}
     </section>
   );
 }
@@ -111,81 +88,81 @@ export function History({ onClose, onOpenWord, covered }: { onClose: () => void;
             ✕
           </button>
         </header>
-
-        <div className="day-picker">
-          <button
-            type="button"
-            className="day-step"
-            aria-label="Previous day"
-            title="Previous day"
-            disabled={day <= FIRST_DAY}
-            onClick={() => open(addDays(day, -1))}
-          >
-            ‹
-          </button>
-          <input
-            type="date"
-            aria-label="Day"
-            value={draft}
-            min={FIRST_DAY}
-            max={TODAY}
-            onChange={(e) => {
-              const typed = e.currentTarget.value;
-              setDraft(typed);
-              if (typed >= FIRST_DAY && typed <= TODAY) open(typed);
-            }}
-            onBlur={() => setDraft(day)}
-          />
-          <button
-            type="button"
-            className="day-step"
-            aria-label="Next day"
-            title="Next day"
-            disabled={day >= TODAY}
-            onClick={() => open(addDays(day, 1))}
-          >
-            ›
-          </button>
-          {day !== TODAY && (
-            <button type="button" className="to-today" onClick={() => open(TODAY)}>
-              Jump to Today
+        <div className="dialog-body">
+          <div className="day-picker">
+            <button
+              type="button"
+              className="day-step"
+              aria-label="Previous day"
+              title="Previous day"
+              disabled={day <= FIRST_DAY}
+              onClick={() => open(addDays(day, -1))}
+            >
+              ‹
             </button>
-          )}
-        </div>
+            <input
+              type="date"
+              aria-label="Day"
+              value={draft}
+              min={FIRST_DAY}
+              max={TODAY}
+              onChange={(e) => {
+                const typed = e.currentTarget.value;
+                setDraft(typed);
+                if (typed >= FIRST_DAY && typed <= TODAY) open(typed);
+              }}
+              onBlur={() => setDraft(day)}
+            />
+            <button
+              type="button"
+              className="day-step"
+              aria-label="Next day"
+              title="Next day"
+              disabled={day >= TODAY}
+              onClick={() => open(addDays(day, 1))}
+            >
+              ›
+            </button>
+            {day !== TODAY && (
+              <button type="button" className="to-today" onClick={() => open(TODAY)}>
+                Jump to Today
+              </button>
+            )}
+          </div>
 
-        <Play
-          title={earlier.length ? `Play ${earlier.length + 1}` : null}
-          words={game.words}
-          revealed={game.revealed}
-          guesses={game.guesses}
-          solved={game.solved}
-          onOpenWord={onOpenWord}
-        />
-        {earlier.map((play, i) => (
           <Play
-            key={earlier.length - i}
-            title={`Play ${earlier.length - i}`}
-            words={play.words}
-            revealed={play.revealed}
-            guesses={play.guesses}
-            solved={play.solved}
+            title={earlier.length ? `Play ${earlier.length + 1}` : null}
+            words={game.words}
+            revealed={game.revealed}
+            guesses={game.guesses}
+            solved={game.solved}
             onOpenWord={onOpenWord}
           />
-        ))}
+          {earlier.map((play, i) => (
+            <Play
+              key={earlier.length - i}
+              title={`Play ${earlier.length - i}`}
+              words={play.words}
+              revealed={play.revealed}
+              guesses={play.guesses}
+              solved={play.solved}
+              onOpenWord={onOpenWord}
+            />
+          ))}
 
-        {played.length > 0 && (
-          <>
-            <h3 className="days-played">Days played</h3>
-            <div className="played-days">
-              {played.map((d) => (
-                <button key={d} type="button" className={d === day ? 'active' : ''} aria-pressed={d === day} onClick={() => open(d)}>
-                  {shortDate(d)}
-                </button>
-              ))}
-            </div>
-          </>
-        )}
-
+          {played.length > 0 && (
+            <>
+              <h3 className="days-played">Days played</h3>
+              <div className="played-days">
+                {played.map((d) => (
+                  <button key={d} type="button" className={d === day ? 'active' : ''} aria-pressed={d === day} onClick={() => open(d)}>
+                    {shortDate(d)}
+                  </button>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
         {/* The open day is already the one behind the dialog: this goes to it. */}
         <footer className="history-footer">
           <button type="button" className="play-day" onClick={onClose}>

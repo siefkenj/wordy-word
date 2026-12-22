@@ -1,37 +1,28 @@
-// Builds the game's word lists from SCOWL (via the wordlist-english package).
+// Builds the game's word lists from SCOWL (via the wordlist-english package, see scowl.mjs).
 //   src/game/words-answers.txt  words a puzzle may hide (SCOWL sizes 10, 20 and 35, minus review/not-answers.txt)
-//   src/game/words-valid.txt    every word a player may spell (SCOWL up to size 70, all spellings)
+//   src/game/words-valid.txt    every word a player may spell (SCOWL up to size 70, all spellings), plus the
+//                               reviewed words SCOWL leaves out (review/extra-valid.txt: slang, and singulars)
 // Only lowercase a–z words that fit on the wheel are kept, so proper nouns and abbreviations drop out.
 // Run with: npm run words
-import { createRequire } from 'node:module';
 import { readFileSync, writeFileSync } from 'node:fs';
+import { fits, scowlCommon, scowlValid } from './scowl.mjs';
 
-const require = createRequire(import.meta.url);
-const lists = require('wordlist-english');
-
-const MIN = 3;
-const MAX = 6;
-const fits = (w) => w.length >= MIN && w.length <= MAX && /^[a-z]+$/.test(w);
-const tiers = (prefix, sizes) => sizes.flatMap((n) => lists[`${prefix}/${n}`] ?? []);
-
-const SIZES = [10, 20, 35, 40, 50, 55, 60, 70];
-const valid = new Set(
-  ['english', 'english/american', 'english/british', 'english/canadian', 'english/australian']
-    .flatMap((p) => tiers(p, SIZES))
-    .filter(fits),
-);
-
-// Hand-reviewed words that never become hidden words (they stay valid guesses).
-const NOT_ANSWERS = new Set(
-  readFileSync(new URL('./review/not-answers.txt', import.meta.url), 'utf8')
+/** A reviewed list's words: one or more per line, # starts a comment. */
+const reviewed = (file) =>
+  readFileSync(new URL(`./review/${file}`, import.meta.url), 'utf8')
     .split('\n')
-    .filter((l) => !l.startsWith('#'))
+    .map((l) => l.replace(/#.*/, ''))
     .join(' ')
     .split(/\s+/)
-    .filter(Boolean),
-);
+    .filter(Boolean);
 
-const common = new Set(tiers('english', [10, 20, 35]).filter(fits));
+const valid = scowlValid();
+for (const w of reviewed('extra-valid.txt')) if (fits(w)) valid.add(w);
+
+// Hand-reviewed words that never become hidden words (they stay valid guesses).
+const NOT_ANSWERS = new Set(reviewed('not-answers.txt'));
+
+const common = scowlCommon();
 // Plurals make dull answers ("cats" when "cat" is there too).
 const isPlural = (w) => w.endsWith('s') && !w.endsWith('ss') && (common.has(w.slice(0, -1)) || (w.endsWith('es') && common.has(w.slice(0, -2))));
 const answers = [...common].filter((w) => !isPlural(w) && !NOT_ANSWERS.has(w)).sort();

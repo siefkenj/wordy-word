@@ -93,6 +93,34 @@ const MAX_CARD_SENSES = 8;
 const QUOTATION_HEADING = /^(c\. )?\d{3,4}\b.*:$/;
 
 /**
+ * A label saying only whether a noun is countable: "countable", "chiefly uncountable", "countable and uncountable",
+ * "often treated as uncountable", "uncountable or in the plural".
+ */
+const COUNTABILITY =
+  /^(?:(?:chiefly|usually|often|mostly|now|also|sometimes|rarely|formerly|typically|generally|normally) )*(?:treated as )?(?:countable|uncountable)(?: (?:and|or) (?:countable|uncountable|invariant|(?:in the )?singular|(?:in the )?plural))?$/i;
+
+/**
+ * A meaning without countability labels in its brackets ("(countable, informal) A ..." becomes "(informal) A ...";
+ * brackets left empty go): players don't need them. Elsewhere, "countable" is part of what a meaning says, and stays.
+ */
+function withoutCountability(def) {
+  const out = def.replace(/ ?\(([^()]*)\) ?/g, (whole, label, at) => {
+    // Its labels, each with the separator before it.
+    const tokens = label.split(/([,;] )/);
+    const parts = [{ sep: '', text: tokens[0] }];
+    for (let k = 1; k < tokens.length; k += 2) parts.push({ sep: tokens[k], text: tokens[k + 1] });
+    const kept = parts.filter((p) => !COUNTABILITY.test(p.text.trim()));
+    if (kept.length === parts.length) return whole;
+    const lead = whole.startsWith(' ') ? ' ' : '';
+    const trail = whole.endsWith(' ') ? ' ' : '';
+    // Gone entirely: one space stays between the words either side (none at the start).
+    if (!kept.length) return at === 0 ? '' : lead || trail;
+    return `${lead}(${kept.map((p, k) => (k ? p.sep : '') + p.text).join('')})${trail}`;
+  });
+  return out.trim() ? out : def;
+}
+
+/**
  * Card groups: one per Wiktionary entry.
  * `ownOnly` leaves out the entries that only say the word is a form of another.
  */
@@ -103,7 +131,7 @@ function wiktionaryGroups(word, ownOnly = false) {
     const byDef = new Map();
     for (const s of entry.senses) {
       if ((ownOnly && isForm(s)) || QUOTATION_HEADING.test(s.g)) continue;
-      const sense = byDef.get(s.g) ?? { def: s.g };
+      const sense = byDef.get(s.g) ?? { def: withoutCountability(s.g) };
       byDef.set(s.g, sense);
       for (const field of ['ex', 'syn']) if (s[field]) sense[field] = [...new Set([...(sense[field] ?? []), ...s[field]])];
       if (s.kind) sense.kind ??= s.kind;

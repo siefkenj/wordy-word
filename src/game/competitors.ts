@@ -1,15 +1,14 @@
 import { rngFor, shuffled } from '../daily/random';
 import { THEME_IDS, type ThemeId } from '../store/wheelSlice';
-import { carefulPlayer, randomPlayer, type Board } from './strategies';
+import { carefulPlayer, randomPlayer, type Board, type Play } from './strategies';
 
-/** A computer player in the launch: another theme's mascot, and the fuel it finished the day's board with. */
-export interface Competitor {
+/** A computer player in the launch: another theme's mascot, and its game of the day's board. */
+export interface Competitor extends Play {
   theme: ThemeId;
-  fuel: number;
 }
 
 /**
- * The day's two competitors: two mascots other than the player's, each with one computer player's score (which
+ * The day's two competitors: two mascots other than the player's, each with one computer player's game (which
  * plays which isn't shown). Seeded by the date, so everyone races the same scores.
  */
 export function competitorsFor(board: Board, playerTheme: ThemeId): Competitor[] {
@@ -20,7 +19,7 @@ export function competitorsFor(board: Board, playerTheme: ThemeId): Competitor[]
   );
   const [a, b] = shuffled([randomPlayer(board), carefulPlayer(board)], rng);
   return [
-    { theme: first, fuel: a },
-    { theme: second, fuel: b },
+    { theme: first, ...a },
+    { theme: second, ...b },
   ];
 }

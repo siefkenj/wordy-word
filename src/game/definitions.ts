@@ -2,12 +2,15 @@
  * Word meanings from Wiktionary (scripts/build-definitions.mjs), fetched in small pieces only when needed:
  * a word's full entry comes in a file with the others that begin with the same three letters.
  */
-const cache = new Map<string, Promise<Record<string, unknown>>>();
+const cache = new Map<string, Promise<Record<string, unknown> | null>>();
 /** Files that have arrived, for reading without waiting. */
 const loaded = new Map<string, Record<string, unknown>>();
 
-/** A file from public/ (served next to the game), or {} if there is none, e.g. no word begins that way. */
-function dataFile<T>(path: string): Promise<Record<string, T>> {
+/**
+ * A file from public/ (served next to the game), or {} if there is none, e.g. no word begins that way; null if it
+ * couldn't be fetched (offline, and not saved ahead: see offline.ts).
+ */
+function dataFile<T>(path: string): Promise<Record<string, T> | null> {
   if (!cache.has(path)) {
     cache.set(
       path,
@@ -18,16 +21,17 @@ function dataFile<T>(path: string): Promise<Record<string, T>> {
           return data;
         })
         .catch(() => {
-          // Offline or missing: try again next time.
+          // Offline: try again next time.
           cache.delete(path);
-          return {};
+          return null;
         }),
     );
   }
-  return cache.get(path)! as Promise<Record<string, T>>;
+  return cache.get(path)! as Promise<Record<string, T> | null>;
 }
 
-const lexiconFile = (lower: string) => `lexicon/${lower.slice(0, 3)}.json`;
+/** The file (under public/) with a word's entry: with the others that begin with the same three letters. */
+export const lexiconFile = (lower: string) => `lexicon/${lower.slice(0, 3)}.json`;
 
 /** Starts fetching the entries of the given words. */
 export function prefetchMeanings(words: readonly string[]) {
@@ -59,10 +63,11 @@ export interface LexiconEntry {
   also?: SenseGroup[];
 }
 
-/** A word's entry, or null if there is none. */
-export async function lexiconEntry(word: string): Promise<LexiconEntry | null> {
+/** A word's entry; null if there is none, 'offline' if it couldn't be fetched. */
+export async function lexiconEntry(word: string): Promise<LexiconEntry | null | 'offline'> {
   const lower = word.toLowerCase();
-  return (await dataFile<LexiconEntry>(lexiconFile(lower)))[lower] ?? null;
+  const file = await dataFile<LexiconEntry>(lexiconFile(lower));
+  return file ? (file[lower] ?? null) : 'offline';
 }
 
 /** The same, if its file has already arrived; otherwise undefined. */

@@ -1,6 +1,6 @@
 import { fuelText } from '../game/score';
 import type { ThemeId } from '../store/wheelSlice';
-import { MASCOTS } from './mascots';
+import { MASCOTS, haloOf } from './mascots';
 import type { ParticleSystem } from './particles';
 import type { FxQuality } from './quality';
 import { sprite } from './sprites';
@@ -49,6 +49,12 @@ interface Profile {
   /** Whether it falls over onto its side once it has landed. */
   tip?: boolean;
 }
+
+/** How far a mascot bobs up and down as it hovers, px. */
+const BOB = 3;
+
+/** The halo round each mascot (a soft shadow in a deep shade of its hue, see haloOf): its blur, as a share of its size. */
+const HALO_SIZE = 0.12;
 
 /** How long tipping over takes, ms. */
 const TIP = 500;
@@ -188,6 +194,7 @@ export const launchHooks = { wake: () => {} };
 /** Launches the mascots together (in place of any up); done once they have all reached their heights. */
 export function launch(entries: Entry[]): Promise<void> {
   racers.length = 0;
+  setSpots([]);
   const start = performance.now();
   const arrivals = entries.map(
     ({ theme, fuel, lane }) =>
@@ -214,7 +221,37 @@ export function launch(entries: Entry[]): Promise<void> {
 /** Takes down any mascot up (the game started again, or another opened). */
 export function clearRacers() {
   racers.length = 0;
+  setSpots([]);
 }
+
+/**
+ * Where a mascot that has arrived is (screen px, its middle; where it hovers about, not bobbing), or its icon on
+ * the scale, by lane, so the page can put a button there.
+ */
+export interface IconSpot {
+  kind: 'mascot' | 'icon';
+  lane: number;
+  x: number;
+  y: number;
+  size: number;
+}
+
+let spots: IconSpot[] = [];
+const spotListeners = new Set<() => void>();
+function setSpots(next: IconSpot[]) {
+  if (JSON.stringify(next) === JSON.stringify(spots)) return;
+  spots = next;
+  for (const listener of spotListeners) listener();
+}
+
+/** The icons on the scale, for useSyncExternalStore. */
+export const iconSpots = {
+  subscribe(listener: () => void) {
+    spotListeners.add(listener);
+    return () => spotListeners.delete(listener);
+  },
+  get: () => spots,
+};
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -253,7 +290,7 @@ function placeAt(r: Racer, s: Stage, ms: number, t: number) {
   }
   // Sways on the way up, settling as it arrives; then hovers, bobbing.
   const swayAt = (v: number) => p.sway * (1 - v) * Math.sin(v * Math.PI * 2 * p.sways);
-  const bob = u < 1 ? 0 : 3 * Math.sin((ms - p.charge - p.climb) / 450);
+  const bob = u < 1 ? 0 : BOB * Math.sin((ms - p.charge - p.climb) / 450);
   return {
     x: x0 + swayAt(u),
     y: s.from.y + (target - s.from.y) * p.ease(u) + bob,
@@ -277,6 +314,8 @@ export function drawRacers(
 ) {
   if (!racers.length) return false;
   const t = now / 1000;
+  // Where the mascots that have arrived are, for their buttons.
+  const mascotSpots: IconSpot[] = [];
   const places = racers.map((r) => placeAt(r, stage, now - r.start, t));
   const player = racers.find((r) => r.lane === 0) ?? racers[0];
   // How far up the scale each is: on the way up, where it is; once there, its fuel (so its bobbing doesn't make
@@ -342,24 +381,29 @@ export function drawRacers(
     }
 
     drawMascot(front, r.theme, at.x, at.y, r.size * at.scale, at.tilt, theme.palette.accent);
-    if (r.arrived) drawFuel(front, r, at, Math.min(1, (u - 1) * (p.climb / 300)));
+    // "You" stays still under the player's, at the height it hovers about (one that only hopped stays put anyway).
+    const rest = p.hop ? at.y : heightOf(stage, r.fuel);
+    if (r.arrived) {
+      drawFuel(front, r, at, rest, Math.min(1, (u - 1) * (p.climb / 300)));
+      mascotSpots.push({ kind: 'mascot', lane: r.lane, x: Math.round(at.x), y: Math.round(rest), size: Math.round(r.size) });
+    }
   });
-  drawIcons(front, stage);
+  setSpots([...mascotSpots, ...drawIcons(front, stage)]);
   return true;
 }
 
 /**
  * Each mascot that has arrived, as an icon left of the scale at its height, the player's with "You" under it;
- * icons at nearly the same height go side by side, the player's nearest the scale.
+ * icons at nearly the same height go side by side, the player's nearest the scale. Returns where they are.
  */
-function drawIcons(ctx: CanvasRenderingContext2D, s: Stage) {
-  const placed: { y: number; x: number }[] = [];
+function drawIcons(ctx: CanvasRenderingContext2D, s: Stage): IconSpot[] {
+  const placed: IconSpot[] = [];
   const arrived = racers.filter((r) => r.arrived).sort((a, b) => Math.abs(a.lane) - Math.abs(b.lane));
   for (const r of arrived) {
     const y = heightOf(s, r.fuel);
     const beside = placed.filter((p) => Math.abs(p.y - y) < ICON * 0.9);
     const x = s.scaleX - 10 - ICON / 2 - beside.length * (ICON + 2);
-    placed.push({ x, y });
+    placed.push({ kind: 'icon', lane: r.lane, x: Math.round(x), y: Math.round(y), size: ICON });
     drawMascot(ctx, r.theme, x, y, ICON, 0);
     if (r.lane === 0) {
       ctx.save();
@@ -373,6 +417,7 @@ function drawIcons(ctx: CanvasRenderingContext2D, s: Stage) {
       ctx.restore();
     }
   }
+  return placed;
 }
 
 /** The scale: a line from 0 up to its top with a tick for each fuel (numbered on its outer side), lit up to `reached`. */
@@ -407,7 +452,7 @@ function drawScale(ctx: CanvasRenderingContext2D, s: Stage, reached: number, acc
   ctx.restore();
 }
 
-/** A mascot `size` px high at x, y, outlined; over a glow of `glow`'s colour, if given. */
+/** A mascot `size` px high at x, y, in its halo; over a glow of `glow`'s colour, if given. */
 function drawMascot(ctx: CanvasRenderingContext2D, theme: ThemeId, x: number, y: number, size: number, tilt: number, glow?: string) {
   const m = MASCOTS[theme];
   if (glow) {
@@ -419,17 +464,26 @@ function drawMascot(ctx: CanvasRenderingContext2D, theme: ThemeId, x: number, y:
     ctx.globalCompositeOperation = 'source-over';
   }
   ctx.save();
+  // A soft dark halo hugging its outline, so it stands out against its own theme's colours. Shadows ignore the
+  // canvas's scaling, so the blur is in the canvas's own pixels.
+  ctx.shadowColor = haloOf(m);
+  ctx.shadowBlur = size * HALO_SIZE * ctx.getTransform().a;
   ctx.translate(x, y);
   ctx.rotate(tilt);
   ctx.scale(size / 100, size / 100);
   ctx.translate(-50, -50);
-  // Outlined in dark first, so it stands out against its own theme's colours.
-  ctx.strokeStyle = 'rgba(20, 10, 35, 0.85)';
-  ctx.lineWidth = 6;
-  ctx.lineJoin = 'round';
-  for (const d of pathsOf(m.shapes)) ctx.stroke(d);
   ctx.fillStyle = m.color;
+  // Twice, for a stronger halo.
   for (const d of pathsOf(m.shapes)) ctx.fill(d);
+  for (const d of pathsOf(m.shapes)) ctx.fill(d);
+  ctx.shadowColor = 'transparent';
+  ctx.strokeStyle = 'rgba(20, 10, 35, 0.85)';
+  ctx.lineJoin = 'round';
+  if (m.cuts) {
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    for (const d of pathsOf(m.cuts)) ctx.stroke(d);
+  }
   ctx.fillStyle = '#1a1030';
   for (const [ex, ey, rad] of m.eyes) {
     ctx.beginPath();
@@ -439,8 +493,8 @@ function drawMascot(ctx: CanvasRenderingContext2D, theme: ThemeId, x: number, y:
   ctx.restore();
 }
 
-/** Once it has arrived, its fuel over its head, fading in; the player's bigger, with "You" under it. */
-function drawFuel(ctx: CanvasRenderingContext2D, r: Racer, at: { x: number; y: number }, shown: number) {
+/** Once it has arrived, its fuel over its head, fading in; the player's bigger, with "You" under it (at `rest`, not bobbing). */
+function drawFuel(ctx: CanvasRenderingContext2D, r: Racer, at: { x: number; y: number }, rest: number, shown: number) {
   ctx.save();
   ctx.globalAlpha = shown;
   ctx.font = `900 ${r.lane === 0 ? 24 : 18}px system-ui, sans-serif`;
@@ -453,7 +507,7 @@ function drawFuel(ctx: CanvasRenderingContext2D, r: Racer, at: { x: number; y: n
   if (r.lane === 0) {
     ctx.font = '800 13px system-ui, sans-serif';
     ctx.textBaseline = 'top';
-    ctx.fillText('You', at.x, at.y + r.size * 0.45);
+    ctx.fillText('You', at.x, rest + r.size * 0.45 + BOB);
   }
   ctx.restore();
 }

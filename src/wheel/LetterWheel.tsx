@@ -1,6 +1,6 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import { launch } from '../fx/launch';
-import { competitorsFor } from '../game/competitors';
+import type { Competitor } from '../game/competitors';
 import { useScore } from '../game/useScore';
 import { useAppDispatch, useAppSelector } from '../store';
 import { swipeReleased } from '../store/thunks';
@@ -43,7 +43,16 @@ const PASS_REACH = 0.72;
 /** Letting go within this of a letter (as a share of its radius) sends the word, as when overshooting the last letter; further off, it is called off. */
 const RELEASE_REACH = 1.8;
 
-export function LetterWheel({ onSeeScore }: { onSeeScore: () => void }) {
+/** The wheel; once the game is won, Launch races the player's mascot against `competitors`. */
+export function LetterWheel({
+  onSeeScore,
+  onFuelSummary,
+  competitors,
+}: {
+  onSeeScore: () => void;
+  onFuelSummary: () => void;
+  competitors: Competitor[];
+}) {
   const dispatch = useAppDispatch();
   const solved = useAppSelector((s) => s.game.solved);
   const letters = useAppSelector((s) => s.wheel.letters);
@@ -52,16 +61,6 @@ export function LetterWheel({ onSeeScore }: { onSeeScore: () => void }) {
   const typing = useAppSelector((s) => s.wheel.input === 'keyboard' && s.wheel.selected.length > 0);
   const theme = useAppSelector((s) => s.wheel.theme);
   const { fuel } = useScore();
-  const dayKey = useAppSelector((s) => s.game.dayKey);
-  const words = useAppSelector((s) => s.game.words);
-  const offsets = useAppSelector((s) => s.game.offsets);
-  // The board's six letters (the wheel's letters include the space keys).
-  const boardLetters = useAppSelector((s) => s.game.letters);
-  // The day's two computer players, who race the player's mascot (worked out once the game is won).
-  const competitors = useMemo(
-    () => (solved ? competitorsFor({ dayKey, letters: boardLetters, words, offsets }, theme) : []),
-    [solved, dayKey, boardLetters, words, offsets, theme],
-  );
   // The mascot on its way up (Launch waits for it to reach its height before it can go again).
   const [flying, setFlying] = useState(false);
   const pointerId = useRef<number | null>(null);
@@ -182,7 +181,7 @@ export function LetterWheel({ onSeeScore }: { onSeeScore: () => void }) {
       >
         <div className="wheel-disk" />
         <div className="space-keys">
-          <FuelGauge />
+          <FuelGauge onSummary={onFuelSummary} />
           {spaceIndices(letters).map((idx) => (
             <div
               key={idx}

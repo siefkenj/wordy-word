@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "words": "node scripts/build-words.mjs",
+    "words": "node scripts/build-words.mjs && python3 scripts/build-frequencies.py",
     "calendar": "node scripts/build-calendar.mjs",
     "definitions": "node scripts/build-definitions.mjs"
   },
