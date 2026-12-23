@@ -3,7 +3,8 @@ guesses common words more readily than rare ones.
 
 Writes src/game/words-zipf.txt: for each word of src/game/words-valid.txt, in the same order, its frequency on
 wordfreq's Zipf scale (3 is once per million words, 4 ten times that; 0 when wordfreq doesn't know it), times 10
-and rounded. `npm run words` runs this after build-words.mjs. Needs wordfreq (pip install wordfreq).
+and rounded. Run after `npm run words`, when the valid words change, with: npm run frequencies. Needs wordfreq
+(pip install wordfreq; the committed file was made with 3.1.1). npm run words checks the file has one line per word.
 """
 
 from pathlib import Path

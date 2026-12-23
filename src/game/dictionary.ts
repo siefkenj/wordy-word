@@ -19,7 +19,7 @@ const VALID = new Set(VALID_WORDS);
 /** How common each word is (scripts/build-frequencies.py): per million words, from wordfreq's Zipf values. */
 const zipfs = zipfText.split('\n').filter(Boolean).map(Number);
 // One per word, matched by line: a word list rebuilt without them would give each word another's.
-if (zipfs.length !== VALID_WORDS.length) throw new Error('words-zipf.txt is out of date with words-valid.txt: run npm run words');
+if (zipfs.length !== VALID_WORDS.length) throw new Error('words-zipf.txt is out of date with words-valid.txt: run npm run frequencies');
 const FREQUENCY = new Map(VALID_WORDS.map((w, i) => [w, 10 ** (zipfs[i] / 10 - 3)]));
 
 /** How often a word is used, per million words (a little above 0 for those too rare to count). */

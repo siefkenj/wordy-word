@@ -35,7 +35,8 @@ jobs:
             npm ci
             # The word lists and calendar are generated from the review files in scripts/review/ and
             # committed. Regenerating them must change nothing; otherwise a review file was edited without
-            # rerunning the scripts (npm run words, then npm run calendar).
+            # rerunning the scripts (npm run words and npm run frequencies, then npm run calendar). The
+            # frequencies need Python, so CI doesn't make them; npm run words checks there's one per word.
             npm run words
             npm run calendar
             git config --global --add safe.directory "$PWD"

@@ -3,7 +3,8 @@
 //   src/game/words-valid.txt    every word a player may spell (SCOWL up to size 70, all spellings), plus the
 //                               reviewed words SCOWL leaves out (review/extra-valid.txt: slang, and singulars)
 // Only lowercase a–z words that fit on the wheel are kept, so proper nouns and abbreviations drop out.
-// Run with: npm run words
+// Run with: npm run words. When the valid words change, run npm run frequencies too (it needs Python with wordfreq,
+// which the dev container and CI don't have): this checks words-zipf.txt still has one line per valid word.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fits, scowlCommon, scowlValid } from './scowl.mjs';
 
@@ -30,3 +31,10 @@ const answers = [...common].filter((w) => !isPlural(w) && !NOT_ANSWERS.has(w)).s
 writeFileSync(new URL('../src/game/words-answers.txt', import.meta.url), answers.join('\n') + '\n');
 writeFileSync(new URL('../src/game/words-valid.txt', import.meta.url), [...valid].sort().join('\n') + '\n');
 console.log(`answers: ${answers.length} words, valid: ${valid.size} words`);
+
+// How common each valid word is, one per line in the same order (build-frequencies.py).
+const zipfs = readFileSync(new URL('../src/game/words-zipf.txt', import.meta.url), 'utf8').split('\n').filter(Boolean);
+if (zipfs.length !== valid.size) {
+  console.error(`words-zipf.txt has ${zipfs.length} lines for ${valid.size} valid words: run npm run frequencies`);
+  process.exit(1);
+}
