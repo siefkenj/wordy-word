@@ -1,12 +1,12 @@
 import { rngFor, type Rng } from '../daily/random';
-import { ANSWER_WORDS, VALID_WORDS, wordFrequency } from './dictionary';
+import { VALID_WORDS, wordFrequency } from './dictionary';
 import { MIN_WORD_LENGTH, canSpell } from './puzzle';
 import { cellsMatched, placeGuess } from './rules';
 import { scoreOf } from './score';
 
 // Two computer players, who race the player's mascot when it is launched. Each plays the day's board once,
-// by the game's own rules and scoring, seeded by the date: everyone sees the same scores. Neither plans for
-// bonus fuel; any they get is by chance.
+// by the game's own rules and scoring, seeded by the date: everyone sees the same scores. One guesses at random;
+// the other knows the hidden words. Neither plans for bonus fuel; any they get is by chance.
 
 /** The board a game is played on. */
 export interface Board {
@@ -58,13 +58,13 @@ class Game {
 
   /**
    * The spaces to type before `word`: none if an unsolved row of its length starts in the first column (or
-   * none is left); otherwise enough to line it up with one, `prefer` if that's one of them.
+   * none is left); otherwise enough to line it up with one.
    */
-  spacesFor(word: string, rng: Rng, prefer?: number) {
+  spacesFor(word: string, rng: Rng) {
     const { words, offsets } = this.board;
     const open = words.map((_, r) => r).filter((r) => words[r].length === word.length && !this.solvedRow(r));
     if (!open.length || open.some((r) => offsets[r] === 0)) return '';
-    const row = prefer !== undefined && open.includes(prefer) ? prefer : open[Math.floor(rng() * open.length)];
+    const row = open[Math.floor(rng() * open.length)];
     return ' '.repeat(offsets[row]);
   }
 }
@@ -117,69 +117,12 @@ export function randomGames(board: Board): Play[] {
 }
 
 /**
- * Works out the hidden words from what the board shows. For each unsolved row it keeps the common words that
- * could still be there: the right length, spelled from the letters, agreeing with every letter uncovered in it
- * and with none ruled out (a letter that went over one of its cells and didn't uncover it isn't there), and not
- * already sent without filling a row. It takes the row with the fewest left (the shorter on a tie), and sends
- * the one sharing the most letters, column by column, with the row's other possibilities.
+ * Knows the hidden words, and sends them longest first (rows of the same length in grid order), leaving out any
+ * whose row other words have already uncovered.
  */
-export function carefulPlayer(board: Board): Play {
-  const rng = rngFor('competitor', 'careful', board.dayKey);
+export function longestFirstPlayer(board: Board): Play {
   const game = new Game(board);
-  const { words, offsets } = board;
-  const common = spellable(ANSWER_WORDS, board.letters);
-  const every = spellable(VALID_WORDS, board.letters);
-  // ruledOut[row][letter position]: letters that aren't there.
-  const ruledOut = words.map((w) => [...w].map(() => new Set<string>()));
-  // Words sent that didn't fill a row: none of them is hidden.
-  const notHidden = new Set<string>();
-
-  const fits = (r: number, w: string) =>
-    w.length === words[r].length &&
-    !notHidden.has(w) &&
-    // A solved row's word is no other row's.
-    !words.some((h, k) => k !== r && game.solvedRow(k) && h === w) &&
-    [...w].every((ch, c) => {
-      const by = game.revealed[r][c];
-      return by !== null ? words[r][c] === ch : !ruledOut[r][c].has(ch);
-    });
-  const possible = (r: number) => {
-    const found = common.filter((w) => fits(r, w));
-    // The hidden word isn't a common one: any word the game accepts.
-    return found.length ? found : every.filter((w) => fits(r, w));
-  };
-
-  while (!game.solved && game.guesses.length < MAX_WORDS) {
-    const rows = words.map((_, r) => r).filter((r) => !game.solvedRow(r));
-    const options = new Map(rows.map((r) => [r, possible(r)]));
-    const fewest = Math.min(...rows.map((r) => options.get(r)!.length));
-    const tied = rows.filter((r) => options.get(r)!.length === fewest);
-    const shortest = Math.min(...tied.map((r) => words[r].length));
-    const shortTied = tied.filter((r) => words[r].length === shortest);
-    const row = shortTied[Math.floor(rng() * shortTied.length)];
-
-    // The possibility sharing the most letters with the others, column by column.
-    const choices = options.get(row)!;
-    if (!choices.length) break;
-    const shared = (w: string) => choices.reduce((n, other) => n + [...w].filter((ch, c) => other[c] === ch).length, 0);
-    const best = Math.max(...choices.map(shared));
-    const top = choices.filter((w) => shared(w) === best);
-    const word = top[Math.floor(rng() * top.length)];
-
-    const typed = game.spacesFor(word, rng, row) + word;
-    const placed = game.placed(typed);
-    if (placed === null || !game.send(typed)) {
-      notHidden.add(word);
-      continue;
-    }
-    // What it learned: each cell a letter went over and didn't uncover can't be that letter.
-    words.forEach((h, r) => {
-      for (let col = 0; col < placed.length; col++) {
-        const c = col - offsets[r];
-        if (c >= 0 && c < h.length && placed[col] !== ' ' && h[c] !== placed[col]) ruledOut[r][c].add(placed[col]);
-      }
-    });
-    if (!words.includes(word)) notHidden.add(word);
-  }
+  const order = board.words.map((w, r) => ({ w, r })).sort((a, b) => b.w.length - a.w.length || a.r - b.r);
+  for (const { w, r } of order) if (!game.solvedRow(r)) game.send(w);
   return { guesses: game.guesses, fuel: game.fuel };
 }

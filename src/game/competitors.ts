@@ -1,6 +1,6 @@
 import { rngFor, shuffled } from '../daily/random';
 import { THEME_IDS, type ThemeId } from '../store/wheelSlice';
-import { carefulPlayer, randomPlayer, type Board, type Play } from './strategies';
+import { longestFirstPlayer, randomPlayer, type Board, type Play } from './strategies';
 
 /** A computer player in the launch: another theme's mascot, and its game of the day's board. */
 export interface Competitor extends Play {
@@ -17,7 +17,7 @@ export function competitorsFor(board: Board, playerTheme: ThemeId): Competitor[]
     THEME_IDS.filter((t) => t !== playerTheme),
     rng,
   );
-  const [a, b] = shuffled([randomPlayer(board), carefulPlayer(board)], rng);
+  const [a, b] = shuffled([randomPlayer(board), longestFirstPlayer(board)], rng);
   return [
     { theme: first, ...a },
     { theme: second, ...b },
