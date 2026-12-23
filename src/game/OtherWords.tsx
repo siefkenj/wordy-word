@@ -118,8 +118,9 @@ export function OtherWords({ onOpenWord }: { onOpenWord: (word: string) => void 
     >
       {/* More words above the three shown. */}
       {canOpen && !open && (
-        <span className="other-more" aria-hidden="true">
-          ⋮
+        <span className="other-more">
+          <span aria-hidden="true">⋮</span>
+          <span className="visually-hidden">{others.length - 3} more</span>
         </span>
       )}
       <div ref={scrollRef} className="other-scroll" style={{ '--room': `${room}px` } as CSSProperties}>

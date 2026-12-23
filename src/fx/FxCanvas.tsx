@@ -158,9 +158,23 @@ export function FxCanvas({ paused }: { paused: boolean }) {
 
     // ---- Bursts when a letter joins the word, bigger ones when a word is submitted. ----
     let prev = store.getState().wheel;
+    // The board and the theme the mascots up were launched for.
+    const launchKey = ({ game, wheel }: ReturnType<typeof store.getState>) =>
+      `${game.dayKey} ${game.words.join(',')} ${game.offsets.join(',')} ${wheel.theme}`;
+    let launchedFor = launchKey(store.getState());
     const unsubscribe = store.subscribe(() => {
       // Anything that changes may need drawing (a letter joins, a word is found, the game is won).
       wake();
+      // Another board opened, or the theme changed: the mascots up (and their replays) were for the old one.
+      const key = launchKey(store.getState());
+      if (key !== launchedFor) {
+        launchedFor = key;
+        if (launching) {
+          clearRacers();
+          launching = false;
+          layout();
+        }
+      }
       // Won: frame the grid and wheel, opening with a burst all the way round.
       const nowSolved = store.getState().game.solved;
       if (nowSolved !== solved) {

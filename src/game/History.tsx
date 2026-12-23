@@ -45,7 +45,11 @@ function Play({
           {unlocked > 0 && `, +${unlocked} bonus`}
         </p>
       )}
-      {guesses.length ? <GuessStack guesses={guesses} unlocks={unlocks} onOpenWord={onOpenWord} /> : <p className="empty">None yet</p>}
+      {guesses.length ? (
+        <GuessStack guesses={guesses} words={words} unlocks={unlocks} onOpenWord={onOpenWord} />
+      ) : (
+        <p className="empty">None yet</p>
+      )}
     </section>
   );
 }

@@ -1,0 +1,242 @@
+# Words a player may spell that SCOWL leaves out (build-words.mjs adds them; they are never hidden words).
+# Hand-picked: slang and informal words, clippings ("rad", "bro") and singulars of plurals SCOWL has ("app" for
+# "apps"), from the candidates find-extra-words.py lists; and onomatopoeia ("haha", "tock"). Left out: names,
+# abbreviations, foreign words, brands, misspellings, and contractions without their apostrophe.
+
+abs  # slang or informal
+admin  # slang or informal
+ahh  # slang or informal
+ahold  # slang or informal
+aight  # slang or informal
+aioli  # singular of aiolis
+alt  # slang or informal
+amped  # slang or informal
+app  # slang or informal; also the singular of apps
+arf  # onomatopoeia
+astro  # slang or informal
+aux  # slang or informal
+avi  # slang or informal
+ayy  # slang or informal
+badass  # slang or informal
+bae  # slang or informal
+bam  # slang or informal
+bestie  # slang or informal
+bev  # slang or informal
+bio  # slang or informal; also the singular of bios
+birdy  # slang or informal
+bleh  # slang or informal
+blin  # singular of blini
+boba  # slang or informal
+boho  # slang or informal
+boi  # slang or informal
+boing  # slang or informal
+boop  # slang or informal
+bork  # onomatopoeia
+bot  # slang or informal; also the singular of bots
+bro  # slang or informal
+brony  # slang or informal
+bruh  # slang or informal
+bruv  # slang or informal
+burb  # singular of burbs
+buzzy  # slang or informal
+bzz  # onomatopoeia
+cabbie  # slang or informal
+cami  # slang or informal
+camo  # slang or informal
+carb  # slang or informal; also the singular of carbs
+cert  # slang or informal; also the singular of certs
+chem  # slang or informal
+choco  # slang or informal
+col  # singular of cols
+collab  # slang or informal
+comp  # slang or informal; also the singular of comps
+coney  # singular of coneys
+config  # slang or informal
+convo  # slang or informal
+corp  # singular of corps
+cosmo  # slang or informal; also the singular of cosmos
+cray  # slang or informal
+crim  # slang or informal
+crit  # slang or informal
+cryo  # slang or informal
+crypto  # slang or informal
+cuz  # slang or informal
+cyber  # slang or informal
+dag  # singular of dags
+dawg  # slang or informal
+def  # slang or informal
+delish  # slang or informal
+demi  # slang or informal
+derp  # slang or informal
+dex  # slang or informal
+diff  # slang or informal
+digi  # slang or informal
+diss  # slang or informal
+distro  # slang or informal
+div  # slang or informal
+doobie  # slang or informal
+doofus  # slang or informal
+dox  # slang or informal
+eff  # slang or informal; also the singular of effs
+erm  # onomatopoeia
+evo  # slang or informal
+fam  # slang or informal
+fanart  # slang or informal
+fanfic  # slang or informal
+feely  # slang or informal
+fem  # slang or informal
+fic  # slang or informal
+gastro  # slang or informal
+geez  # slang or informal
+gen  # slang or informal; also the singular of gens
+girlie  # slang or informal
+goodie  # slang or informal
+goss  # slang or informal
+gov  # slang or informal
+gramp  # singular of gramps
+grr  # onomatopoeia
+guar  # singular of guars
+gurl  # slang or informal
+haha  # onomatopoeia
+har  # onomatopoeia
+heh  # onomatopoeia
+hella  # slang or informal
+het  # slang or informal
+holla  # slang or informal
+hon  # singular of hons
+hoppy  # slang or informal
+hoss  # slang or informal
+huck  # slang or informal
+ick  # slang or informal
+improv  # slang or informal
+indy  # singular of indies
+intro  # slang or informal; also the singular of intros
+ish  # slang or informal
+itty  # slang or informal
+juve  # slang or informal
+keto  # slang or informal
+kiddy  # slang or informal
+kool  # slang or informal
+krona  # singular of kronor
+kush  # slang or informal
+lat  # slang or informal; also the singular of lats
+lav  # slang or informal; also the singular of lavs
+ling  # singular of lings
+lipo  # slang or informal
+luv  # slang or informal
+mag  # slang or informal
+mani  # slang or informal
+marg  # slang or informal
+med  # slang or informal
+melee  # slang or informal
+merc  # slang or informal
+merch  # slang or informal
+meta  # slang or informal
+min  # slang or informal
+mmm  # onomatopoeia
+mobo  # slang or informal
+mol  # singular of mols
+mondo  # slang or informal
+mook  # slang or informal
+morph  # slang or informal; also the singular of morphs
+muni  # slang or informal
+muppet  # slang or informal
+mwah  # slang or informal
+nada  # slang or informal
+narco  # slang or informal
+nav  # slang or informal
+naw  # slang or informal
+neg  # slang or informal
+nerf  # slang or informal
+neuro  # slang or informal
+nite  # slang or informal
+nom  # slang or informal
+noms  # slang or informal
+noob  # slang or informal
+nother  # slang or informal
+oop  # slang or informal
+opp  # slang or informal
+oppo  # slang or informal
+otaku  # slang or informal
+outro  # slang or informal
+paleo  # slang or informal
+panty  # slang or informal
+para  # slang or informal; also the singular of paras
+pav  # slang or informal
+perf  # slang or informal
+perp  # slang or informal
+pff  # onomatopoeia
+plat  # slang or informal; also the singular of plats
+poopy  # slang or informal
+poss  # slang or informal
+prelim  # slang or informal
+prez  # slang or informal
+prob  # slang or informal
+probs  # slang or informal
+prog  # slang or informal
+prolly  # slang or informal
+pseud  # singular of pseuds
+psi  # singular of psis
+pube  # singular of pubes
+pupper  # slang or informal
+pyro  # slang or informal
+rad  # slang or informal; also the singular of rads
+rec  # slang or informal
+reg  # slang or informal
+regs  # slang or informal
+rem  # singular of rems
+repo  # slang or informal
+repost  # slang or informal
+res  # slang or informal
+resto  # slang or informal
+rez  # slang or informal
+righty  # slang or informal
+robo  # slang or informal
+rona  # slang or informal
+roomie  # slang or informal
+sec  # slang or informal; also the singular of secs
+senpai  # slang or informal
+sesh  # slang or informal
+sig  # slang or informal
+sippy  # slang or informal
+smurf  # slang or informal
+snark  # onomatopoeia
+speedo  # slang or informal
+stat  # slang or informal
+strat  # slang or informal
+sus  # slang or informal
+tapa  # singular of tapas
+tech  # slang or informal; also the singular of techs
+telco  # slang or informal
+thang  # slang or informal
+therm  # singular of therms
+thicc  # slang or informal
+thunk  # onomatopoeia
+tippy  # slang or informal
+tix  # slang or informal
+tock  # onomatopoeia
+toon  # slang or informal
+tri  # slang or informal
+trippy  # slang or informal
+tryna  # slang or informal
+tsk  # onomatopoeia
+uke  # slang or informal
+ult  # slang or informal
+unc  # slang or informal
+var  # slang or informal; also the singular of vars
+vax  # slang or informal
+vert  # slang or informal
+vid  # slang or informal
+vig  # slang or informal
+vlog  # slang or informal
+vocab  # slang or informal
+vom  # slang or informal
+vroom  # slang or informal
+waifu  # slang or informal
+welp  # slang or informal
+wifey  # slang or informal
+winky  # slang or informal
+xmas  # slang or informal
+yas  # slang or informal
+yay  # slang or informal
+yeet  # slang or informal

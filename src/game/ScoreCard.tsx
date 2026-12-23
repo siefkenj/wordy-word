@@ -108,7 +108,7 @@ export function ScoreCard({
             style={historyOpen && recapHeight ? ({ '--recap-height': `${recapHeight}px` } as CSSProperties) : undefined}
           >
             {historyOpen ? (
-              <GuessStack guesses={guesses} unlocks={unlocks} onOpenWord={onOpenWord} />
+              <GuessStack guesses={guesses} words={words} unlocks={unlocks} onOpenWord={onOpenWord} />
             ) : (
               <div className="score-grid" aria-hidden="true">
                 {words.map((word, r) => {

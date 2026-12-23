@@ -212,15 +212,18 @@ export function HowToPlay({ onClose }: { onClose: () => void }) {
           </p>
 
           <div className="how-board" aria-hidden="true">
-            {/* Fuel, as in the header; each word takes 1, and an unlocked row gives 1 back. */}
-            <p className="how-status">
-              Fuel{' '}
-              <span key={fuel} className="how-fuel">
+            {/* Fuel, as the fuel gauge shows it (lying on its side); each word takes 1, and an unlocked row gives 1 back. */}
+            <div className="how-gauge" style={{ '--level': `${Math.max(0, Math.min(1, fuel / START_FUEL)) * 100}%` } as CSSProperties}>
+              <span key={fuel} className="fuel-number">
                 {fuel}
+              </span>
+              <span className="fuel-track">
+                <span className="fuel-fill" />
+                <span className="fuel-word">FUEL</span>
               </span>
               {sent && t < time.lift + CHANGE && !gaining && <span className="how-change">−1</span>}
               {gaining && <span className="how-change gain">+{unlocking.length}</span>}
-            </p>
+            </div>
             <div className="how-grid">
               {WORDS.map((word, r) => {
                 const solved = grid[r].every((g) => g !== null);

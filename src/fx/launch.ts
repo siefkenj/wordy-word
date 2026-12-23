@@ -193,8 +193,7 @@ export const launchHooks = { wake: () => {} };
 
 /** Launches the mascots together (in place of any up); done once they have all reached their heights. */
 export function launch(entries: Entry[]): Promise<void> {
-  racers.length = 0;
-  setSpots([]);
+  clearRacers();
   const start = performance.now();
   const arrivals = entries.map(
     ({ theme, fuel, lane }) =>
@@ -218,8 +217,9 @@ export function launch(entries: Entry[]): Promise<void> {
   return Promise.all(arrivals).then(() => {});
 }
 
-/** Takes down any mascot up (the game started again, or another opened). */
+/** Takes down any mascot up (the game started again, another opened, or the theme changed); one still flying counts as arrived. */
 export function clearRacers() {
+  for (const r of racers) if (!r.arrived) r.onArrive();
   racers.length = 0;
   setSpots([]);
 }

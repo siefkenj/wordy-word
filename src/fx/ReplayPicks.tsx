@@ -5,7 +5,8 @@ import { MASCOTS } from './mascots';
 
 /**
  * A button over each mascot that has arrived in the launch, and over its icon on the scale (both drawn on the
- * canvas), opening its replay: lane 0 the player's, -1 and 1 the competitors'.
+ * canvas), opening its replay: lane 0 the player's, -1 and 1 the competitors'. A mascot's is no bigger than the
+ * mascot, so it covers little of what's under it; an icon's is a little bigger, the icon being small.
  */
 export function ReplayPicks({ competitors, onPick }: { competitors: Competitor[]; onPick: (lane: number) => void }) {
   const spots = useSyncExternalStore(iconSpots.subscribe, iconSpots.get);
@@ -19,7 +20,7 @@ export function ReplayPicks({ competitors, onPick }: { competitors: Competitor[]
             key={`${kind}-${lane}`}
             type="button"
             className="replay-pick"
-            style={{ left: x, top: y, '--size': `${size + 8}px` } as CSSProperties}
+            style={{ left: x, top: y, '--size': `${kind === 'mascot' ? size : size + 8}px` } as CSSProperties}
             aria-label={label}
             title={label}
             onClick={(e) => {

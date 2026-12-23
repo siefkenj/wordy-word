@@ -100,11 +100,12 @@ const COUNTABILITY =
   /^(?:(?:chiefly|usually|often|mostly|now|also|sometimes|rarely|formerly|typically|generally|normally) )*(?:treated as )?(?:countable|uncountable)(?: (?:and|or) (?:countable|uncountable|invariant|(?:in the )?singular|(?:in the )?plural))?$/i;
 
 /**
- * A meaning without countability labels in its brackets ("(countable, informal) A ..." becomes "(informal) A ...";
- * brackets left empty go): players don't need them. Elsewhere, "countable" is part of what a meaning says, and stays.
+ * A meaning without countability labels in its brackets, wherever they are ("(countable, informal) A ...; (uncountable)
+ * ..." becomes "(informal) A ...; ..."; brackets left empty go): players don't need them. Brackets saying more than a
+ * label, like "(the noun must be plural or uncountable)", stay.
  */
 function withoutCountability(def) {
-  const out = def.replace(/ ?\(([^()]*)\) ?/g, (whole, label, at) => {
+  const out = def.replace(/ ?\(([^()]*)\) ?/g, (whole, label, at, text) => {
     // Its labels, each with the separator before it.
     const tokens = label.split(/([,;] )/);
     const parts = [{ sep: '', text: tokens[0] }];
@@ -113,11 +114,12 @@ function withoutCountability(def) {
     if (kept.length === parts.length) return whole;
     const lead = whole.startsWith(' ') ? ' ' : '';
     const trail = whole.endsWith(' ') ? ' ' : '';
-    // Gone entirely: one space stays between the words either side (none at the start).
-    if (!kept.length) return at === 0 ? '' : lead || trail;
+    // Gone entirely: one space stays between the words either side (none at the start, the end, or before a stop).
+    const next = text[at + whole.length];
+    if (!kept.length) return at === 0 || next === undefined || /[.,;:)]/.test(next) ? '' : lead || trail;
     return `${lead}(${kept.map((p, k) => (k ? p.sep : '') + p.text).join('')})${trail}`;
   });
-  return out.trim() ? out : def;
+  return out.trim() ? out.trim() : def;
 }
 
 /**
@@ -131,8 +133,10 @@ function wiktionaryGroups(word, ownOnly = false) {
     const byDef = new Map();
     for (const s of entry.senses) {
       if ((ownOnly && isForm(s)) || QUOTATION_HEADING.test(s.g)) continue;
-      const sense = byDef.get(s.g) ?? { def: withoutCountability(s.g) };
-      byDef.set(s.g, sense);
+      // Two that differ only in countability labels are the same once those go.
+      const def = withoutCountability(s.g);
+      const sense = byDef.get(def) ?? { def };
+      byDef.set(def, sense);
       for (const field of ['ex', 'syn']) if (s[field]) sense[field] = [...new Set([...(sense[field] ?? []), ...s[field]])];
       if (s.kind) sense.kind ??= s.kind;
     }
