@@ -26,7 +26,7 @@ export const submitWord = (): AppThunk => (dispatch, getState) => {
     return;
   }
   const guess = (indices: number[]) => {
-    const word = placeGuess(spelled(wheel.letters, indices), game.words, game.offsets, game.guesses);
+    const word = placeGuess(spelled(wheel.letters, indices), game.words, game.offsets, game.revealed);
     return { word, indices, verdict: judge(word, game.guesses) };
   };
   const connected = guess([...wheel.selected]);

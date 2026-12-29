@@ -34,14 +34,15 @@ export function cellsMatched(word: string, hidden: readonly string[], offsets: r
 
 /**
  * Where a guess goes in the grid. A hidden word goes into its own row's columns, whatever
- * spaces were typed, the first time; any other word, or a hidden word already in its row, is
- * shifted right by its leading spaces.
+ * spaces were typed, until its row is complete; any other word, or a hidden word whose row is
+ * already complete, is shifted right by its leading spaces. `revealed` is the grid's revealed
+ * state: one entry per row, each the index of the guess that revealed each cell (null while hidden).
  */
-export function placeGuess(typed: string, hidden: readonly string[], offsets: readonly number[], guesses: readonly string[] = []): string {
+export function placeGuess(typed: string, hidden: readonly string[], offsets: readonly number[], revealed?: readonly (readonly (number | null)[])[]): string {
   const word = typed.trimStart();
   const row = hidden.indexOf(word);
-  const own = row === -1 ? typed : ' '.repeat(offsets[row]) + word;
-  return guesses.includes(own) ? typed : own;
+  if (row === -1 || revealed?.[row].every((g) => g !== null)) return typed;
+  return ' '.repeat(offsets[row]) + word;
 }
 
 /** The row a guess fills exactly (the same word, shifted into the same columns), or -1. */
