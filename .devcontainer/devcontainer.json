@@ -3,6 +3,8 @@
   "name": "wordy-word",
   "build": { "dockerfile": "Dockerfile" },
   "remoteUser": "vscode",
+  // Ensures SELinux-enforcing hosts (like Fedora) label the workspace for container access without breaking macOS/Windows.
+  "initializeCommand": "command -v getenforce >/dev/null 2>&1 && [ \"$(getenforce)\" = \"Enforcing\" ] && chcon -Rt container_file_t \"${localWorkspaceFolder}\" || true",
   // Installs the tools, then generates the definitions (not committed; see scripts/build-definitions.mjs).
   "postCreateCommand": "npm ci && npm run definitions",
   // The dev server listens on 0.0.0.0 (vite.config.ts), so it is reachable from outside the container.
