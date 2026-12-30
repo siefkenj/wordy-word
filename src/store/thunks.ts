@@ -1,7 +1,7 @@
 import type { ThunkAction, UnknownAction } from '@reduxjs/toolkit';
 import type { Difficulty } from '../game/difficulty';
 import { FIRST_DAY } from '../game/puzzle';
-import { judge, placeGuess } from '../game/rules';
+import { fullyRevealed, judge, placeGuess } from '../game/rules';
 import { TODAY } from '../game/today';
 import type { RootState } from './index';
 import { gameOpened, wordSubmitted } from './actions';
@@ -26,8 +26,10 @@ export const submitWord = (): AppThunk => (dispatch, getState) => {
     return;
   }
   const guess = (indices: number[]) => {
-    const word = placeGuess(spelled(wheel.letters, indices), game.words, game.offsets, game.revealed);
-    return { word, indices, verdict: judge(word, game.guesses) };
+    const word = placeGuess(spelled(wheel.letters, indices), game.words, game.offsets);
+    // A hidden word whose row other guesses have already uncovered is a repeat, however it was spelled.
+    const verdict = fullyRevealed(word, game.words, game.revealed) ? ('repeat' as const) : judge(word, game.guesses);
+    return { word, indices, verdict };
   };
   const connected = guess([...wheel.selected]);
   const grazed = wheel.selected.slice(1, -1).filter((i) => wheel.grazed.includes(i));

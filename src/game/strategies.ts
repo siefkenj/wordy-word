@@ -43,7 +43,7 @@ class Game {
 
   /** Where `typed` would go in the grid, or null if it was already sent there. */
   placed(typed: string) {
-    const word = placeGuess(typed, this.board.words, this.board.offsets, this.revealed);
+    const word = placeGuess(typed, this.board.words, this.board.offsets);
     return this.guesses.includes(word) ? null : word;
   }
 
