@@ -40,13 +40,10 @@ export function placeGuess(typed: string, hidden: readonly string[], offsets: re
   const word = typed.trimStart();
   const row = hidden.indexOf(word);
   if (row === -1) return typed;
+  // A hidden word typed with leading spaces keeps its spacing: the spacing is part of the guess, so it stays
+  // where it was typed rather than snapping to the word's row.
+  if (typed.length !== word.length) return typed;
   return ' '.repeat(offsets[row]) + word;
-}
-
-/** Whether `word` is a hidden word whose row earlier guesses have already fully uncovered. */
-export function fullyRevealed(word: string, hidden: readonly string[], revealed: readonly (readonly (number | null)[])[]): boolean {
-  const row = hidden.indexOf(word.trimStart());
-  return row !== -1 && revealed[row].every((g) => g !== null);
 }
 
 /** The row a guess fills exactly (the same word, shifted into the same columns), or -1. */
@@ -54,6 +51,12 @@ export function rowFilled(guess: string, hidden: readonly string[], offsets: rea
   const word = guess.trimStart();
   const shift = guess.length - word.length;
   return hidden.findIndex((h, r) => h === word && offsets[r] === shift);
+}
+
+/** Whether a guess exactly fills an already fully-revealed hidden-word row: the same word at the row's spacing, with nothing left to reveal. A differently-spaced guess is not a repeat — it is another way to play the board. */
+export function fullyRevealed(guess: string, hidden: readonly string[], offsets: readonly number[], revealed: readonly (readonly (number | null)[])[]): boolean {
+  const row = rowFilled(guess, hidden, offsets);
+  return row !== -1 && revealed[row].every((cell) => cell !== null);
 }
 
 /** revealed[row][letter] for a game of these guesses (as placed): which guess uncovered each cell, or null. */

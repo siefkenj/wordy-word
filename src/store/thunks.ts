@@ -27,8 +27,9 @@ export const submitWord = (): AppThunk => (dispatch, getState) => {
   }
   const guess = (indices: number[]) => {
     const word = placeGuess(spelled(wheel.letters, indices), game.words, game.offsets);
-    // A hidden word whose row other guesses have already uncovered is a repeat, however it was spelled.
-    const verdict = fullyRevealed(word, game.words, game.revealed) ? ('repeat' as const) : judge(word, game.guesses);
+    // A guess that exactly fills an already fully-revealed hidden-word row is a repeat; a differently-spaced
+    // guess is not — it is another way to play the board.
+    const verdict = fullyRevealed(word, game.words, game.offsets, game.revealed) ? ('repeat' as const) : judge(word, game.guesses);
     return { word, indices, verdict };
   };
   const connected = guess([...wheel.selected]);
